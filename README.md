@@ -12,6 +12,13 @@ Six full-screen painted scenes, one per part of the site, with clickable spots p
 
 `print.html` is the A4 version (used as the CV link).
 
+### Motion and speed (v4)
+- Only the scene on screen is rendered; the others are `hidden`, and their paintings load just before they are needed (`data-src`, then the neighbours while the browser is idle).
+- One animation clock (`Tick`) runs only while something is moving: camera lean, scene zoom, cursor, dust. When nothing moves it stops completely.
+- Moving between scenes opens the next painting as a growing circle from the spot you clicked, while the camera flies into that spot.
+- A rail of six dots on the right jumps to any scene. Project cards are folder sheets with a tab, renders open like a curtain as you scroll.
+- `a/me/hassan.webp` and `a/me/portrait.webp` are cut from his real photo; the painted figure in scenes 01 and 07 is replaced by new Gemini scenes when they arrive.
+
 ## Run it on your computer
 
 ```bash

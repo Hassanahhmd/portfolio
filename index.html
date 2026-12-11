@@ -7,7 +7,7 @@
 <meta name="description" content="حسن لاشين، معماري ومصمم داخلي في القاهرة. بورتفوليو مرسوم بالإيد بتتحرك فيه من مشهد لمشهد.">
 <meta property="og:image" content="og.png">
 <link rel="stylesheet" href="f/fonts.css">
-<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/v3.css?v=4">
 </head>
 <body>
 <a class="skip" href="#spots" data-en="Skip to the scene">روح للمشهد على طول</a>
@@ -32,13 +32,14 @@
     </button>
   </div>
 </header>
+<nav class="rail" id="rail" aria-label="المشاهد" data-en-aria="Scenes"></nav>
 
 <main class="world" id="world" aria-label="مشاهد بتتنقل بينها: البداية، الشغل، الدفتر، المشوار، الخامات، السطح">
 
   <!-- 1. HOME: the studio. Scroll pulls the camera back from the pen to the whole room -->
   <section class="scene is-on" id="s-home" data-hash="home" data-name="البداية" data-name-en="Home" aria-label="البداية">
     <div class="cam" id="home-cam">
-      <img class="bg" src="scenes/01-home-1920.webp" srcset="scenes/01-home-1280.webp 1280w, scenes/01-home-1920.webp 1920w, scenes/01-home-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: حسن قاعد على ترابيزة الرسم في مرسمه بيرسم مسقط، وجنبه راديو قديم ودفتر وصينية عينات خامات، وورا منه لوحة رسم عليها واجهة نيوكلاسيك، وخوذة وجهاز مساحة على الرف، والشباك المفتوح بيطل على النيل وبرج القاهرة والمآذن." data-en-alt="Painted scene: Hassan at his drafting table drawing a plan, with an old radio, a notebook and a tray of material samples, a drawing board with a neoclassical facade behind him, a helmet and a theodolite on the shelf, and an open window onto the Nile, the Cairo Tower and minarets." fetchpriority="high">
+      <img class="bg" decoding="async" src="scenes/01-home-1920.webp" srcset="scenes/01-home-1280.webp 1280w, scenes/01-home-1920.webp 1920w, scenes/01-home-2560.webp 2560w" sizes="(max-width: 760px) 640px, (max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: حسن قاعد على ترابيزة الرسم في مرسمه بيرسم مسقط، وجنبه راديو قديم ودفتر وصينية عينات خامات، وورا منه لوحة رسم عليها واجهة نيوكلاسيك، وخوذة وجهاز مساحة على الرف، والشباك المفتوح بيطل على النيل وبرج القاهرة والمآذن." data-en-alt="Painted scene: Hassan at his drafting table drawing a plan, with an old radio, a notebook and a tray of material samples, a drawing board with a neoclassical facade behind him, a helmet and a theodolite on the shelf, and an open window onto the Nile, the Cairo Tower and minarets." fetchpriority="high">
       <div class="spots" id="spots" data-scene="home"></div>
       <span class="steam" data-x="38.3" data-y="59.5" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
@@ -62,7 +63,7 @@
   <!-- 2. WORKS: the drawing board. Open the bright sheet and the camera dives into it -->
   <section class="scene" id="s-works" data-hash="works" data-name="الشغل" data-name-en="Work" aria-label="شغل مختار" hidden>
     <div class="cam" id="works-cam">
-      <img class="bg" src="scenes/03-works-1920.webp" srcset="scenes/03-works-1280.webp 1280w, scenes/03-works-1920.webp 1920w, scenes/03-works-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: لوحة رسم خشب على حامل في ركن المرسم، متدبّس عليها واجهات ومناظير ومساقط، وفي النص ورقة بيضاء فاضية، وجنبها لمبة نحاس ورولات ورق." data-en-alt="Painted scene: a wooden drawing board on an easel, pinned with facades, perspectives and plans, a blank white sheet in the middle, a brass lamp and paper rolls beside it.">
+      <img class="bg" decoding="async" data-src="scenes/03-works-1920.webp" data-srcset="scenes/03-works-1280.webp 1280w, scenes/03-works-1920.webp 1920w, scenes/03-works-2560.webp 2560w" sizes="(max-width: 760px) 640px, (max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: لوحة رسم خشب على حامل في ركن المرسم، متدبّس عليها واجهات ومناظير ومساقط، وفي النص ورقة بيضاء فاضية، وجنبها لمبة نحاس ورولات ورق." data-en-alt="Painted scene: a wooden drawing board on an easel, pinned with facades, perspectives and plans, a blank white sheet in the middle, a brass lamp and paper rolls beside it.">
       <button type="button" class="sheet" id="sheet-glow" data-x="58.3" data-y="32.2" data-w="21.7" data-h="26.8" aria-label="الورقة الفاضية: افتحها تشوف الشغل" data-en-aria="The blank sheet: open it to see the work"><span class="sheet-in" id="sheet-in"></span></button>
     </div>
     <h2 class="giant g2"><span data-en="Selected">شغل</span><span data-en="work">مختار</span></h2>
@@ -72,9 +73,10 @@
 
   <!-- 3. ABOUT: the sketchbook -->
   <section class="scene" id="s-about" data-hash="about" data-name="الدفتر" data-name-en="About" aria-label="عني" hidden>
-    <div class="cam"><img class="bg" src="scenes/04-about-1920.webp" srcset="scenes/04-about-1280.webp 1280w, scenes/04-about-1920.webp 1920w, scenes/04-about-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة من فوق: دفتر اسكتشات مفتوح، الصفحة اليمين فيها رسومات لعقود ومشربية ومسقط وصور للقاهرة القديمة، والشمال فاضية إلا من اسكتش عقد، وجنبه أقلام وبرجل نحاس وكوباية شاي بالنعناع." data-en-alt="Painted top-down scene: an open sketchbook with studies of arches, a mashrabiya, a plan and photos of old Cairo on one page, a nearly blank page with one arch sketch, pencils, a brass compass and mint tea."></div>
+    <div class="cam"><img class="bg" decoding="async" data-src="scenes/04-about-1920.webp" data-srcset="scenes/04-about-1280.webp 1280w, scenes/04-about-1920.webp 1920w, scenes/04-about-2560.webp 2560w" sizes="(max-width: 760px) 640px, (max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة من فوق: دفتر اسكتشات مفتوح، الصفحة اليمين فيها رسومات لعقود ومشربية ومسقط وصور للقاهرة القديمة، والشمال فاضية إلا من اسكتش عقد، وجنبه أقلام وبرجل نحاس وكوباية شاي بالنعناع." data-en-alt="Painted top-down scene: an open sketchbook with studies of arches, a mashrabiya, a plan and photos of old Cairo on one page, a nearly blank page with one arch sketch, pencils, a brass compass and mint tea."></div>
+    <figure class="me-pola" data-x="71.6" data-y="21.5" data-desk-only><img src="a/me/hassan.webp" alt="صورة حسن لاشين" data-en-alt="Photo of Hassan Lasheen" width="640" height="800" loading="lazy" decoding="async"><figcaption data-en="That's me">ده أنا</figcaption></figure>
     <article class="page about-card reveal" data-x="51.6" data-y="41" data-w="27.4" data-h="47" data-desk-only>
-      <h2 class="t2" data-en="Who I am">أنا مين</h2>
+      <img class="me-in" src="a/me/portrait.webp" alt="" width="64" height="64" loading="lazy"><h2 class="t2" data-en="Who I am">أنا مين</h2>
       <p data-en="I lead architectural and interior design from the first idea to handover, and I coordinate the site and follow the details myself.">بقود التصميم المعماري والداخلي من الفكرة لحد التسليم، وبنسّق الموقع وبتابع التفاصيل بنفسي.</p>
       <p data-en="I studied architecture at CIC in Giza from 2019 to 2024, with a degree accredited by Cape Breton University in Canada. I trained on site with Orascom at Zed Park and with Redcon at Linear Park.">درست هندسة العمارة في CIC بالجيزة من 2019 لـ 2024، والشهادة معتمدة من Cape Breton University في كندا. اتدربت في الموقع مع أوراسكوم في زد بارك، ومع ريدكون في لينير بارك.</p>
       <p data-en="Arabic is my first language, and I work in English.">عربي لغتي الأم، وإنجليزي في الشغل.</p>
@@ -89,7 +91,7 @@
 
   <!-- 4. JOURNEY: the site walk -->
   <section class="scene" id="s-journey" data-hash="journey" data-name="المشوار" data-name-en="Journey" aria-label="مشوار الشغل" hidden>
-    <div class="cam"><img class="bg" src="scenes/05-journey-1920.webp" srcset="scenes/05-journey-1280.webp 1280w, scenes/05-journey-1920.webp 1920w, scenes/05-journey-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: موقع إنشاء على أطراف مدينة جديدة وقت الشروق، فيه طريق ترابي متعرّج عليه أعلام مساحة برتقالي، وونش برجي ومبنى بالسقالات وجهاز مساحة على حامل." data-en-alt="Painted scene: a building site on the edge of a new city at sunrise, a winding dirt road marked with orange survey flags, a tower crane, a scaffolded building and a surveying instrument on a tripod.">
+    <div class="cam"><img class="bg" decoding="async" data-src="scenes/05-journey-1920.webp" data-srcset="scenes/05-journey-1280.webp 1280w, scenes/05-journey-1920.webp 1920w, scenes/05-journey-2560.webp 2560w" sizes="(max-width: 760px) 640px, (max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: موقع إنشاء على أطراف مدينة جديدة وقت الشروق، فيه طريق ترابي متعرّج عليه أعلام مساحة برتقالي، وونش برجي ومبنى بالسقالات وجهاز مساحة على حامل." data-en-alt="Painted scene: a building site on the edge of a new city at sunrise, a winding dirt road marked with orange survey flags, a tower crane, a scaffolded building and a surveying instrument on a tripod.">
       <ol class="flags" id="flags" aria-label="محطات المشوار" data-en-aria="Journey stops"></ol>
     </div>
     <h2 class="giant g2 small"><span data-en="The">مشوار</span><span data-en="journey">الشغل</span></h2>
@@ -98,7 +100,7 @@
 
   <!-- 5. BEYOND: the material table -->
   <section class="scene" id="s-beyond" data-hash="beyond" data-name="الخامات" data-name-en="Materials" aria-label="ورا الرسومات" hidden>
-    <div class="cam"><img class="bg" src="scenes/06-beyond-1920.webp" srcset="scenes/06-beyond-1280.webp 1280w, scenes/06-beyond-1920.webp 1920w, scenes/06-beyond-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة من فوق: ترابيزة خشب قديمة عليها لوح رخام وقطعة خشب بلوط وتيرازو وقماش كتان وزاوية نحاس وماكيت أبيض ومروحة ألوان ومتر أصفر." data-en-alt="Painted top-down scene: an old wooden table with a marble slab, a piece of oak, terrazzo, linen, a brass profile, a white model, a colour fan and a yellow tape measure.">
+    <div class="cam"><img class="bg" decoding="async" data-src="scenes/06-beyond-1920.webp" data-srcset="scenes/06-beyond-1280.webp 1280w, scenes/06-beyond-1920.webp 1920w, scenes/06-beyond-2560.webp 2560w" sizes="(max-width: 760px) 640px, (max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة من فوق: ترابيزة خشب قديمة عليها لوح رخام وقطعة خشب بلوط وتيرازو وقماش كتان وزاوية نحاس وماكيت أبيض ومروحة ألوان ومتر أصفر." data-en-alt="Painted top-down scene: an old wooden table with a marble slab, a piece of oak, terrazzo, linen, a brass profile, a white model, a colour fan and a yellow tape measure.">
       <div class="spots on" id="spots-beyond"></div>
       <div class="prints" id="prints"></div>
     </div>
@@ -108,7 +110,7 @@
 
   <!-- 6. CONTACT: the rooftop -->
   <section class="scene" id="s-contact" data-hash="contact" data-name="السطح" data-name-en="Contact" aria-label="كلمني" hidden>
-    <div class="cam" id="contact-cam"><img class="bg" src="scenes/07-contact-1920.webp" srcset="scenes/07-contact-1280.webp 1280w, scenes/07-contact-1920.webp 1920w, scenes/07-contact-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: حسن ساند على سور سطح في القاهرة بعد المغرب، والنيل وبرج القاهرة والمآذن منوّرين، ولمبات متعلقة فوق السطح، وكوبايتين شاي وموبايل على ترابيزة صغيرة." data-en-alt="Painted scene: Hassan leaning on a Cairo rooftop wall at dusk, the Nile, the Cairo Tower and minarets lit up, string lights overhead, two glasses of tea and a phone on a small table.">
+    <div class="cam" id="contact-cam"><img class="bg" decoding="async" data-src="scenes/07-contact-1920.webp" data-srcset="scenes/07-contact-1280.webp 1280w, scenes/07-contact-1920.webp 1920w, scenes/07-contact-2560.webp 2560w" sizes="(max-width: 760px) 640px, (max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: حسن ساند على سور سطح في القاهرة بعد المغرب، والنيل وبرج القاهرة والمآذن منوّرين، ولمبات متعلقة فوق السطح، وكوبايتين شاي وموبايل على ترابيزة صغيرة." data-en-alt="Painted scene: Hassan leaning on a Cairo rooftop wall at dusk, the Nile, the Cairo Tower and minarets lit up, string lights overhead, two glasses of tea and a phone on a small table.">
       <div class="bulbs" id="bulbs" aria-hidden="true"></div><div class="spots on" id="spots-contact"></div></div>
     <div class="contact paper reveal">
       <h2 class="t2" data-en="Show me what you have">ورّيني اللي عندك</h2>
@@ -139,14 +141,15 @@
 </section>
 
 <!-- custom cursor bubble -->
-<div class="bubble" id="bubble" aria-hidden="true" data-en="View">شوف</div>
+<div class="bubble" id="bubble" aria-hidden="true"><span data-en="View">شوف</span></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
 
 <!-- compass menu -->
 <div class="compass" id="compass" role="dialog" aria-modal="true" aria-label="البوصلة" data-en-aria="Compass" hidden>
   <div class="cp-backdrop" data-close></div>
   <div class="cp-panel">
     <div class="cp-side">
-      <figure class="polaroid"><img src="scenes/01-home-1280.webp" alt="رسمة المرسم" data-en-alt="The studio painting" loading="lazy"></figure>
+      <figure class="polaroid"><img src="a/me/hassan.webp" alt="صورة حسن لاشين" data-en-alt="Photo of Hassan Lasheen" loading="lazy"></figure>
       <p class="note" data-en="Thanks for stopping by!">شكرًا إنك عدّيت!</p>
     </div>
     <div class="cp-main">
@@ -179,6 +182,6 @@
 <p class="cue" id="pan-cue"><span data-en="Drag sideways to look around">اسحب يمين وشمال تشوف المشهد كله</span></p>
 <div class="sr" id="live" aria-live="polite"></div>
 <noscript><p class="nojs">الموقع ده محتاج JavaScript. ممكن تكلمني على Hassan.A.Lasheen@gmail.com</p></noscript>
-<script src="js/v3.js"></script>
+<script src="js/v3.js?v=4"></script>
 </body>
 </html>
