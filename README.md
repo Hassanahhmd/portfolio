@@ -1,54 +1,50 @@
-# حسن لاشين · ملف أعمال مرسوم بالإيد
+# حسن لاشين · ملف أعمال في مشاهد مرسومة
 
 A static portfolio in plain HTML, CSS and JavaScript. No build step, no libraries, no tracking.
-The site is a small drawn world of three rooms that turn around you:
+Six full-screen painted scenes, one per part of the site, with clickable spots placed on the real objects in each painting:
 
-1. **The desk** (`#home`): tracing paper, radio, toolbox, tea glass, the closed notebook.
-2. **The drawing board** (`#works`): eight selected projects pinned as sheets.
-3. **The notebook** (`#about`, `#tools`): about, work log, tools, contact page.
+1. **The studio** (`#home`): the camera starts close on the hand at the desk and pulls back as you scroll. Spots on the drawing board, radio, notebook, samples tray, helmet and window.
+2. **The easel** (`#work`): selected renders fade on the blank sheet; scrolling down dives the camera into the sheet and opens the stacked project cards, the marquee and the full archive with filters.
+3. **The sketchbook** (`#about`): the about text writes itself onto the blank page, plus a ring of tools that swing.
+4. **The site** (`#journey`): the work log as the orange flags on the road, joined by a dotted trail.
+5. **The materials table** (`#beyond`): each material is a spot, plus draggable prints.
+6. **The rooftop** (`#contact`): flickering bulbs, the phone opens WhatsApp, the tea glass opens email, Cairo clock.
 
-Overlays: a project file (`#work/<id>`), all works (`#archive`) and the rooftop contact (`#contact`).
 `print.html` is the A4 version (used as the CV link).
 
 ## Run it on your computer
-
-The projects are read from `data/projects.json`, and browsers block that when `index.html`
-is opened straight from the folder. Serve the folder instead:
 
 ```bash
 cd portfolio
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000 (the projects are read from `data/projects.json`, which browsers block from a plain file).
 
 ## Add a project
 
-1. Make a folder `a/<id>/` and put the images in it as `.webp` (about 1600 px wide, under 200 KB each).
-2. Add one entry to `data/projects.json` (copy an existing one). Fill only what is true;
-   leave the rest as `null`, `""` or `[]` and the site hides it.
-3. `"featured": true` puts it on the drawing board (the first eight are shown).
-4. Tabs in the project file appear only when their field has content:
-   `idea_ar`, `problem_ar`, `decisions`, `numbers` (each number needs a `source`), `result_ar`.
+1. Make a folder `a/<id>/` with `.webp` images (about 1600 px wide, under 200 KB each).
+2. Add one entry to `data/projects.json`. Fill only what is true; leave the rest `null`, `""` or `[]` and the site hides it.
+3. `"featured": true` puts it in the stacked cards and on the easel sheet (first eight).
 
 ## Files
 
 ```
-index.html          the world
-print.html          A4 pages (cover, about, 8 projects, all works, contact)
-css/style.css       all styles, in numbered sections
-js/hints.js         the small first-visit signs (pencil, paper corner, pins, needle, lamp, radio)
-js/main.js          rooms, overlays, notebook, sound, routes, English text
+index.html          the six scenes and overlays
+print.html          A4 pages
+css/v3.css          all styles
+js/v3.js            camera, hotspots (in % of the 2560x1440 painting), motion, sound, routes, English text
+scenes/             the six paintings as WebP at 1280, 1920 and 2560 px
 data/projects.json  every project
 a/<id>/             project images
-f/                  self-hosted fonts (Almarai, IBM Plex Sans Arabic, Aref Ruqaa, Anton, IBM Plex Mono)
+f/                  self-hosted fonts
 ```
 
 ## Notes
 
-- Arabic is the main language; the ع/EN button switches the words only.
-- `?hints=all` plays every first-visit sign once, for review.
-- Respects reduced motion: no turning, no parallax, no sound.
-- The office sound is made in the browser (WebAudio); there are no audio files.
-- The portrait in `a/me/` is a sketch filter over a photo, a stand-in until a real hand drawing replaces it.
+- Arabic first; the EN button switches the words.
+- On phones the scene pans left and right by dragging, instead of separate phone crops.
+- Respects reduced motion: no zoom, no parallax, no dust, no dive.
+- The room sound is made in the browser (WebAudio); there are no audio files.
+- To move a spot, edit its `x`/`y` (percent of the painting) in `js/v3.js`.
 - This repository is private and GitHub Pages is off.

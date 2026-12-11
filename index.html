@@ -1,720 +1,184 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حسن لاشين · معماري ومصمم داخلي · القاهرة</title>
-<meta name="description" content="بورتفوليو حسن لاشين، معماري ومصمم داخلي في القاهرة: واجهات، تصميم داخلي، مخططات تنفيذية ورندر، مرسوم بالإيد في مكتب واحد.">
-<meta name="theme-color" content="#F7F1E3">
-<meta property="og:type" content="website">
-<meta property="og:title" content="حسن لاشين · معماري ومصمم داخلي">
-<meta property="og:description" content="أرسمها بإيدي، وأسلّمها بإيدي. أعمال مختارة في العمارة والتصميم الداخلي.">
+<meta name="description" content="حسن لاشين، معماري ومصمم داخلي في القاهرة. بورتفوليو مرسوم بالإيد بتتحرك فيه من مشهد لمشهد.">
 <meta property="og:image" content="og.png">
-<meta property="og:locale" content="ar_EG">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F1E3'/%3E%3Cpath d='M7 25 L16 6 L25 25 M11 17 H21' stroke='%231B1A17' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='6' r='2.4' fill='%23D2601A'/%3E%3C/svg%3E">
-<link rel="preload" href="f/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="f/ibm-plex-sans-arabic-500-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="f/fonts.css">
-<link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Hassan Lasheen","alternateName":"حسن لاشين","jobTitle":"Architect and Interior Designer","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"email":"mailto:Hassan.A.Lasheen@gmail.com","telephone":"+201096978258","alumniOf":{"@type":"CollegeOrUniversity","name":"Canadian International College (CIC)"},"sameAs":["https://www.linkedin.com/in/hassan-ahmed-architecture","https://www.behance.net/Hassan_ahhmd","https://www.instagram.com/designscape.art"]}
-</script>
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/v3.css">
 </head>
 <body>
-<a class="skip" href="#room-home" data-i18n="skip">انتقل للمحتوى</a>
+<a class="skip" href="#spots" data-en="Skip to the scene">روح للمشهد على طول</a>
 
-<!-- ============================================================
-     DRAWINGS LIBRARY: every object in the world is drawn once here,
-     then placed in the wide (desktop) and tall (mobile) scenes with <use>.
-     Ink #1B1A17 · one shadow for the whole world (light from the window, top right).
-     ============================================================ -->
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
- <defs>
-  <!-- hand-drawn wobble + the one world shadow -->
-  <filter id="draw" x="-15%" y="-15%" width="135%" height="140%" color-interpolation-filters="sRGB">
-   <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
-   <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
-   <feColorMatrix in="d" type="matrix" values="0 0 0 0 0.106  0 0 0 0 0.102  0 0 0 0 0.09  0 0 0 0.13 0" result="s0"/>
-   <feOffset in="s0" dx="-7" dy="9" result="s"/>
-   <feMerge><feMergeNode in="s"/><feMergeNode in="d"/></feMerge>
-  </filter>
-  <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
-   <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
-   <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-   <path d="M24 0H0V24" fill="none" stroke="#2E5F7A" stroke-opacity=".09" stroke-width="1"/>
-  </pattern>
-  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-   <stop offset="0" stop-color="#D2601A" stop-opacity=".16"/>
-   <stop offset=".6" stop-color="#D2601A" stop-opacity=".06"/>
-   <stop offset="1" stop-color="#D2601A" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
-   <stop offset="0" stop-color="#8FC3DE"/>
-   <stop offset=".55" stop-color="#C9B49A"/>
-   <stop offset="1" stop-color="#E3A06A"/>
-  </linearGradient>
-  <clipPath id="win-clip"><rect x="1056" y="34" width="428" height="198"/></clipPath>
-  <clipPath id="win-clip-t"><rect x="336" y="26" width="228" height="108"/></clipPath>
+<!-- loader: a pen draws the name, then lifts away -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg viewBox="0 0 600 120"><text x="300" y="82" text-anchor="middle" class="loader-name">حسن لاشين</text></svg>
+  <div class="loader-bar"><i id="loader-fill"></i></div>
+</div>
 
-  <!-- desk lamp (olive), base at 70,300; light comes out of the shade at about 290,180 -->
-  <g id="d-lamp">
-   <ellipse cx="70" cy="300" rx="62" ry="17" fill="#5C6B3C" stroke="#1B1A17" stroke-width="2.5"/>
-   <path d="M44 298v-14a26 8 0 0 1 52 0v14" fill="#5C6B3C" stroke="#1B1A17" stroke-width="2.5"/>
-   <path d="M64 284L130 140M76 286L142 144" stroke="#1B1A17" stroke-width="3" stroke-linecap="round"/>
-   <path d="M96 232q9-5 4-13q-9-4 4-13q9-5 4-13q-9-4 4-13" fill="none" stroke="#1B1A17" stroke-width="1.5"/>
-   <circle cx="136" cy="140" r="8" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.5"/>
-   <path d="M136 133L258 101M140 147L262 115" stroke="#1B1A17" stroke-width="3" stroke-linecap="round"/>
-   <circle cx="262" cy="108" r="7" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.5"/>
-   <path d="M252 96L284 86L332 168Q298 196 244 184Z" fill="#5C6B3C" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round"/>
-   <path d="M262 96L276 92L304 150" fill="none" stroke="#F7F1E3" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-   <ellipse cx="289" cy="177" rx="45" ry="13" transform="rotate(-14 289 177)" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.5"/>
-   <ellipse cx="289" cy="177" rx="30" ry="8" transform="rotate(-14 289 177)" fill="#D2601A" fill-opacity=".35"/>
-  </g>
+<header class="top">
+  <a class="brand" href="#home" aria-label="حسن لاشين، ارجع للبداية" data-en-aria="Hassan Lasheen, back home">
+    <img class="brand-face" src="a/me/portrait.webp" alt="" width="36" height="36">
+    <span class="brand-name" id="brand-name">حسن لاشين</span>
+  </a>
+  <div class="top-end">
+    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+    <button class="compass-btn" id="compass-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="needle" d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg>
+      <span class="sr" data-en="Open the menu. You are on:">افتح البوصلة. إنت دلوقتي في:</span>
+      <span id="where">البداية</span>
+    </button>
+  </div>
+</header>
 
-  <!-- Egyptian tea glass on its saucer, with mint -->
-  <g id="d-tea">
-   <ellipse cx="65" cy="150" rx="62" ry="15" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.5"/>
-   <ellipse cx="65" cy="147" rx="38" ry="7" fill="none" stroke="#1B1A17" stroke-opacity=".35" stroke-width="1.2"/>
-   <path d="M33 62L40 143Q65 152 90 143L97 62Q65 70 33 62Z" fill="#D2601A" fill-opacity=".8"/>
-   <path d="M38 110L40 143Q65 152 90 143L93 110Q65 118 38 110Z" fill="#1B1A17" fill-opacity=".12"/>
-   <ellipse cx="65" cy="62" rx="32" ry="6.5" fill="#D2601A" stroke="#1B1A17" stroke-width="1.2"/>
-   <path d="M29 36L39 144Q65 153 91 144L101 36" fill="#F7F1E3" fill-opacity=".25" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round"/>
-   <ellipse cx="65" cy="36" rx="36" ry="8" fill="none" stroke="#1B1A17" stroke-width="2.5"/>
-   <path d="M41 50L47 128" stroke="#F7F1E3" stroke-width="3.5" stroke-opacity=".85" stroke-linecap="round"/>
-   <path d="M56 64C44 34 24 24 16 27C21 42 36 55 56 64Z" fill="#5C6B3C" stroke="#1B1A17" stroke-width="1.5"/>
-   <path d="M60 64C62 38 74 22 84 20C86 36 76 52 60 64Z" fill="#5C6B3C" stroke="#1B1A17" stroke-width="1.5"/>
-   <path d="M56 64C40 44 28 34 20 30M60 64C66 44 74 32 82 23" fill="none" stroke="#1B1A17" stroke-opacity=".5" stroke-width="1"/>
-   <g class="steam" fill="none" stroke="#1B1A17" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round">
-    <path d="M52 20c-9-10 9-16 0-28"/><path d="M76 16c-9-10 9-16 0-28"/>
-   </g>
-  </g>
+<main class="world" id="world" aria-label="مشاهد بتتنقل بينها: البداية، الشغل، الدفتر، المشوار، الخامات، السطح">
 
-  <!-- the closed engineer's notebook (navy) -->
-  <g id="d-book">
-   <rect x="10" y="8" width="200" height="152" rx="5" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/>
-   <path d="M205 16v136M200 13v142" stroke="#1B1A17" stroke-opacity=".3"/>
-   <rect x="0" y="0" width="198" height="154" rx="6" fill="#22304A" stroke="#1B1A17" stroke-width="2.5"/>
-   <rect x="166" y="0" width="9" height="154" fill="#1B1A17" fill-opacity=".7"/>
-   <g transform="rotate(-2 84 62)">
-    <rect x="34" y="40" width="100" height="46" rx="3" fill="#F7F1E3" stroke="#1B1A17" stroke-width="1.5"/>
-    <path d="M48 56h72M56 70h56" stroke="#1B1A17" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-   </g>
-   <path d="M2 140q9 3 13 13" fill="none" stroke="#F7F1E3" stroke-opacity=".3" stroke-width="2"/>
-  </g>
-
-  <!-- open toolbox with tools sticking out -->
-  <g id="d-box">
-   <path d="M10 94L-4 14H262L250 94Z" fill="#46532D" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round"/>
-   <path d="M22 84L12 26H246L238 84" fill="none" stroke="#1B1A17" stroke-opacity=".35" stroke-width="1.5"/>
-   <path d="M44 96L66 -26L82 -23L60 98Z" fill="#A9805A" stroke="#1B1A17" stroke-width="2"/>
-   <rect x="40" y="-42" width="70" height="20" rx="3" transform="rotate(10 75 -32)" fill="#A9805A" stroke="#1B1A17" stroke-width="2"/>
-   <path d="M114 96L120 6L132 6L134 96Z" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/>
-   <path d="M120 6L126 -16L132 6Z" fill="#CFC7B4" stroke="#1B1A17" stroke-width="1.5"/>
-   <path d="M150 96L200 -10L214 96Z" fill="#8FC3DE" fill-opacity=".55" stroke="#1B1A17" stroke-width="2" stroke-linejoin="round"/>
-   <path d="M170 90L198 30L204 90Z" fill="#F7F1E3" fill-opacity=".6" stroke="#1B1A17" stroke-width="1.3"/>
-   <rect x="0" y="90" width="258" height="140" rx="7" fill="#5C6B3C" stroke="#1B1A17" stroke-width="2.5"/>
-   <path d="M4 120H254" stroke="#1B1A17" stroke-opacity=".45" stroke-width="1.5"/>
-   <path d="M12 214H246" stroke="#F7F1E3" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
-   <rect x="113" y="106" width="32" height="26" rx="3" fill="#CFC7B4" stroke="#1B1A17" stroke-width="2"/>
-   <circle cx="129" cy="119" r="3.5" fill="#1B1A17"/>
-  </g>
-
-  <!-- old radio: lamp (#radio-lamp) and knob (#radio-knob) move in hint 8 -->
-  <g id="d-radio">
-   <path d="M164 24L214 -64" stroke="#1B1A17" stroke-width="2.2" stroke-linecap="round"/>
-   <circle cx="214" cy="-64" r="3.5" fill="#1B1A17"/>
-   <rect x="0" y="20" width="200" height="110" rx="16" fill="#A9805A" stroke="#1B1A17" stroke-width="2.5"/>
-   <rect x="12" y="32" width="176" height="86" rx="10" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/>
-   <circle cx="62" cy="75" r="32" fill="#CFC7B4" stroke="#1B1A17" stroke-width="2"/>
-   <path d="M42 61h40M35 69h54M35 77h54M35 85h54M42 93h40" stroke="#1B1A17" stroke-width="2" stroke-linecap="round"/>
-   <rect x="106" y="44" width="70" height="26" rx="4" fill="#F7F1E3" stroke="#1B1A17" stroke-width="1.6"/>
-   <path d="M112 62v6M120 64v4M128 62v6M136 64v4M144 62v6M152 64v4M160 62v6M168 64v4" stroke="#1B1A17" stroke-width="1.2"/>
-   <path d="M140 47v20" stroke="#D2601A" stroke-width="2"/>
-   <circle class="radio-lamp" cx="116" cy="94" r="3.5" fill="#D2601A"/>
-   <g class="radio-knob"><circle cx="157" cy="96" r="13" fill="#5C6B3C" stroke="#1B1A17" stroke-width="2"/><path d="M157 96v-11" stroke="#F7F1E3" stroke-width="2.2" stroke-linecap="round"/></g>
-   <rect x="20" y="128" width="24" height="7" rx="2" fill="#1B1A17"/><rect x="156" y="128" width="24" height="7" rx="2" fill="#1B1A17"/>
-  </g>
-
-  <!-- mechanical pencil: lead tip at 0,0, body along +x -->
-  <g id="d-pencil">
-   <path d="M0 0L11 -1.6L11 1.6Z" fill="#1B1A17"/>
-   <path d="M10 -2.4L30 -6.5L30 6.5L10 2.4Z" fill="#CFC7B4" stroke="#1B1A17" stroke-width="1.5" stroke-linejoin="round"/>
-   <rect x="30" y="-7.5" width="46" height="15" rx="3" fill="#1B1A17"/>
-   <path d="M36 -7v14M42 -7v14M48 -7v14M54 -7v14M60 -7v14M66 -7v14" stroke="#F7F1E3" stroke-opacity=".35" stroke-width="1.2"/>
-   <rect x="76" y="-6.5" width="200" height="13" rx="4" fill="#2E5F7A" stroke="#1B1A17" stroke-width="1.6"/>
-   <path d="M82 -3H270" stroke="#F7F1E3" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
-   <path d="M212 -6.5L270 -6.5L270 -11L216 -11Z" fill="#CFC7B4" stroke="#1B1A17" stroke-width="1.3"/>
-   <rect x="276" y="-5.5" width="18" height="11" rx="3" fill="#CFC7B4" stroke="#1B1A17" stroke-width="1.5"/>
-  </g>
-
-  <!-- triangular scale ruler -->
-  <g id="d-ruler">
-   <path d="M0 0H384V24H0Z" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/>
-   <path d="M0 24H384L379 33H5Z" fill="#CFC7B4" stroke="#1B1A17" stroke-width="1.5" stroke-linejoin="round"/>
-   <path d="M6,0v10M12,0v5M18,0v5M24,0v5M30,0v5M36,0v10M42,0v5M48,0v5M54,0v5M60,0v5M66,0v10M72,0v5M78,0v5M84,0v5M90,0v5M96,0v10M102,0v5M108,0v5M114,0v5M120,0v5M126,0v10M132,0v5M138,0v5M144,0v5M150,0v5M156,0v10M162,0v5M168,0v5M174,0v5M180,0v5M186,0v10M192,0v5M198,0v5M204,0v5M210,0v5M216,0v10M222,0v5M228,0v5M234,0v5M240,0v5M246,0v10M252,0v5M258,0v5M264,0v5M270,0v5M276,0v10M282,0v5M288,0v5M294,0v5M300,0v5M306,0v10M312,0v5M318,0v5M324,0v5M330,0v5M336,0v10M342,0v5M348,0v5M354,0v5M360,0v5M366,0v10M372,0v5" stroke="#1B1A17" stroke-width="1.1"/>
-  </g>
-
-  <!-- eraser with its sleeve -->
-  <g id="d-eraser">
-   <rect x="0" y="0" width="66" height="26" rx="5" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/>
-   <rect x="24" y="-1.5" width="30" height="29" fill="#5C6B3C" stroke="#1B1A17" stroke-width="1.6"/>
-  </g>
-
-  <!-- rolled drawing -->
-  <g id="d-tube">
-   <rect x="0" y="0" width="252" height="36" rx="18" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/>
-   <path d="M26 9H220M30 27H190" stroke="#2E5F7A" stroke-opacity=".35" stroke-width="1.5"/>
-   <ellipse cx="252" cy="18" rx="9" ry="18" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/>
-   <path d="M252 8a6 9 0 1 1 -1 18a4 6 0 1 1 1 -12" fill="none" stroke="#1B1A17" stroke-width="1.2"/>
-  </g>
-
-  <!-- the half-drawn plan on the tracing paper (blue), origin top-left, 440x260 -->
-  <g id="d-plan" fill="none" stroke="#2E5F7A" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M270 0H0V250H404" stroke-width="2.4"/>
-   <path d="M270 10H10V240H404" stroke-width="2.4"/>
-   <path d="M0 0L10 10M0 250L10 240" stroke-width="1.2"/>
-   <path d="M160 10V72M160 122V240M168 10V72M168 122V240M160 72H168M160 122H168" stroke-width="2"/>
-   <path d="M168 72L218 72" stroke-width="1.6"/>
-   <path d="M218 72A50 50 0 0 1 168 122" stroke-width="1.2" stroke-dasharray="3 4"/>
-   <path d="M0 96V150M10 96V150M5 96V150" stroke-width="1.4"/>
-   <path d="M10 150H160M10 158H160" stroke-width="2"/>
-   <path d="M30 172H130V230H30Z M30 182H130M30 192H130M30 202H130M30 212H130M30 222H130" stroke-width="1.1"/>
-   <path d="M80 226V178l-6 8M80 178l6 8" stroke-width="1.1"/>
-   <path d="M196 140h110v86h-110z M200 144h48v20h-48z M254 144h48v20h-48z" stroke-width="1.2"/>
-   <path d="M30 30h96v90h-96z" stroke-width="1" stroke-dasharray="2 5"/>
-   <path d="M230 240V250M300 240V250M236 245H294" stroke-width="1.4"/>
-   <g stroke="#1B1A17" stroke-opacity=".32" stroke-width="1" stroke-dasharray="7 6">
-    <path d="M270 0H440M270 10H430M410 -6V262M400 18V250M404 250H446M168 30H420"/>
-   </g>
-  </g>
-
-  <!-- Cairo seen from the window (drawn at window coordinates 1056-1484 x 34-232) -->
-  <g id="d-skyline">
-   <rect x="1056" y="34" width="428" height="198" fill="#8FC3DE"/>
-   <circle cx="1408" cy="82" r="24" fill="#F7F1E3" fill-opacity=".85"/>
-   <path d="M1090 70q26-10 52 0M1220 54q20-8 40 0" fill="none" stroke="#F7F1E3" stroke-width="3" stroke-linecap="round" stroke-opacity=".8"/>
-   <g fill="#CFC7B4">
-    <path d="M1056 232V196H1074V182H1102V200H1120V176H1150V232Z"/>
-    <path d="M1124 232L1129 136L1121 125Q1132 106 1143 125L1135 136L1140 232Z"/>
-    <path d="M1132 106V88" stroke="#CFC7B4" stroke-width="2"/>
-    <path d="M1180 232V190H1214V174H1246V232Z"/>
-    <path d="M1286 232V202Q1286 168 1330 162Q1374 168 1374 202V232Z"/>
-    <path d="M1300 186Q1300 172 1314 170Q1318 172 1318 186Z M1342 186Q1342 172 1356 170Q1360 172 1360 186Z" fill="#B9B19F"/>
-    <path d="M1274 232V132L1278 116L1282 132V232Z M1378 232V132L1382 116L1386 132V232Z"/>
-    <path d="M1330 162V150"  stroke="#CFC7B4" stroke-width="2"/>
-   </g>
-   <g fill="#5C6B3C" fill-opacity=".55">
-    <path d="M1056 232V210H1090V200H1098V210H1112V232Z"/>
-    <path d="M1150 232V204H1196V232Z"/><rect x="1160" y="196" width="10" height="8"/><path d="M1182 200a6 6 0 0 1 10 -4" fill="none" stroke="#5C6B3C" stroke-width="1.5"/>
-    <path d="M1236 232V196H1270V232Z"/><rect x="1246" y="188" width="12" height="8"/>
-    <path d="M1396 232V180H1446V232Z"/><rect x="1404" y="170" width="12" height="10"/><rect x="1424" y="172" width="10" height="8"/>
-    <path d="M1438 176a7 7 0 0 1 12 -5" fill="none" stroke="#5C6B3C" stroke-width="1.5"/>
-    <path d="M1446 232V196H1484V232Z"/>
-   </g>
-   <g fill="#F7F1E3" fill-opacity=".5">
-    <rect x="1404" y="192" width="6" height="8"/><rect x="1418" y="192" width="6" height="8"/><rect x="1432" y="192" width="6" height="8"/>
-    <rect x="1404" y="208" width="6" height="8"/><rect x="1432" y="208" width="6" height="8"/><rect x="1160" y="214" width="6" height="7"/><rect x="1176" y="214" width="6" height="7"/>
-   </g>
-  </g>
- </defs>
-</svg>
-
-<!-- compass: the site's menu -->
-<nav class="compass" aria-label="التنقل" data-i18n-aria="nav">
- <button class="compass-btn" aria-expanded="false" aria-controls="compass-menu" data-i18n-aria="navBtn" aria-label="افتح البوصلة">
-  <svg viewBox="0 0 64 64" aria-hidden="true">
-   <circle cx="32" cy="32" r="27" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.5" filter="url(#wob)"/>
-   <circle cx="32" cy="32" r="21" fill="none" stroke="#1B1A17" stroke-opacity=".35" stroke-width="1"/>
-   <path d="M32 6v6M32 52v6M6 32h6M52 32h6" stroke="#1B1A17" stroke-width="2"/>
-   <g class="needle"><path d="M32 13L36 32L32 51L28 32Z" fill="#1B1A17"/><path d="M32 13L36 32H28Z" fill="#D2601A"/></g>
-   <circle cx="32" cy="32" r="3" fill="#F7F1E3" stroke="#1B1A17" stroke-width="1.5"/>
-  </svg>
- </button>
- <span class="compass-room" aria-hidden="true"><i class="compass-dot"></i><span id="compass-room">المكتب</span></span>
- <div class="compass-menu" id="compass-menu" hidden>
-  <ul>
-   <li><a href="#home" data-i18n="mHome">الرئيسية</a></li>
-   <li><a href="#works" data-i18n="mWorks">الأعمال</a></li>
-   <li><a href="#about" data-i18n="mAbout">عني</a></li>
-   <li><a href="#tools" data-i18n="mTools">الأدوات</a></li>
-   <li><a href="#journey" data-i18n="mJourney">مشوار الشغل</a></li>
-   <li><a href="#beyond" data-i18n="mBeyond">ورا الرسومات</a></li>
-   <li><a href="#archive" data-i18n="mArchive">كل الأعمال</a></li>
-   <li><a href="print.html" data-i18n="mCv">السيرة</a></li>
-   <li><a href="https://www.linkedin.com/in/hassan-ahmed-architecture" target="_blank" rel="noopener" data-i18n="mLinkedin">لينكدإن</a></li>
-   <li><a href="https://www.behance.net/Hassan_ahhmd" target="_blank" rel="noopener" data-i18n="mBehance">بهانس</a></li>
-   <li><a href="mailto:Hassan.A.Lasheen@gmail.com" data-i18n="mEmail">إيميل</a></li>
-   <li><a href="#contact" data-i18n="mContact">اتصل بي</a></li>
-  </ul>
- </div>
-</nav>
-<button class="lang" type="button" aria-label="Switch to English" data-i18n-aria="langAria"><span data-i18n="lang">EN</span></button>
-<p class="sr-only" id="announce" aria-live="polite"></p>
-<p class="sr-only" id="desc-turn" data-i18n="descTurn">اسحب لأسفل أو استخدم الأسهم لتلف الغرفة.</p>
-
-<!-- ============================================================
-     THE WORLD: three rooms on a prism that turns 120° on a vertical axis
-     ============================================================ -->
-<main id="world" aria-describedby="desc-turn">
- <div class="ring" id="ring">
-
-  <!-- ROOM 1 · the drawing desk (home) -->
-  <section class="room room--desk" id="room-home" data-room="0" data-hash="home" aria-labelledby="t-home">
-   <svg class="scene scene--wide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="group" aria-labelledby="t-home">
-    <rect width="1600" height="900" fill="#F7F1E3"/>
-    <rect width="1600" height="252" fill="#CFC7B4" fill-opacity=".55"/>
-    <path d="M0 250H1600" stroke="#1B1A17" stroke-width="2.5"/>
-    <rect y="252" width="1600" height="648" fill="#A9805A"/>
-    <g fill="none" stroke="#1B1A17" stroke-opacity=".1" stroke-width="1.6" stroke-linecap="round">
-     <path d="M0 300C380 292 760 318 1600 296"/><path d="M0 382C460 372 900 400 1600 376"/><path d="M0 470C300 462 820 486 1600 466"/>
-     <path d="M0 560C420 548 980 578 1600 552"/><path d="M0 652C520 640 940 668 1600 646"/><path d="M0 760C360 750 900 776 1600 752"/><path d="M0 860C480 848 1000 874 1600 852"/>
-     <path d="M420 520q30-14 60 0q-30 14-60 0M1180 410q24-10 48 0q-24 10-48 0"/>
-    </g>
-    <!-- window -->
-    <g filter="url(#draw)">
-     <rect x="1044" y="22" width="452" height="222" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.5"/>
-     <g clip-path="url(#win-clip)"><use href="#d-skyline"/></g>
-     <rect x="1056" y="34" width="428" height="198" fill="none" stroke="#1B1A17" stroke-width="2"/>
-     <path d="M1270 34V232M1056 132H1484" stroke="#F7F1E3" stroke-width="7"/>
-     <path d="M1270 34V232M1056 132H1484" stroke="#1B1A17" stroke-width="1.4" stroke-opacity=".6"/>
-     <rect x="1030" y="236" width="480" height="14" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.2"/>
-    </g>
-    <!-- lamp light pool (hint 6) -->
-    <ellipse class="lamp-light" cx="560" cy="560" rx="380" ry="270" fill="url(#glow)"/>
-
-    <!-- tracing paper = works -->
-    <g class="obj" id="o-paper" data-go="works" tabindex="0" role="button" aria-label="الورقة المفرودة: الأعمال" data-i18n-aria="oPaper">
-     <g filter="url(#draw)">
-      <path d="M330 300H1250L1300 880H290Z" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M330 300H1250L1300 880H290Z" fill="url(#grid)"/>
-      <rect x="320" y="290" width="54" height="22" transform="rotate(-24 347 301)" fill="#CFC7B4" fill-opacity=".85" stroke="#1B1A17" stroke-width="1.2"/>
-      <rect x="1206" y="290" width="54" height="22" transform="rotate(24 1233 301)" fill="#CFC7B4" fill-opacity=".85" stroke="#1B1A17" stroke-width="1.2"/>
-     </g>
-     <use href="#d-plan" x="790" y="585" filter="url(#wob)"/>
-     <circle class="ink-dot" cx="1060" cy="585" r="3" fill="#1B1A17"/>
-    </g>
-    <foreignObject x="370" y="326" width="860" height="250" class="fo-title">
-     <div xmlns="http://www.w3.org/1999/xhtml" class="title-block">
-      <h1 id="t-home" class="t-hero"><span data-i18n="hero1">أرسمها بإيدي</span><span data-i18n="hero2">وأسلّمها بإيدي</span></h1>
-      <p class="t-sub" data-i18n="heroSub">حسن لاشين · معماري ومصمم داخلي · القاهرة</p>
-     </div>
-    </foreignObject>
-
-    <g filter="url(#draw)">
-     <use href="#d-ruler" transform="translate(334 806) rotate(-6)"/>
-     <use href="#d-eraser" transform="translate(580 694) rotate(14)"/>
-    </g>
-    <path d="M560 740l3 2M572 748l2 1M552 752l2 2M590 744l3 1" stroke="#1B1A17" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
-    <g class="pencil" id="pencil"><use href="#d-pencil" transform="translate(1060 585) rotate(38)" filter="url(#draw)"/></g>
-
-    <use href="#d-tube" transform="translate(1306 428) rotate(8)" filter="url(#draw)"/>
-
-    <g class="obj" data-go="sound" id="o-radio" tabindex="0" role="button" aria-pressed="false" aria-label="الراديو: شغّل صوت المكتب" data-i18n-aria="oRadio">
-     <use href="#d-radio" transform="translate(1300 250)" filter="url(#draw)"/>
-    </g>
-    <g class="obj" data-go="tools" id="o-box" tabindex="0" role="button" aria-label="علبة الأدوات: الأدوات" data-i18n-aria="oBox">
-     <use href="#d-box" transform="translate(1326 566)" filter="url(#draw)"/>
-    </g>
-    <g class="lamp"><use href="#d-lamp" transform="translate(50 142)" filter="url(#draw)"/></g>
-    <g class="obj" data-go="contact" id="o-tea" tabindex="0" role="button" aria-label="كوباية الشاي: خلّي نتكلم" data-i18n-aria="oTea">
-     <use href="#d-tea" transform="translate(150 470)" filter="url(#draw)"/>
-    </g>
-    <g class="obj" data-go="about" id="o-book" tabindex="0" role="button" aria-label="الدفتر المقفول: عني" data-i18n-aria="oBook">
-     <use href="#d-book" transform="translate(34 702) rotate(-9)" filter="url(#draw)"/>
-    </g>
-
-    <g class="dust" fill="#1B1A17" fill-opacity=".25" aria-hidden="true">
-     <circle cx="440" cy="420" r="2"/><circle cx="520" cy="470" r="1.6"/><circle cx="610" cy="400" r="2"/><circle cx="680" cy="520" r="1.4"/>
-     <circle cx="470" cy="560" r="2"/><circle cx="580" cy="610" r="1.6"/><circle cx="720" cy="450" r="2"/><circle cx="640" cy="660" r="1.6"/><circle cx="400" cy="500" r="1.4"/>
-    </g>
-
-    <g class="lbls" aria-hidden="true">
-     <text class="lbl" data-for="o-paper" x="410" y="290" data-i18n="lPaper">الأعمال</text>
-     <text class="lbl" data-for="o-radio" x="1400" y="414" data-i18n="lRadio">الراديو</text>
-     <text class="lbl" data-for="o-box" x="1455" y="828" data-i18n="lBox">الأدوات</text>
-     <text class="lbl" data-for="o-tea" x="214" y="460" data-i18n="lTea">نتكلم؟</text>
-     <text class="lbl" data-for="o-book" x="230" y="700" data-i18n="lBook">عني</text>
-    </g>
-   </svg>
-
-   <!-- the same desk, recomposed for a tall phone screen -->
-   <svg class="scene scene--tall" viewBox="0 0 600 1084" role="group" aria-labelledby="t-home-m">
-    <rect width="600" height="1084" fill="#F7F1E3"/>
-    <rect width="600" height="150" fill="#CFC7B4" fill-opacity=".55"/>
-    <path d="M0 150H600" stroke="#1B1A17" stroke-width="2.5"/>
-    <rect y="151" width="600" height="933" fill="#A9805A"/>
-    <g fill="none" stroke="#1B1A17" stroke-opacity=".1" stroke-width="1.6"><path d="M0 230C200 222 400 240 600 226"/><path d="M0 480C220 470 380 494 600 476"/><path d="M0 900C200 890 420 912 600 896"/></g>
-    <g filter="url(#draw)" transform="translate(-110 0)">
-     <rect x="326" y="16" width="248" height="128" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.5"/>
-     <g clip-path="url(#win-clip-t)"><use href="#d-skyline" transform="translate(336 26) scale(.533) translate(-1056 -34)"/></g>
-     <rect x="336" y="26" width="228" height="108" fill="none" stroke="#1B1A17" stroke-width="2"/>
-     <path d="M450 26V134" stroke="#F7F1E3" stroke-width="6"/>
-    </g>
-    <ellipse class="lamp-light" cx="230" cy="420" rx="260" ry="220" fill="url(#glow)"/>
-    <g class="lamp"><use href="#d-lamp" transform="translate(-20 70) scale(.62)" filter="url(#draw)"/></g>
-    <g class="obj" data-go="sound" tabindex="0" role="button" aria-pressed="false" aria-label="الراديو: شغّل صوت المكتب" data-i18n-aria="oRadio">
-     <use href="#d-radio" transform="translate(388 168) scale(.86)" filter="url(#draw)"/>
-    </g>
-    <g class="obj" data-go="works" tabindex="0" role="button" aria-label="الورقة المفرودة: الأعمال" data-i18n-aria="oPaper">
-     <g filter="url(#draw)">
-      <path d="M44 300H556L580 836H20Z" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M44 300H556L580 836H20Z" fill="url(#grid)"/>
-     </g>
-     <use href="#d-plan" transform="translate(200 610) scale(.78)" filter="url(#wob)"/>
-    </g>
-    <foreignObject x="60" y="320" width="480" height="260" class="fo-title">
-     <div xmlns="http://www.w3.org/1999/xhtml" class="title-block title-block--tall">
-      <p id="t-home-m" class="t-hero" aria-hidden="true"><span data-i18n="hero1">أرسمها بإيدي</span><span data-i18n="hero2">وأسلّمها بإيدي</span></p>
-      <p class="t-sub" data-i18n="heroSub">حسن لاشين · معماري ومصمم داخلي · القاهرة</p>
-     </div>
-    </foreignObject>
-    <use href="#d-ruler" transform="translate(48 790) rotate(-5) scale(.6)" filter="url(#draw)"/>
-    <use href="#d-pencil" transform="translate(410 610) rotate(40) scale(.8)" filter="url(#draw)"/>
-    <g class="obj" data-go="contact" tabindex="0" role="button" aria-label="كوباية الشاي: خلّي نتكلم" data-i18n-aria="oTea">
-     <use href="#d-tea" transform="translate(30 860) scale(.9)" filter="url(#draw)"/>
-    </g>
-    <g class="obj" data-go="about" tabindex="0" role="button" aria-label="الدفتر المقفول: عني" data-i18n-aria="oBook">
-     <use href="#d-book" transform="translate(178 878) rotate(-6) scale(.8)" filter="url(#draw)"/>
-    </g>
-    <g class="obj" data-go="tools" tabindex="0" role="button" aria-label="علبة الأدوات: الأدوات" data-i18n-aria="oBox">
-     <use href="#d-box" transform="translate(402 862) scale(.7)" filter="url(#draw)"/>
-    </g>
-    <g class="lbls lbls--on" aria-hidden="true">
-     <text class="lbl" x="88" y="1068" data-i18n="lTea">نتكلم؟</text>
-     <text class="lbl" x="262" y="1068" data-i18n="lBook">عني</text>
-     <text class="lbl" x="490" y="1068" data-i18n="lBox">الأدوات</text>
-     <text class="lbl" x="300" y="292" data-i18n="lPaper">الأعمال</text>
-    </g>
-   </svg>
-   <p class="room-hint" data-line="0" data-i18n="hint0">اسحب لتحت</p>
-   <svg class="finger" viewBox="0 0 40 60" aria-hidden="true"><path d="M16 58V24a5 5 0 0 1 10 0v14l6 2a5 5 0 0 1 4 6l-3 12" fill="#F7F1E3" stroke="#1B1A17" stroke-width="1.5" stroke-linejoin="round"/></svg>
-  </section>
-
-  <!-- ROOM 2 · the drawing board (works) -->
-  <section class="room room--board" id="room-works" data-room="1" data-hash="works" aria-labelledby="t-works">
-   <div class="board-room">
-    <h2 class="room-h" id="t-works"><span data-i18n="works1">أعمال</span><span data-i18n="works2">مختارة</span></h2>
-    <div class="board">
-     <div class="board-surface paper">
-      <ol class="sheets" id="sheets" aria-label="ثمانية مشاريع مختارة" data-i18n-aria="sheetsAria"></ol>
-      <p class="board-note" id="board-note" hidden></p>
-     </div>
-     <button class="drawer" type="button" data-go="archive">
-      <span class="drawer-handle" aria-hidden="true"></span>
-      <span class="drawer-label" data-i18n="drawer">كل الأعمال</span>
-     </button>
+  <!-- 1. HOME: the studio. Scroll pulls the camera back from the pen to the whole room -->
+  <section class="scene is-on" id="s-home" data-hash="home" data-name="البداية" data-name-en="Home" aria-label="البداية">
+    <div class="cam" id="home-cam">
+      <img class="bg" src="scenes/01-home-1920.webp" srcset="scenes/01-home-1280.webp 1280w, scenes/01-home-1920.webp 1920w, scenes/01-home-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: حسن قاعد على ترابيزة الرسم في مرسمه بيرسم مسقط، وجنبه راديو قديم ودفتر وصينية عينات خامات، وورا منه لوحة رسم عليها واجهة نيوكلاسيك، وخوذة وجهاز مساحة على الرف، والشباك المفتوح بيطل على النيل وبرج القاهرة والمآذن." data-en-alt="Painted scene: Hassan at his drafting table drawing a plan, with an old radio, a notebook and a tray of material samples, a drawing board with a neoclassical facade behind him, a helmet and a theodolite on the shelf, and an open window onto the Nile, the Cairo Tower and minarets." fetchpriority="high">
+      <div class="spots" id="spots" data-scene="home"></div>
+      <span class="steam" data-x="38.3" data-y="59.5" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
-   </div>
-   <p class="room-hint" data-line="1" data-i18n="hint1">افتح الورقة</p>
+    <div class="hero">
+      <p class="chip"><i></i><span data-en="Hi, I'm Hassan Lasheen | Architect & interior designer">أهلًا، أنا حسن لاشين | معماري ومصمم داخلي</span></p>
+      <h1 class="giant"><span data-en="I draw it by hand">أرسمها بإيدي</span><span class="row2"><span data-en="and hand it over">وأسلّمها بإيدي</span>
+        <span class="player" role="group" aria-label="مشغل صوت المرسم" data-en-aria="Studio sound player">
+          <span class="reel r1" aria-hidden="true"></span>
+          <span class="pl-mid"><b data-en="STUDIO SOUND">صوت المرسم</b>
+            <input type="range" id="seek" min="0" max="300" value="0" aria-label="مكان الصوت" data-en-aria="Sound position">
+            <span class="pl-t"><i id="t-now">0:00</i><i>5:00</i></span>
+            <button type="button" id="play" class="play" aria-label="شغّل صوت المرسم" data-en-aria="Play the studio sound"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          </span>
+          <span class="reel r2" aria-hidden="true"></span>
+        </span></span></h1>
+    </div>
+    <p class="cue" id="home-cue"><span data-en="Scroll">اسحب لتحت</span> <svg viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></p>
+    <p class="cue cue2" id="spot-cue"><span data-en="Pick anything in the room">دوس على أي حاجة في المرسم</span> <svg viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg></p>
   </section>
 
-  <!-- ROOM 3 · the notebook (about) -->
-  <section class="room room--notebook" id="room-about" data-room="2" data-hash="about" aria-labelledby="t-about">
-   <h2 class="sr-only" id="t-about" data-i18n="aboutH">عني: دفتر الشغل</h2>
-   <div class="nb-desk">
-    <svg class="nb-pencil" viewBox="-4 -14 300 28" aria-hidden="true"><use href="#d-pencil" filter="url(#draw)"/></svg>
-    <div class="book is-closed" id="book" tabindex="0" role="region" aria-roledescription="دفتر" aria-label="دفتر الشغل. استخدم الأسهم لقلب الصفحات." data-i18n-aria="bookAria">
-     <!-- leaf 0: cover / inside cover -->
-     <div class="leaf" data-leaf="0">
-      <div class="face front cover">
-       <div class="cover-label"><span class="hand" data-i18n="coverLbl">دفتر الشغل</span><span class="cover-name" data-i18n="name">حسن لاشين</span></div>
-       <button class="cover-open" type="button" data-i18n="openBook">دفتر الشغل، افتحه</button>
-      </div>
-      <div class="face back inside-cover paper">
-       <div class="pg">
-        <p class="hand big" data-i18n="ic1">لو لقيت الدفتر ده</p>
-        <p class="hand big" data-i18n="ic2">رجّعه لصاحبه</p>
-        <p class="ic-name" data-i18n="name">حسن لاشين</p>
-        <p class="ic-line" dir="ltr">Hassan.A.Lasheen@gmail.com</p>
-        <p class="ic-line" dir="ltr">+20 109 697 8258</p>
-        <p class="hand ic-city" data-i18n="cairo">القاهرة</p>
-       </div>
-      </div>
-     </div>
-     <!-- leaf 1: portrait / who am I -->
-     <div class="leaf" data-leaf="1">
-      <div class="face front paper grid">
-       <div class="pg pg-portrait">
-        <figure class="portrait"><img src="a/me/portrait.webp" width="400" height="431" alt="بورتريه مرسوم لحسن لاشين" data-i18n-alt="portraitAlt" loading="lazy"></figure>
-        <p class="hand big center" data-i18n="p1line">معماري بيحب يرسم المساحة قبل ما يبنيها</p>
-       </div>
-       <span class="flip-corner" aria-hidden="true"></span>
-       <span class="sticky" aria-hidden="true"><i>؟</i></span>
-      </div>
-      <div class="face back paper grid">
-       <div class="pg">
-        <h3 class="pg-h" data-i18n="whoH">أنا مين</h3>
-        <p data-i18n="who1">بقود التصميم المعماري والداخلي من الفكرة لحد التسليم، وبنسّق الموقع وبتابع التفاصيل بنفسي.</p>
-        <p data-i18n="who2">درست هندسة العمارة في CIC بالجيزة من 2019 لـ 2024، والشهادة معتمدة من Cape Breton University في كندا. اتدربت في الموقع مع أوراسكوم في زد بارك، ومع ريدكون في لينير بارك.</p>
-        <p class="hand" data-i18n="who3">عربي لغتي الأم، وإنجليزي في الشغل.</p>
-       </div>
-      </div>
-     </div>
-     <!-- leaf 2: things I love / work log -->
-     <div class="leaf" data-leaf="2">
-      <div class="face front paper grid">
-       <div class="pg">
-        <h3 class="pg-h" data-i18n="loveH">حاجات بحبها</h3>
-        <div class="polaroids">
-         <figure class="pol" style="--r:-4deg"><svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" fill="#8FC3DE" fill-opacity=".35"/><use href="#d-tea" transform="translate(26 6) scale(.42)"/></svg><figcaption class="hand" data-i18n="pol1">شاي</figcaption></figure>
-         <figure class="pol" style="--r:3deg"><svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" fill="#CFC7B4" fill-opacity=".5"/><use href="#d-pencil" transform="translate(12 30) rotate(8) scale(.26)"/><use href="#d-pencil" transform="translate(16 50) rotate(-6) scale(.26)"/></svg><figcaption class="hand" data-i18n="pol2">أقلام</figcaption></figure>
-         <figure class="pol" style="--r:-2deg"><svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" fill="#F7F1E3"/><use href="#d-plan" transform="translate(12 10) scale(.17)"/></svg><figcaption class="hand" data-i18n="pol3">مخططات</figcaption></figure>
-         <figure class="pol" style="--r:5deg"><svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" fill="#F7F1E3"/><g fill="none" stroke="#2E5F7A" stroke-width="1.6"><path d="M20 70V20H60V70M20 20L60 20M28 70V28H52V70M28 46H52"/><path d="M60 70H86M60 62h8v8M74 62h8v8" stroke-width="1"/><circle cx="40" cy="38" r="3"/></g></svg><figcaption class="hand" data-i18n="pol4">تفاصيل تنفيذ</figcaption></figure>
-         <figure class="pol" style="--r:-3deg"><svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" fill="#E3A06A" fill-opacity=".45"/><path d="M0 64L22 30L44 64Z M30 64L56 22L82 64Z" fill="#A9805A" stroke="#1B1A17" stroke-width="1.3"/><circle cx="80" cy="18" r="7" fill="#F7F1E3"/></svg><figcaption class="hand" data-i18n="pol5">مشاريع سفر</figcaption></figure>
-        </div>
-       </div>
-       <span class="flip-corner" aria-hidden="true"></span>
-      </div>
-      <div class="face back paper grid">
-       <div class="pg">
-        <h3 class="pg-h" data-i18n="logH">سجل الشغل</h3>
-        <ol class="stamps">
-         <li><b>2019</b><span data-i18n="s2019">بدأت هندسة العمارة في CIC، وأول مرة AutoCAD وPhotoshop</span></li>
-         <li><b>2021</b><span data-i18n="s2021">Revit و3ds Max</span></li>
-         <li><b>2022</b><span data-i18n="s2022">Lumion للرندر والأنيميشن</span></li>
-         <li><b>2023</b><span data-i18n="s2023">تدريب موقع مع ريدكون في لينير بارك: لاندسكيب وتشطيب خارجي</span></li>
-         <li><b>2024</b><span data-i18n="s2024">تدريب موقع مع أوراسكوم في زد بارك: حوائط ستائرية وعزل وGRC، والتخرج</span></li>
-         <li><b>2025</b><span data-i18n="s2025">D5 Render</span></li>
-         <li class="now"><b>2026</b><span data-i18n="s2026">لسه بتعلّم</span></li>
-        </ol>
-       </div>
-      </div>
-     </div>
-     <!-- leaf 3: tools / last page -->
-     <div class="leaf" data-leaf="3">
-      <div class="face front paper grid" id="page-tools">
-       <div class="pg">
-        <h3 class="pg-h" data-i18n="toolsH">الأدوات</h3>
-        <ul class="tools" aria-label="الأدوات" data-i18n-aria="toolsH">
-         <li class="tool" tabindex="0" style="--x:6%;--y:8%;--r:-8deg"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 14H110V30H70V112H52V30H10Z" fill="#A9805A" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round" filter="url(#draw)"/><path d="M60 40v66" stroke="#1B1A17" stroke-opacity=".3"/></svg><span class="tl"><b>AutoCAD</b><i data-i18n="tAutocad">مسطرة T · 2019 · مخططات تنفيذية وتفاصيل</i></span></li>
-         <li class="tool" tabindex="0" style="--x:38%;--y:4%;--r:6deg"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 106L106 106L14 14Z" fill="#8FC3DE" fill-opacity=".6" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round" filter="url(#draw)"/><path d="M32 92L74 92L32 50Z" fill="#F7F1E3" stroke="#1B1A17" stroke-width="1.5"/></svg><span class="tl"><b>Revit</b><i data-i18n="tRevit">مثلث · 2021 · BIM</i></span></li>
-         <li class="tool" tabindex="0" style="--x:70%;--y:10%;--r:-14deg"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 52L112 40L114 62L10 74Z" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2.5" filter="url(#draw)"/><path d="M24 70l-1-8M36 69l-1-12M48 68l-1-8M60 66l-1-12M72 65l-1-8M84 63l-1-12M96 62l-1-8" stroke="#1B1A17" stroke-width="1.2"/></svg><span class="tl"><b>SketchUp</b><i data-i18n="tSketchup">مسطرة مقياس · نمذجة سريعة</i></span></li>
-         <li class="tool" tabindex="0" style="--x:8%;--y:44%;--r:10deg"><svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#draw)" stroke="#1B1A17" stroke-width="2.5" stroke-linecap="round"><path d="M60 22L30 108M60 22L90 108" fill="none"/><circle cx="60" cy="18" r="8" fill="#CFC7B4"/><path d="M90 108l4 -12" stroke-width="3"/></g><path d="M44 72h32" stroke="#1B1A17" stroke-width="1.5"/></svg><span class="tl"><b>3ds Max</b><i data-i18n="t3ds">برجل · 2021 · نمذجة وتجهيز المشاهد</i></span></li>
-         <li class="tool" tabindex="0" style="--x:40%;--y:42%;--r:-4deg"><svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#draw)" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="44" cy="104" rx="28" ry="8" fill="#5C6B3C"/><path d="M44 98L60 54L84 46" fill="none"/><path d="M78 36L100 30L110 58Q96 70 76 62Z" fill="#5C6B3C"/></g><circle cx="93" cy="66" r="10" fill="#D2601A" fill-opacity=".25"/></svg><span class="tl"><b>Lumion</b><i data-i18n="tLumion">أباجورة صغيرة · 2022 · أنيميشن ورندر</i></span></li>
-         <li class="tool" tabindex="0" style="--x:72%;--y:46%;--r:8deg"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12L100 92H20Z" fill="#8FC3DE" fill-opacity=".45" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round" filter="url(#draw)"/><path d="M60 12L68 92" stroke="#1B1A17" stroke-opacity=".5"/><path d="M2 60L44 56M76 52l40 -14M78 58l40 4" stroke="#D2601A" stroke-width="2" stroke-opacity=".7"/></svg><span class="tl"><b>D5 Render</b><i data-i18n="tD5">منشور زجاج · 2025 · رندر لحظي</i></span></li>
-         <li class="tool" tabindex="0" style="--x:20%;--y:76%;--r:-30deg"><svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#draw)" stroke="#1B1A17" stroke-width="2.2" stroke-linejoin="round"><rect x="12" y="54" width="70" height="12" rx="5" fill="#A9805A"/><rect x="82" y="52" width="14" height="16" fill="#CFC7B4"/><path d="M96 52Q116 60 96 68Z" fill="#D2601A"/></g></svg><span class="tl"><b>Photoshop</b><i data-i18n="tPs">فرشاة · 2019 · معالجة ومود بورد</i></span></li>
-         <li class="tool" tabindex="0" style="--x:58%;--y:76%;--r:12deg"><svg viewBox="0 0 120 120" aria-hidden="true"><g filter="url(#draw)" stroke="#1B1A17" stroke-width="2.2"><rect x="38" y="20" width="44" height="12" rx="3" fill="#A9805A"/><rect x="38" y="88" width="44" height="12" rx="3" fill="#A9805A"/><rect x="44" y="32" width="32" height="56" fill="#5C6B3C"/></g><path d="M44 40h32M44 48h32M44 56h32M44 64h32M44 72h32M44 80h32" stroke="#F7F1E3" stroke-opacity=".4"/><path d="M76 60q20 4 30 30" fill="none" stroke="#5C6B3C" stroke-width="2"/></svg><span class="tl"><b>AI</b><i data-i18n="tAi">بكرة خيط · تسريع الفكرة</i></span></li>
-        </ul>
-        <p class="hand tool-hint" data-i18n="toolHint">قرّب على أي أداة</p>
-       </div>
-      </div>
-      <div class="face back paper grid">
-       <div class="pg pg-end">
-        <p class="hand big" data-i18n="end1">الدفتر لسه فيه صفحات فاضية</p>
-        <p data-i18n="end2">لو عندك مكان محتاج يترسم، الصفحة الجاية بتاعتك.</p>
-        <a class="ink-btn" href="#contact" data-go="contact" data-i18n="end3">ورينا اللي عندك</a>
-       </div>
-      </div>
-     </div>
-     <!-- leaf 4: back cover (not flippable) -->
-     <div class="leaf leaf--last" data-leaf="4">
-      <div class="face front paper grid"><div class="pg pg-back"><p class="hand" data-i18n="backNote">آخر صفحة</p></div></div>
-      <div class="face back cover"></div>
-     </div>
+  <!-- 2. WORKS: the drawing board. Open the bright sheet and the camera dives into it -->
+  <section class="scene" id="s-works" data-hash="works" data-name="الشغل" data-name-en="Work" aria-label="شغل مختار" hidden>
+    <div class="cam" id="works-cam">
+      <img class="bg" src="scenes/03-works-1920.webp" srcset="scenes/03-works-1280.webp 1280w, scenes/03-works-1920.webp 1920w, scenes/03-works-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: لوحة رسم خشب على حامل في ركن المرسم، متدبّس عليها واجهات ومناظير ومساقط، وفي النص ورقة بيضاء فاضية، وجنبها لمبة نحاس ورولات ورق." data-en-alt="Painted scene: a wooden drawing board on an easel, pinned with facades, perspectives and plans, a blank white sheet in the middle, a brass lamp and paper rolls beside it.">
+      <button type="button" class="sheet" id="sheet-glow" data-x="58.3" data-y="32.2" data-w="21.7" data-h="26.8" aria-label="الورقة الفاضية: افتحها تشوف الشغل" data-en-aria="The blank sheet: open it to see the work"><span class="sheet-in" id="sheet-in"></span></button>
     </div>
-    <div class="nb-strip" id="nb-strip" aria-label="صفحات الدفتر" data-i18n-aria="stripAria"></div>
-   </div>
-   <p class="room-hint" data-line="2" data-i18n="hint2">دفتر الشغل، افتحه</p>
+    <h2 class="giant g2"><span data-en="Selected">شغل</span><span data-en="work">مختار</span></h2>
+    <button class="open-btn" id="open-board" type="button"><span data-en="Open the board">افتح اللوحة</span></button>
+    <p class="cue show"><span data-en="Scroll, or tap the bright sheet">اسحب، أو دوس على الورقة المنوّرة</span> <svg viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg></p>
   </section>
 
-  <!-- ROOM 4 · the site walk (work journey): one surveyor's flag for each stop -->
-  <section class="room room--site" id="room-journey" data-room="3" data-hash="journey" aria-labelledby="t-journey">
-   <svg class="site-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect width="1600" height="900" fill="#8FC3DE" fill-opacity=".35"/>
-    <rect width="1600" height="900" fill="url(#dusk)" opacity=".35"/>
-    <g fill="#CFC7B4" stroke="#1B1A17" stroke-width="1.6" stroke-opacity=".5" filter="url(#draw)">
-     <path d="M60 400V250h120v150M210 400V200h90v200M1180 400V230h110v170M1320 400V280h160v120"/>
-    </g>
-    <g fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-linejoin="round" filter="url(#draw)">
-     <path d="M760 400V110M760 110H1040M760 110H660M1000 110l-30 50M760 150l40-40M760 200l40-50M760 250l40-50M760 300l40-50M760 350l40-50"/>
-     <path d="M1030 110v80" stroke-width="1.4"/><rect x="1018" y="190" width="24" height="18" fill="#D2601A"/>
-     <rect x="660" y="104" width="34" height="22" fill="#5C6B3C"/>
-    </g>
-    <path d="M0 400H1600V900H0Z" fill="#E3D3B0"/>
-    <path d="M0 400H1600" stroke="#1B1A17" stroke-width="2.5"/>
-    <g stroke="#1B1A17" stroke-opacity=".12" stroke-width="1.5" fill="none"><path d="M0 470C300 462 700 478 1600 466M0 620C400 610 900 632 1600 612M0 790C500 778 1100 800 1600 784"/></g>
-    <path class="site-path" d="M1490 640C1350 560 1250 520 1140 540S960 640 860 600S720 470 610 500S430 640 320 610S170 520 90 540" fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-dasharray="10 9" stroke-linecap="round"/>
-    <g filter="url(#draw)">
-     <path d="M1500 700l-40 70M1500 700l0 80M1500 700l40 70" stroke="#1B1A17" stroke-width="3" fill="none"/>
-     <rect x="1478" y="676" width="44" height="26" rx="4" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/><circle cx="1490" cy="689" r="6" fill="#2E5F7A"/>
-     <path d="M190 760h140l-20 40H210Z" fill="#A9805A" stroke="#1B1A17" stroke-width="2"/><path d="M200 760l30-40h80l20 40" fill="#CFC7B4" stroke="#1B1A17" stroke-width="2"/>
-     <path d="M560 800l60-12 40 18-60 14Z" fill="#D2601A" stroke="#1B1A17" stroke-width="2"/>
-    </g>
-   </svg>
-   <div class="site-room">
-    <h2 class="room-h site-h" id="t-journey"><span data-i18n="jour1">مشوار</span><span data-i18n="jour2">الشغل</span></h2>
-    <ol class="stops" id="stops" aria-label="محطات الشغل" data-i18n-aria="stopsAria">
-     <li style="--x:7%;--y:71%"><button class="stop" type="button" data-stop="0" aria-pressed="false"><span class="stop-y">2019</span><span class="stop-t" data-i18n="st0t">أول خط</span></button></li>
-     <li style="--x:28.7%;--y:60%"><button class="stop" type="button" data-stop="1" aria-pressed="false"><span class="stop-y">2021</span><span class="stop-t" data-i18n="st1t">أول موديل</span></button></li>
-     <li style="--x:46.2%;--y:66.7%"><button class="stop" type="button" data-stop="2" aria-pressed="false"><span class="stop-y">2022</span><span class="stop-t" data-i18n="st2t">أول ضوء</span></button></li>
-     <li style="--x:61.9%;--y:55.6%"><button class="stop" type="button" data-stop="3" aria-pressed="false"><span class="stop-y">2023</span><span class="stop-t" data-i18n="st3t">أول موقع</span></button></li>
-     <li style="--x:80%;--y:67.8%"><button class="stop" type="button" data-stop="4" aria-pressed="false"><span class="stop-y">2024</span><span class="stop-t" data-i18n="st4t">الواجهات</span></button></li>
-     <li style="--x:94.4%;--y:60%"><button class="stop" type="button" data-stop="5" aria-pressed="false"><span class="stop-y">2025–26</span><span class="stop-t" data-i18n="st5t">من الفكرة للمفتاح</span></button></li>
-    </ol>
-    <div class="signboard" id="signboard" aria-live="polite">
-     <span class="sb-legs" aria-hidden="true"></span>
-     <div class="sb-face">
-      <p class="sc sc-intro hand" data-i18n="stIntro">كل علَم محطة. دوس عليه تقرا اللي حصل فيها.</p>
-      <div class="sc" data-stop="0" hidden><p class="sc-y">2019</p><h3 data-i18n="st0t">أول خط</h3><p data-i18n="st0p">بدأت دراسة العمارة في CIC بالجيزة، وأول مرة أفتح AutoCAD وPhotoshop.</p></div>
-      <div class="sc" data-stop="1" hidden><p class="sc-y">2021</p><h3 data-i18n="st1t">أول موديل</h3><p data-i18n="st1p">اتعلمت Revit و3ds Max، وبقيت أبني المكان قبل ما أرسمه.</p></div>
-      <div class="sc" data-stop="2" hidden><p class="sc-y">2022</p><h3 data-i18n="st2t">أول ضوء</h3><p data-i18n="st2p">Lumion للرندر والأنيميشن: إزاي المكان يبان في النور قبل ما يتبني.</p></div>
-      <div class="sc" data-stop="3" hidden><p class="sc-y">2023</p><h3 data-i18n="st3t">أول موقع</h3><p data-i18n="st3p">تدريب في الموقع مع ريدكون في Linear Park: لاندسكيب وتشطيبات خارجية.</p></div>
-      <div class="sc" data-stop="4" hidden><p class="sc-y">2024</p><h3 data-i18n="st4t">الواجهات</h3><p data-i18n="st4p">تدريب مع أوراسكوم في Zed Park: حوائط ستائرية وعزل وGRC. وتخرجت بشهادة معتمدة من Cape Breton University في كندا.</p></div>
-      <div class="sc" data-stop="5" hidden><p class="sc-y">2025–26</p><h3 data-i18n="st5t">من الفكرة للمفتاح</h3><p data-i18n="st5p">بقود التصميم المعماري والداخلي من الفكرة لحد التسليم، وD5 للرندر اللحظي. ومنهم شقة نيوكلاسيك اتنفذت واتسلّمت مفتاح.</p></div>
-     </div>
-    </div>
-   </div>
-   <p class="room-hint" data-line="3" data-i18n="hint3">دوس على أي علَم</p>
+  <!-- 3. ABOUT: the sketchbook -->
+  <section class="scene" id="s-about" data-hash="about" data-name="الدفتر" data-name-en="About" aria-label="عني" hidden>
+    <div class="cam"><img class="bg" src="scenes/04-about-1920.webp" srcset="scenes/04-about-1280.webp 1280w, scenes/04-about-1920.webp 1920w, scenes/04-about-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة من فوق: دفتر اسكتشات مفتوح، الصفحة اليمين فيها رسومات لعقود ومشربية ومسقط وصور للقاهرة القديمة، والشمال فاضية إلا من اسكتش عقد، وجنبه أقلام وبرجل نحاس وكوباية شاي بالنعناع." data-en-alt="Painted top-down scene: an open sketchbook with studies of arches, a mashrabiya, a plan and photos of old Cairo on one page, a nearly blank page with one arch sketch, pencils, a brass compass and mint tea."></div>
+    <article class="page about-card reveal" data-x="51.6" data-y="41" data-w="27.4" data-h="47" data-desk-only>
+      <h2 class="t2" data-en="Who I am">أنا مين</h2>
+      <p data-en="I lead architectural and interior design from the first idea to handover, and I coordinate the site and follow the details myself.">بقود التصميم المعماري والداخلي من الفكرة لحد التسليم، وبنسّق الموقع وبتابع التفاصيل بنفسي.</p>
+      <p data-en="I studied architecture at CIC in Giza from 2019 to 2024, with a degree accredited by Cape Breton University in Canada. I trained on site with Orascom at Zed Park and with Redcon at Linear Park.">درست هندسة العمارة في CIC بالجيزة من 2019 لـ 2024، والشهادة معتمدة من Cape Breton University في كندا. اتدربت في الموقع مع أوراسكوم في زد بارك، ومع ريدكون في لينير بارك.</p>
+      <p data-en="Arabic is my first language, and I work in English.">عربي لغتي الأم، وإنجليزي في الشغل.</p>
+      <p class="loves"><span data-en="Things I love:">حاجات بحبها:</span> <i data-en="tea">شاي</i> <i data-en="pens">أقلام</i> <i data-en="drawings">مخططات</i> <i data-en="details">تفاصيل</i> <i data-en="building sites">تنفيذ مشاريع</i> <i data-en="travel">سفر</i></p>
+    </article>
+    <section class="ring-wrap reveal" aria-labelledby="ring-h">
+      <h3 id="ring-h" class="t3" data-en="My tools ring">حلقة الأدوات</h3>
+      <div class="ring" id="ring" role="group" aria-label="حلقة أدوات. عدّي عليها أو اتنقل بالـ Tab" data-en-aria="A ring of tools. Hover or tab through the tags."></div>
+      <button type="button" class="shake" id="shake" data-en="Give the ring a shake">هزّ الحلقة</button>
+    </section>
   </section>
 
-  <!-- ROOM 5 · the sample table: prints and material samples you can move, and a tape measure you can pull -->
-  <section class="room room--table" id="room-beyond" data-room="4" data-hash="beyond" aria-labelledby="t-beyond">
-   <div class="table-room">
-    <header class="table-head">
-     <h2 class="room-h" id="t-beyond"><span data-i18n="bey1">ورا</span><span data-i18n="bey2">الرسومات</span></h2>
-     <p class="bey-sub hand" data-i18n="beySub">طبعات من مشاريع تانية وعينات على الترابيزة. حرّك أي حاجة، ودوس على الطبعة تكبر.</p>
-    </header>
-    <div class="mtable" id="mtable" aria-label="ترابيزة العينات" data-i18n-aria="tableAria">
-     <div class="mt-item mt-sample" tabindex="0" style="--x:6%;--y:8%;--r:-8deg"><span class="sw sw-marble"></span><span class="hand" data-i18n="smMarble">رخام</span></div>
-     <div class="mt-item mt-sample" tabindex="0" style="--x:20%;--y:58%;--r:6deg"><span class="sw sw-oak"></span><span class="hand" data-i18n="smOak">خشب بلوط</span></div>
-     <div class="mt-item mt-sample" tabindex="0" style="--x:47%;--y:66%;--r:-4deg"><span class="sw sw-terrazzo"></span><span class="hand" data-i18n="smTerrazzo">تيرازو</span></div>
-     <div class="mt-item mt-sample" tabindex="0" style="--x:84%;--y:62%;--r:9deg"><span class="sw sw-linen"></span><span class="hand" data-i18n="smLinen">كتان</span></div>
-     <div class="mt-item mt-fan" tabindex="0" style="--x:86%;--y:8%;--r:14deg"><span class="fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="hand" data-i18n="smFan">مروحة ألوان</span></div>
-     <div class="tape" id="tape" style="--x:62%;--y:84%">
-      <span class="tape-case" aria-hidden="true"><i></i></span>
-      <span class="tape-strip" aria-hidden="true"><b class="tape-read" id="tape-read"></b></span>
-      <button class="tape-tab" type="button" aria-label="اسحب المتر" data-i18n-aria="tapeAria"></button>
-     </div>
+  <!-- 4. JOURNEY: the site walk -->
+  <section class="scene" id="s-journey" data-hash="journey" data-name="المشوار" data-name-en="Journey" aria-label="مشوار الشغل" hidden>
+    <div class="cam"><img class="bg" src="scenes/05-journey-1920.webp" srcset="scenes/05-journey-1280.webp 1280w, scenes/05-journey-1920.webp 1920w, scenes/05-journey-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: موقع إنشاء على أطراف مدينة جديدة وقت الشروق، فيه طريق ترابي متعرّج عليه أعلام مساحة برتقالي، وونش برجي ومبنى بالسقالات وجهاز مساحة على حامل." data-en-alt="Painted scene: a building site on the edge of a new city at sunrise, a winding dirt road marked with orange survey flags, a tower crane, a scaffolded building and a surveying instrument on a tripod.">
+      <ol class="flags" id="flags" aria-label="محطات المشوار" data-en-aria="Journey stops"></ol>
     </div>
-   </div>
-   <p class="room-hint" data-line="4" data-i18n="hint4">اسحب أي حاجة</p>
-   <footer class="foot" data-i18n="foot">© 2026 حسن لاشين · الرسومات مرسومة بالإيد · القاهرة</footer>
+    <h2 class="giant g2 small"><span data-en="The">مشوار</span><span data-en="journey">الشغل</span></h2>
+    <aside class="board paper" id="board" aria-live="polite"><p class="board-intro" data-en="Every flag is a stop. Tap one to read what happened there.">كل علَم محطة. دوس عليه تقرا اللي حصل فيها.</p></aside>
   </section>
- </div>
+
+  <!-- 5. BEYOND: the material table -->
+  <section class="scene" id="s-beyond" data-hash="beyond" data-name="الخامات" data-name-en="Materials" aria-label="ورا الرسومات" hidden>
+    <div class="cam"><img class="bg" src="scenes/06-beyond-1920.webp" srcset="scenes/06-beyond-1280.webp 1280w, scenes/06-beyond-1920.webp 1920w, scenes/06-beyond-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة من فوق: ترابيزة خشب قديمة عليها لوح رخام وقطعة خشب بلوط وتيرازو وقماش كتان وزاوية نحاس وماكيت أبيض ومروحة ألوان ومتر أصفر." data-en-alt="Painted top-down scene: an old wooden table with a marble slab, a piece of oak, terrazzo, linen, a brass profile, a white model, a colour fan and a yellow tape measure.">
+      <div class="spots on" id="spots-beyond"></div>
+      <div class="prints" id="prints"></div>
+    </div>
+    <h2 class="giant g2 small"><span data-en="Behind">ورا</span><span data-en="the drawings">الرسومات</span></h2>
+    <p class="cue show"><span data-en="Drag the prints, tap one to enlarge">حرّك الصور، ودوس على أي واحدة تكبر</span></p>
+  </section>
+
+  <!-- 6. CONTACT: the rooftop -->
+  <section class="scene" id="s-contact" data-hash="contact" data-name="السطح" data-name-en="Contact" aria-label="كلمني" hidden>
+    <div class="cam" id="contact-cam"><img class="bg" src="scenes/07-contact-1920.webp" srcset="scenes/07-contact-1280.webp 1280w, scenes/07-contact-1920.webp 1920w, scenes/07-contact-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2560" height="1440" alt="رسمة: حسن ساند على سور سطح في القاهرة بعد المغرب، والنيل وبرج القاهرة والمآذن منوّرين، ولمبات متعلقة فوق السطح، وكوبايتين شاي وموبايل على ترابيزة صغيرة." data-en-alt="Painted scene: Hassan leaning on a Cairo rooftop wall at dusk, the Nile, the Cairo Tower and minarets lit up, string lights overhead, two glasses of tea and a phone on a small table.">
+      <div class="bulbs" id="bulbs" aria-hidden="true"></div><div class="spots on" id="spots-contact"></div></div>
+    <div class="contact paper reveal">
+      <h2 class="t2" data-en="Show me what you have">ورّيني اللي عندك</h2>
+      <p class="avail"><i></i><span data-en="Open to new projects · Cairo">متاح لمشاريع جديدة · القاهرة</span></p>
+      <p class="clock" id="clock"></p>
+      <ul class="links">
+        <li><a class="btn primary" href="mailto:Hassan.A.Lasheen@gmail.com" data-en="Send an email">ابعت إيميل</a></li>
+        <li><a class="btn" href="https://wa.me/201096978258" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/hassan-ahmed-architecture" target="_blank" rel="noopener" data-en="LinkedIn">لينكدإن</a></li>
+        <li><a class="btn" href="https://www.behance.net/Hassan_ahhmd" target="_blank" rel="noopener" data-en="Behance">بهانس</a></li>
+        <li><a class="btn" href="print.html" target="_blank" rel="noopener" data-en="CV">السيرة الذاتية</a></li>
+      </ul>
+      <p class="plain">Hassan.A.Lasheen@gmail.com · <span dir="ltr">+20 109 697 8258</span></p>
+    </div>
+    <footer class="foot" data-en="© 2026 Hassan Lasheen · Cairo">© 2026 حسن لاشين · القاهرة</footer>
+  </section>
 </main>
 
-<!-- ============================================================
-     OVERLAYS
-     ============================================================ -->
+<!-- the dive: the projects folder you land in after opening the board -->
+<section class="projects" id="projects" aria-label="شغل مختار" data-en-aria="Selected work" hidden>
+  <div class="pj-top"><h2 class="pj-h" data-en="Selected work">شغل مختار</h2><button type="button" class="tab-btn" id="all-btn"><span data-en="All projects">كل المشاريع</span> <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+  <div class="stack" id="stack"></div>
+  <section class="archive" id="archive" aria-labelledby="arch-h">
+    <h3 id="arch-h" class="t2" data-en="Every project">كل المشاريع</h3>
+    <div class="filters" id="filters" role="group" aria-label="فلترة"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</section>
 
-<!-- a print from the sample table, enlarged -->
-<div class="lightbox mt-lb" id="mt-lightbox" role="dialog" aria-modal="true" aria-label="الطبعة مكبّرة" data-i18n-aria="lbAria" hidden>
- <figure><img alt=""><figcaption><span class="mt-lb-cap"></span> <button type="button" class="ink-btn mt-lb-open" data-i18n="open2">افتح المشروع</button></figcaption></figure>
- <button type="button" class="ov-close" data-close-mlb data-i18n="closeImg">اقفل الصورة</button>
-</div>
+<!-- custom cursor bubble -->
+<div class="bubble" id="bubble" aria-hidden="true" data-en="View">شوف</div>
 
-<!-- project file -->
-<div class="ov ov-project" id="ov-project" role="dialog" aria-modal="true" aria-labelledby="pf-title" hidden>
- <div class="ov-in">
-  <div class="pf">
-   <div class="pf-photos">
-    <figure class="pf-main">
-     <span class="pin" aria-hidden="true"></span>
-     <button class="pf-zoom" type="button" aria-label="كبّر الصورة" data-i18n-aria="zoom"><img id="pf-img" alt=""></button>
-    </figure>
-    <div class="pf-thumbs" id="pf-thumbs"></div>
-   </div>
-   <div class="pf-file">
-    <div class="pf-tabs" role="tablist" id="pf-tabs" aria-label="أقسام الملف" data-i18n-aria="tabsAria"></div>
-    <div class="pf-sheet paper">
-     <header class="pf-head">
-      <span class="pf-no" id="pf-no"></span>
-      <div class="pf-names"><h2 id="pf-title"></h2><p class="pf-en" id="pf-en"></p></div>
-     </header>
-     <div class="pf-panels" id="pf-panels"></div>
+<!-- compass menu -->
+<div class="compass" id="compass" role="dialog" aria-modal="true" aria-label="البوصلة" data-en-aria="Compass" hidden>
+  <div class="cp-backdrop" data-close></div>
+  <div class="cp-panel">
+    <div class="cp-side">
+      <figure class="polaroid"><img src="scenes/01-home-1280.webp" alt="رسمة المرسم" data-en-alt="The studio painting" loading="lazy"></figure>
+      <p class="note" data-en="Thanks for stopping by!">شكرًا إنك عدّيت!</p>
     </div>
-    <nav class="pf-nav" aria-label="مشاريع تانية" data-i18n-aria="pfNav">
-     <button type="button" id="pf-prev" data-i18n="prev">المشروع اللي قبله</button>
-     <button type="button" id="pf-next" data-i18n="next">المشروع اللي بعده</button>
-    </nav>
-   </div>
+    <div class="cp-main">
+      <div class="cp-card">
+        <p class="cp-label" data-en="Compass">البوصلة</p>
+        <button type="button" class="cp-x" data-close aria-label="اقفل البوصلة" data-en-aria="Close the menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <nav aria-label="الأساسي" data-en-aria="Primary"><ul class="cp-nav" id="cp-nav"></ul></nav>
+        <ul class="cp-social">
+          <li><a href="https://www.linkedin.com/in/hassan-ahmed-architecture" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.behance.net/Hassan_ahhmd" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="mailto:Hassan.A.Lasheen@gmail.com" data-en="Email">إيميل</a></li>
+          <li><a href="print.html" target="_blank" rel="noopener" data-en="CV">السيرة</a></li>
+        </ul>
+        <div class="cp-sound"><span data-en="Studio sound">صوت المرسم</span><button type="button" id="cp-sound" aria-pressed="false" aria-label="صوت المرسم" data-en-aria="Studio sound"><i></i><i></i><i></i><i></i></button></div>
+      </div>
+      <a class="cp-cta" href="#contact" data-en="Talk to me">كلمني ↖</a>
+    </div>
   </div>
-  <button class="ov-close" type="button" data-close data-i18n="closeFile">اقفل الملف</button>
- </div>
- <div class="lightbox" id="pf-lightbox" hidden>
-  <img alt="">
-  <button type="button" class="ov-close" data-close-lb data-i18n="closeImg">اقفل الصورة</button>
- </div>
 </div>
 
-<!-- archive -->
-<div class="ov ov-archive" id="ov-archive" role="dialog" aria-modal="true" aria-labelledby="arch-title" hidden>
- <div class="ov-in archive">
-  <h2 class="arch-title" id="arch-title" data-i18n="archive">كل الأعمال</h2>
-  <div class="arch-filters" role="group" aria-label="فلترة" data-i18n-aria="filtersAria">
-   <button type="button" aria-pressed="true" data-f="all" data-i18n="fAll">الكل</button>
-   <button type="button" aria-pressed="false" data-f="built" data-i18n="fBuilt">منفّذ</button>
-   <button type="button" aria-pressed="false" data-f="interior" data-i18n="fInterior">تصميم داخلي</button>
-   <button type="button" aria-pressed="false" data-f="wd" data-i18n="fWd">مخططات تنفيذية</button>
-   <button type="button" aria-pressed="false" data-f="render" data-i18n="fRender">رندر</button>
+<!-- project file + lightbox -->
+<div class="file" id="file" role="dialog" aria-modal="true" aria-labelledby="file-t" hidden>
+  <div class="file-in">
+    <button type="button" class="cp-x f-x" data-closefile aria-label="اقفل" data-en-aria="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="file-body"></div>
   </div>
-  <ol class="arch-list" id="arch-list"></ol>
-  <button class="ov-close" type="button" data-close data-i18n="close">اقفل</button>
- </div>
 </div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="صورة" hidden><img id="lb-img" alt=""><p id="lb-cap"></p><button type="button" class="cp-x" data-closelb aria-label="اقفل الصورة" data-en-aria="Close the image"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 
-<!-- contact: an unfinished rooftop at sunset -->
-<div class="ov ov-contact" id="ov-contact" role="dialog" aria-modal="true" aria-labelledby="ct-title" hidden>
- <div class="ov-in contact">
-  <svg class="roof" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-   <rect width="1600" height="900" fill="url(#dusk)"/>
-   <circle cx="380" cy="470" r="70" fill="#F7F1E3" fill-opacity=".55"/>
-   <g fill="#1B1A17" fill-opacity=".22">
-    <path d="M0 640V520H70V490H130V560H200V470H260V640Z"/><path d="M300 640V540L310 520L320 540V640Z M330 640V600Q330 556 380 548Q430 556 430 600V640Z M440 640V540L450 520L460 540V640Z"/>
-    <path d="M520 640V500H600V460H640V640Z"/><path d="M700 640L706 430L698 418Q710 396 722 418L714 430L720 640Z"/>
-    <path d="M760 640V520H840V640Z M880 640V480H960V640Z M1000 640V540H1100V500H1160V640Z M1200 640V460H1290V640Z M1320 640V520H1420V640Z M1450 640V490H1600V640Z"/>
-   </g>
-   <g fill="#1B1A17" fill-opacity=".35"><path d="M0 660V600H110V660Z M160 660V580H260V660Z M1340 660V570H1460V660Z M1480 660V600H1600V660Z"/></g>
-   <g filter="url(#draw)">
-    <path d="M0 660H1600V900H0Z" fill="#CFC7B4" stroke="#1B1A17" stroke-width="2.5"/>
-    <path d="M0 700H1600M0 760H1600" stroke="#1B1A17" stroke-opacity=".12" stroke-width="2"/>
-    <rect x="120" y="560" width="46" height="110" fill="#CFC7B4" stroke="#1B1A17" stroke-width="2.5"/>
-    <path d="M128 560V500M140 560V490M152 560V505M160 560V496" stroke="#1B1A17" stroke-width="2.4" stroke-linecap="round"/>
-    <rect x="1420" y="570" width="46" height="100" fill="#CFC7B4" stroke="#1B1A17" stroke-width="2.5"/>
-    <path d="M1428 570V512M1440 570V500M1452 570V514M1460 570V506" stroke="#1B1A17" stroke-width="2.4" stroke-linecap="round"/>
-    <g fill="#A9805A" stroke="#1B1A17" stroke-width="2">
-     <rect x="560" y="600" width="230" height="16"/><rect x="560" y="632" width="230" height="16"/>
-     <rect x="572" y="586" width="12" height="80"/><rect x="664" y="586" width="12" height="80"/><rect x="756" y="586" width="12" height="80"/>
-    </g>
-   </g>
-   <g class="par" data-depth="6"><g transform="translate(330 0)">
-    <path d="M1080 0V258" stroke="#1B1A17" stroke-width="1.6"/>
-    <g filter="url(#draw)"><path d="M1070 258h20v16h-20z" fill="#1B1A17"/><path d="M1080 274c-14 0-20 12-20 24 0 10 8 16 12 22h16c4-6 12-12 12-22 0-12-6-24-20-24z" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/></g>
-    <circle cx="1080" cy="300" r="70" fill="#E3A06A" fill-opacity=".25"/>
-   </g></g>
-   <g class="par" data-depth="4" filter="url(#draw)">
-    <g transform="translate(1180 600)" stroke="#1B1A17" stroke-width="2.5" stroke-linejoin="round">
-     <path d="M20 0H110L104 90H26Z" fill="#5C6B3C"/>
-     <path d="M10 90H120L116 108H14Z" fill="#5C6B3C"/>
-     <path d="M20 108L8 196M110 108L122 196M40 108L36 186M92 108L96 186" fill="none" stroke-width="4" stroke-linecap="round"/>
-     <path d="M34 20h62M34 40h62M34 60h62" stroke="#F7F1E3" stroke-opacity=".25"/>
-    </g>
-   </g>
-  </svg>
-  <div class="ct-card">
-   <h2 class="ct-title" id="ct-title" data-i18n="ctTitle">ورينا اللي عندك</h2>
-   <p class="ct-avail" data-i18n="ctAvail">متاح لمشاريع جديدة · القاهرة</p>
-   <p class="ct-time" id="ct-time" aria-live="off"></p>
-   <ul class="ct-links">
-    <li><a class="ink-btn" href="mailto:Hassan.A.Lasheen@gmail.com" data-i18n="cEmail">ابعت إيميل</a></li>
-    <li><a class="ink-btn" href="https://wa.me/201096978258" target="_blank" rel="noopener" data-i18n="cWa">واتساب</a></li>
-    <li><a class="ink-btn" href="https://www.linkedin.com/in/hassan-ahmed-architecture" target="_blank" rel="noopener" data-i18n="cLi">لينكدإن</a></li>
-    <li><a class="ink-btn" href="https://www.behance.net/Hassan_ahhmd" target="_blank" rel="noopener" data-i18n="cBe">بهانس</a></li>
-    <li><a class="ink-btn" href="print.html" target="_blank" rel="noopener" data-i18n="cCv">نزّل السيرة الذاتية</a></li>
-   </ul>
-   <p class="ct-plain" dir="ltr">Hassan.A.Lasheen@gmail.com · +20 109 697 8258</p>
-   <p class="ct-foot" data-i18n="foot">© 2026 حسن لاشين · الرسومات مرسومة بالإيد · القاهرة</p>
-  </div>
-  <button class="ov-close" type="button" data-close data-i18n="close">اقفل</button>
- </div>
-</div>
-
-<noscript><p class="noscript">الموقع ده محتاج JavaScript عشان الغرف تلف. ممكن تكلمني على Hassan.A.Lasheen@gmail.com</p></noscript>
-<script src="js/hints.js"></script>
-<script src="js/main.js"></script>
+<p class="cue" id="pan-cue"><span data-en="Drag sideways to look around">اسحب يمين وشمال تشوف المشهد كله</span></p>
+<div class="sr" id="live" aria-live="polite"></div>
+<noscript><p class="nojs">الموقع ده محتاج JavaScript. ممكن تكلمني على Hassan.A.Lasheen@gmail.com</p></noscript>
+<script src="js/v3.js"></script>
 </body>
 </html>
