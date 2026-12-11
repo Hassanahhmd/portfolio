@@ -372,17 +372,12 @@ addEventListener('resize', () => Dust.size());
 function wakeWorld() { $('#world').classList.remove('asleep'); Tick.add(camJob); Dust.wake(); }
 
 /* ---------- scene paintings load when they are about to be seen, not all at once ---------- */
-const AVIF = (() => { try { const c = document.createElement('canvas'); return c.toDataURL('image/avif').indexOf('data:image/avif') === 0; } catch (e) { return false; } })();
 const loaded = {};
 function ensureScene(id) {
   if (loaded[id]) return loaded[id];
   const img = $('.bg', sceneEl(id));
   if (!img) return (loaded[id] = Promise.resolve());
-  if (img.dataset.srcset) {
-    let ss = img.dataset.srcset, src = img.dataset.src;
-    if (AVIF) { ss = ss.replace(/\.webp/g, '.avif'); src = src.replace(/\.webp/g, '.avif'); }
-    img.srcset = ss; img.src = src; delete img.dataset.srcset; delete img.dataset.src;
-  }
+  if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.srcset; delete img.dataset.src; }
   const ready = img.decode ? img.decode().catch(() => {}) : new Promise(r => { if (img.complete && img.naturalWidth) r(); else { img.onload = img.onerror = () => r(); } });
   loaded[id] = Promise.race([ready, new Promise(r => setTimeout(r, 1600))]);
   return loaded[id];
@@ -769,12 +764,12 @@ function showStop(i) {
 
 /* ---------- material table: prints of real renders you can drag around ---------- */
 const VIDEOS = [
-  { id: '7718057986731642133', cover: 'a/tiktok6/7718057986731642133.webp' },
-  { id: '7716326619807337749', cover: 'a/tiktok6/7716326619807337749.webp' },
-  { id: '7716195771187744021', cover: 'a/tiktok6/7716195771187744021.webp' },
-  { id: '7715220563328781588', cover: 'a/tiktok6/7715220563328781588.webp' },
-  { id: '7711057361452043541', cover: 'a/tiktok6/7711057361452043541.webp' },
-  { id: '7627161276568931605', cover: 'a/tiktok6/7627161276568931605.webp' }
+  { id: '7718057986731642133', cover: 'a/tiktok6/7718057986731642133.jpg' },
+  { id: '7716326619807337749', cover: 'a/tiktok6/7716326619807337749.jpg' },
+  { id: '7716195771187744021', cover: 'a/tiktok6/7716195771187744021.jpg' },
+  { id: '7715220563328781588', cover: 'a/tiktok6/7715220563328781588.jpg' },
+  { id: '7711057361452043541', cover: 'a/tiktok6/7711057361452043541.jpg' },
+  { id: '7627161276568931605', cover: 'a/tiktok6/7627161276568931605.jpg' }
 ].map(v => ({ ...v, url: 'https://www.tiktok.com/@designscape_art/video/' + v.id }));
 function buildPrints() {
   const box = $('#prints'); box.innerHTML = '';
