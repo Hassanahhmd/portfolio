@@ -41,8 +41,8 @@ const HOTSPOTS = {
   ]
 };
 const BULBS = [[56, 5.3], [61.6, 11], [65.2, 12], [69, 11], [75.3, 13.8], [85.5, 14.7], [96.8, 10.2], [69, 21.3], [70.4, 26.7], [71.4, 29.3], [72.4, 29.3], [73.9, 32.4], [74.9, 36], [77.4, 35.1], [81.8, 36.6], [86.5, 36.4], [91.3, 34]];
-const PRINT_SPOTS = [[9.9, 13], [9.9, 28], [9.9, 43], [9.9, 58], [9.9, 73], [9.9, 88]];
-const PRINT_SPOTS_PHONE = [[42.5, 34], [42.5, 45], [42.5, 56], [42.5, 67], [42.5, 78], [42.5, 89]];
+const PRINT_SPOTS = [[43.5, 15.5], [67.5, 15.5], [55.5, 40.5], [83.6, 45], [42.5, 78.5], [78.2, 66]];
+const PRINT_SPOTS_PHONE = [[44, 30], [44, 40.5], [44, 51], [44, 61.5], [44, 72], [44, 82.5]];
 const STOPS = [
   { x: 7.2, y: 61.0, yr: '2016', ar: ['أول مرة', 'أول مرة أروح مواقع بناء وأشوف التشطيبات بتتعمل قدامي. من هنا بدأت الحكاية.'], en: ['First time', 'The first time I walked onto building sites and watched the finishing work happen. That is where it started.'] },
   { x: 11.3, y: 63.5, yr: '2019', ar: ['أول خط', 'بدأت دراسة العمارة في CIC بالجيزة، وأول مرة أفتح AutoCAD وPhotoshop.'], en: ['First line', 'Started architecture at CIC in Giza, and opened AutoCAD and Photoshop for the first time.'] },
