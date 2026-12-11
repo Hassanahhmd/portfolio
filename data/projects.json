@@ -1,0 +1,699 @@
+{
+  "_how_to_add": "Add one object to projects, put its photos in a/<id>/ (1.webp is the cover). Empty fields stay hidden. Every entry in numbers needs a source.",
+  "projects": [
+    {
+      "id": "facade",
+      "number": "001",
+      "featured": true,
+      "code": "F.A.C.A.D.E",
+      "title_ar": "واجهة عمارة سكنية نيوكلاسيك ملكي",
+      "title_en": "Royal Neoclassical Residential Building",
+      "category": "architectural",
+      "type": "معماري",
+      "type_en": "Architecture",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Private Developer",
+      "summary_ar": "تصميم معماري لواجهة مبنى سكني فاخر من 6 طوابق بالطراز النيوكلاسيكي الملكي.",
+      "summary_en": "Architectural facade design for a 6-story royal neoclassical residential building featuring an integrated panoramic glass elevator shaft.",
+      "tags": [
+        "معماري",
+        "مخططات تنفيذية"
+      ],
+      "problem_ar": "",
+      "idea_ar": "تصميم معماري لواجهة مبنى سكني فاخر من 6 طوابق بالطراز النيوكلاسيكي الملكي، يتضمن مصعداً بانورامياً زجاجياً مدمجاً، شرفات بأعمدة كلاسيكية وتيجان مذهبة، وتكسيات حجرية متينة.",
+      "idea_en": "Architectural facade design for a 6-story royal neoclassical residential building featuring an integrated panoramic glass elevator shaft, classical colonnades, and gold-leaf corbels.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/facade/1.webp",
+          "a/facade/2.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "AutoCAD",
+        "3ds Max",
+        "Lumion",
+        "Working Drawings"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "store",
+      "number": "002",
+      "featured": true,
+      "code": "S.T.O.R.E",
+      "title_ar": "متجر مجوهرات وألماس فاخر",
+      "title_en": "Luxury Jewelry & Diamond Showroom",
+      "category": "retail",
+      "type": "تجاري",
+      "type_en": "Commercial",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Luxury Jewelry Brand",
+      "summary_ar": "تصميم وتنفيذ متجر مجوهرات وألماس راقي بواجهات عرض زجاجية مضيئة.",
+      "summary_en": "High-end luxury jewelry & diamond showroom featuring bespoke illuminated display vitrines.",
+      "tags": [
+        "تجاري"
+      ],
+      "problem_ar": "",
+      "idea_ar": "تصميم وتنفيذ متجر مجوهرات وألماس راقي بواجهات عرض زجاجية مضيئة، كاونترات رخامية فاخرة وتجاليد خشبية دافئة مع إضاءة سبوت متخصصة CRI 95+ لإبراز بريق الذهب والأحجار الكريمة.",
+      "idea_en": "High-end luxury jewelry & diamond showroom featuring bespoke illuminated display vitrines, bookmatched marble consultation counters, and calibrated CRI 95+ accent lighting.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/store/1.webp",
+          "a/store/2.webp",
+          "a/store/3.webp",
+          "a/store/4.webp",
+          "a/store/5.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "3ds Max",
+        "Lumion",
+        "Photoshop",
+        "Lighting Design"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "double-height-reception",
+      "number": "003",
+      "featured": true,
+      "code": "DOUBLE HIGHT RECEPTION",
+      "title_ar": "ريسيبشن مزدوج الارتفاع فخم",
+      "title_en": "Palatial Double-Height Space",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Compound Villa",
+      "summary_ar": "تصميم داخلي فخم بارتفاع مزدوج لفيلا سكنية.",
+      "summary_en": "Palatial double-height interior space with continuous bookmatched marble.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "تصميم داخلي فخم بارتفاع مزدوج لفيلا سكنية، تكسيات رخامية متصلة وثريات معمارية عملاقة مع توزيع إضاءة مدروس لإبراز فخامة الفراغ.",
+      "idea_en": "Palatial double-height interior space with continuous bookmatched marble, statement chandeliers, and layered illumination.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/double-height-reception/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "3ds Max",
+        "D5 Render",
+        "Photoshop"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "master-bedroom-proposal",
+      "number": "004",
+      "featured": true,
+      "code": "Master-bedroom design proposal",
+      "title_ar": "جناح النوم الرئيسي الفاخر",
+      "title_en": "Luxury Master Suite",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Golden House Design",
+      "summary_ar": "جناح نوم رئيسي يجمع بين الفخامة والسكينة.",
+      "summary_en": "Luxury master bedroom suite proposal featuring a bookmatched marble accent wall.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "جناح نوم رئيسي يجمع بين الفخامة والسكينة، جدار خلفي من الرخام الأبيض متصل العروق مع إضاءات دافئة مخفية، ثريا زجاجية كريستالية، وكراسي مخملية زمردية.",
+      "idea_en": "Luxury master bedroom suite proposal featuring a bookmatched marble accent wall, warm architectural cove lighting, a statement sculptural chandelier, and emerald velvet lounge chairs.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/master-bedroom-proposal/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "3ds Max",
+        "Lumion",
+        "Photoshop"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "neoclassical-apartment",
+      "number": "005",
+      "featured": true,
+      "code": "Neoclassical Apartment",
+      "title_ar": "شقة نيوكلاسيك هايد بارك ماونتن فيو",
+      "title_en": "Turnkey Handover Mountain View",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": "هايد بارك، ماونتن فيو",
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": "منفّذ وتسليم مفتاح",
+      "client": "Mountain View (Hyde Park)",
+      "summary_ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح.",
+      "summary_en": "Turnkey fit-out from bare shell to final handover with on-site engineering supervision and refined neoclassical detailing.",
+      "tags": [
+        "تصميم داخلي",
+        "تنفيذ"
+      ],
+      "problem_ar": "",
+      "idea_ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح، إشراف موقعي دقيق وتنسيق كافة البنود المعمارية والكهربائية بصفر مخالفات.",
+      "idea_en": "Turnkey fit-out from bare shell to final handover with on-site engineering supervision and refined neoclassical detailing.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/neoclassical-apartment/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "AutoCAD",
+        "MEP Coordination",
+        "Site Execution"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)",
+      "place_en": "Hyde Park, Mountain View",
+      "status_en": "Built, turnkey handover"
+    },
+    {
+      "id": "dressing",
+      "number": "006",
+      "featured": true,
+      "code": "D.R.E.S.S.I.N.G",
+      "title_ar": "غرفة ملابس ودريسنج روم ماستر",
+      "title_en": "Luxury Walk-in Dressing Suite",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Private Villa Client",
+      "summary_ar": "تصميم دريسنج روم مفتوح بتوزيع هندسي مدروس.",
+      "summary_en": "Custom walk-in dressing suite with tailored modular joinery.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "تصميم دريسنج روم مفتوح بتوزيع هندسي مدروس، خزائن بيضاء كلاسيكية بإضاءات LED خطية مدمجة، ركن تسريحة بمرآة مضيئة متموجة، ومنطقة جلوس استرخاء مخملية.",
+      "idea_en": "Custom walk-in dressing suite with tailored modular joinery, integrated concealed LED channel lighting, organic wavy illuminated vanity mirror, and plush lounge seating.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/dressing/1.webp",
+          "a/dressing/2.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "3ds Max",
+        "D5 Render",
+        "Photoshop"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "majles",
+      "number": "007",
+      "featured": true,
+      "code": "M.A.J.L.E.S",
+      "title_ar": "مجلس ضيوف فاخر معاصر",
+      "title_en": "Contemporary Luxury Majles",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Private Client",
+      "summary_ar": "تصميم مجلس عربي بطابع مودرن راقي يجمع بين الأصالة وفخامة الخامات والخطوط المعمارية الهادئة مع لمسات ذهبية أنيقة.",
+      "summary_en": "Sophisticated contemporary majles blending cultural hospitality with refined materials and minimalist architectural lines.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "تصميم مجلس عربي بطابع مودرن راقي يجمع بين الأصالة وفخامة الخامات والخطوط المعمارية الهادئة مع لمسات ذهبية أنيقة.",
+      "idea_en": "Sophisticated contemporary majles blending cultural hospitality with refined materials and minimalist architectural lines.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/majles/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "3ds Max",
+        "Photoshop"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "roof-design",
+      "number": "008",
+      "featured": true,
+      "code": "ROOF DESIGN",
+      "title_ar": "تصميم روف وتراس خارجي",
+      "title_en": "Rooftop Terrace & Outdoor Living",
+      "category": "architectural",
+      "type": "معماري",
+      "type_en": "Architecture",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Private Villa",
+      "summary_ar": "تنسيق موقع خارجي وبرجولات خشبية ومناطق شواء مع مراعاة العزل المائي والحراري للأسطح وتصريف مياه الأمطار.",
+      "summary_en": "Rooftop terrace featuring wooden pergolas.",
+      "tags": [
+        "معماري"
+      ],
+      "problem_ar": "",
+      "idea_ar": "تنسيق موقع خارجي وبرجولات خشبية ومناطق شواء مع مراعاة العزل المائي والحراري للأسطح وتصريف مياه الأمطار.",
+      "idea_en": "Rooftop terrace featuring wooden pergolas, fire pit, and BBQ zone with strict waterproofing & thermal insulation engineering.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/roof-design/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "Lumion",
+        "AutoCAD"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "luxe-villa",
+      "number": "009",
+      "featured": false,
+      "code": "L.U.X.E. V.I.L.L.A",
+      "title_ar": "فيلا لوكس ولاندسكيب متكامل",
+      "title_en": "Exterior Architecture & Landscape",
+      "category": "architectural",
+      "type": "معماري",
+      "type_en": "Architecture",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Private Client",
+      "summary_ar": "دراسة كتل معمارية ودمج المساحات الخضراء والمسابح مع الكتل السكنية لتحقيق أقصى درجات الخصوصية والجمال الهندسي.",
+      "summary_en": "Massing study and seamless integration of landscape and pool areas with residential volumes for ultimate privacy and aesthetic balance.",
+      "tags": [
+        "معماري"
+      ],
+      "problem_ar": "",
+      "idea_ar": "دراسة كتل معمارية ودمج المساحات الخضراء والمسابح مع الكتل السكنية لتحقيق أقصى درجات الخصوصية والجمال الهندسي.",
+      "idea_en": "Massing study and seamless integration of landscape and pool areas with residential volumes for ultimate privacy and aesthetic balance.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/luxe-villa/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "Revit",
+        "Lumion",
+        "Photoshop"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "villa-entrance",
+      "number": "010",
+      "featured": false,
+      "code": "V.I.L.L.A. E.N.T.R.A.N.C.E",
+      "title_ar": "مدخل فيلا ملكي معاصر",
+      "title_en": "Grand Architectural Foyer Entrance",
+      "category": "architectural",
+      "type": "معماري",
+      "type_en": "Architecture",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Private Compound Villa",
+      "summary_ar": "تصميم مدخل رئيسي لفيلا خاصة بكتل معمارية متدرجة.",
+      "summary_en": "Monumental private villa entrance featuring terraced volumes.",
+      "tags": [
+        "معماري"
+      ],
+      "problem_ar": "",
+      "idea_ar": "تصميم مدخل رئيسي لفيلا خاصة بكتل معمارية متدرجة، مسارات مائية وإضاءات أرضية مخفية توجه حركة الزوار نحو الباب الرئيسي.",
+      "idea_en": "Monumental private villa entrance featuring terraced volumes, water features, and recessed ground lighting guiding visitors toward the grand foyer.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/villa-entrance/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "AutoCAD",
+        "3ds Max",
+        "D5 Render"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "reception-american",
+      "number": "011",
+      "featured": false,
+      "code": "Reception with American kitchen",
+      "title_ar": "ريسبشن مع مطبخ أمريكي",
+      "title_en": "Open Concept Living",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Modern Apartment",
+      "summary_ar": "مفهوم المساحات المفتوحة (Open Concept) يدمج منطقة الاستقبال مع مطبخ أمريكي عصري بركن إفطار رخامي متناسق.",
+      "summary_en": "Open-concept living space seamlessly bridging the formal reception with a contemporary American open kitchen and breakfast bar.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "مفهوم المساحات المفتوحة (Open Concept) يدمج منطقة الاستقبال مع مطبخ أمريكي عصري بركن إفطار رخامي متناسق.",
+      "idea_en": "Open-concept living space seamlessly bridging the formal reception with a contemporary American open kitchen and breakfast bar.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/reception-american/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "AutoCAD",
+        "3ds Max",
+        "Lumion"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "kitchen-design",
+      "number": "012",
+      "featured": false,
+      "code": "KITCHEN DESIGN",
+      "title_ar": "مطبخ عصري مدمج",
+      "title_en": "Contemporary Fitted Kitchen",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Residential Fit-out",
+      "summary_ar": "مطبخ مودرن مدمج بتشطيبات مات وأجهزة بيلت-إن وتوزيع ميكانيكي وكهربائي دقيق لتسهيل الحركة والعمل.",
+      "summary_en": "Modern integrated kitchen featuring matte cabinetry.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "مطبخ مودرن مدمج بتشطيبات مات وأجهزة بيلت-إن وتوزيع ميكانيكي وكهربائي دقيق لتسهيل الحركة والعمل.",
+      "idea_en": "Modern integrated kitchen featuring matte cabinetry, flush built-in appliances, and precision ergonomic work triangle.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/kitchen-design/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "AutoCAD",
+        "3ds Max"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "modern-kitchen-360",
+      "number": "013",
+      "featured": false,
+      "code": "Modern Kitchen 360",
+      "title_ar": "مطبخ مودرن بانورامي تفاعلي",
+      "title_en": "Panoramic Kitchen & Island",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Residential Fit-out",
+      "summary_ar": "استغلال هندسي دقيق للمساحات.",
+      "summary_en": "Ergonomic kitchen design featuring a monolithic marble island.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "استغلال هندسي دقيق للمساحات، جزيرة مطبخ رخامية مدمجة مع أحدث أنظمة التخزين والإضاءة الذكية والتهوية المخفية.",
+      "idea_en": "Ergonomic kitchen design featuring a monolithic marble island, concealed storage systems, and smart task lighting.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/modern-kitchen-360/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "3ds Max",
+        "Lumion"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "panoramic-bedroom",
+      "number": "014",
+      "featured": false,
+      "code": "Panoramic guest's bedroom design",
+      "title_ar": "غرفة نوم ضيوف بانورامية",
+      "title_en": "Panoramic Master Bedroom",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Residential Project",
+      "summary_ar": "إطلالة بانورامية كاملة مع دراسة وافية للإضاءة الطبيعية والستائر الكهربائية وتوزيع الأثاث بما يحقق أقصى راحة للضيوف.",
+      "summary_en": "Panoramic guest bedroom with sweeping glazed views.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "إطلالة بانورامية كاملة مع دراسة وافية للإضاءة الطبيعية والستائر الكهربائية وتوزيع الأثاث بما يحقق أقصى راحة للضيوف.",
+      "idea_en": "Panoramic guest bedroom with sweeping glazed views, motorized solar shading integration, and acoustic comfort zoning.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/panoramic-bedroom/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "3ds Max",
+        "Lumion"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "bathroom",
+      "number": "015",
+      "featured": false,
+      "code": "B.A.T.H.R.O.O.M",
+      "title_ar": "حمام ماستر فاخر",
+      "title_en": "Luxury Master Bathroom",
+      "category": "interior",
+      "type": "تصميم داخلي",
+      "type_en": "Interior design",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Villa Master Suite",
+      "summary_ar": "حمام ماستر بتكسيات رخامية متصلة.",
+      "summary_en": "Luxury master bathroom with floor-to-ceiling porcelain slabs.",
+      "tags": [
+        "تصميم داخلي"
+      ],
+      "problem_ar": "",
+      "idea_ar": "حمام ماستر بتكسيات رخامية متصلة، كابينة شاور زجاج سيكوريت مع أطقم وخلاطات دفن جروهي الألمانية وحوض رخامي معلق.",
+      "idea_en": "Luxury master bathroom with floor-to-ceiling porcelain slabs, frameless glass shower enclosure, Grohe concealed brassware, and floating vanity.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/bathroom/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "3ds Max",
+        "D5 Render"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    },
+    {
+      "id": "boss-desk",
+      "number": "016",
+      "featured": false,
+      "code": "B.O.S.S. D.E.S.K",
+      "title_ar": "مكتب إداري وتنفيذي راقي",
+      "title_en": "Executive Corporate Suite",
+      "category": "retail",
+      "type": "تجاري",
+      "type_en": "Commercial",
+      "place": null,
+      "year": null,
+      "area_m2": null,
+      "duration": null,
+      "status": null,
+      "client": "Corporate HQ",
+      "summary_ar": "بيئة عمل تنفيذية راقية بتكسيات خشبية داكنة وجلسة اجتماعات مدمجة تعكس هوية الشركة وقوتها الإدارية.",
+      "summary_en": "High-end corporate executive suite featuring rich wood paneling.",
+      "tags": [
+        "تجاري"
+      ],
+      "problem_ar": "",
+      "idea_ar": "بيئة عمل تنفيذية راقية بتكسيات خشبية داكنة وجلسة اجتماعات مدمجة تعكس هوية الشركة وقوتها الإدارية.",
+      "idea_en": "High-end corporate executive suite featuring rich wood paneling, acoustic integration, and executive meeting zone.",
+      "decisions": [],
+      "media": {
+        "before": [],
+        "drawings": [],
+        "renders": [
+          "a/boss-desk/1.webp"
+        ],
+        "after": [],
+        "video": null
+      },
+      "numbers": [],
+      "tools": [
+        "AutoCAD",
+        "3ds Max",
+        "D5 Render"
+      ],
+      "code_note": null,
+      "source": "Architecture1 site, projects data (Dec 2026)"
+    }
+  ]
+}
