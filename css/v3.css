@@ -1,8 +1,8 @@
 /* Hassan Lasheen portfolio, v3: painted scenes, camera moves, Cairo palette */
 :root{
-  --paper:#f4ecdc; --paper2:#ebe0c8; --sand:#d9c39a; --lime:#e8dcc2;
-  --terra:#b8562f; --terra2:#9a4424; --teal:#1f5c5a; --teal2:#164644;
-  --olive:#6f7a3c; --brass:#b88a3e; --ink:#1d1a16; --ink2:#4a443b; --white:#fffaf0;
+  --paper:#f4ecdc; --paper2:#e9ddc6; --sand:#d9c39a; --lime:#efe4cc;
+  --terra:#ff8f3a; --terra2:#e2701f; --teal:#1f5c5a; --teal2:#164644;
+  --olive:#6f7a3c; --olive2:#525c2c; --olive3:#3f4722; --brass:#b88a3e; --ink:#1d1a16; --ink2:#4a443b; --white:#fffaf0;
   --ar:'IBM Plex Sans Arabic',system-ui,sans-serif; --disp:'Almarai','Anton',var(--ar);
   --hand:'Aref Ruqaa',var(--ar); --mono:'IBM Plex Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
