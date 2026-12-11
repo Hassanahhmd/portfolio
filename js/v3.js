@@ -634,13 +634,26 @@ function openFile(id) {
 }
 function closeFile() { const f = $('#file'); f.classList.remove('on'); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
 let lbFocus = null;
+function openVideo(id, cap) {
+  lbFocus = document.activeElement;
+  const l = $('#lb'), im = $('#lb-img');
+  im.removeAttribute('src'); im.style.display = 'none';
+  let box = $('#lb-vid');
+  if (!box) { box = document.createElement('div'); box.id = 'lb-vid'; l.insertBefore(box, $('#lb-cap')); }
+  box.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${id}?autoplay=1&muted=1&loop=0&controls=1&progress_bar=1&play_button=1&volume_control=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" title="${esc(cap)}" loading="eager"></iframe>`;
+  $('#lb-cap').textContent = cap;
+  l.hidden = false; requestAnimationFrame(() => l.classList.add('on'));
+  setTimeout(() => $('[data-closelb]').focus(), 60);
+}
 function openLb(src, cap) {
   lbFocus = document.activeElement;
+  const v = $('#lb-vid'); if (v) v.innerHTML = '';
+  const im = $('#lb-img'); im.style.display = '';
   $('#lb-img').src = src; $('#lb-img').alt = cap; $('#lb-cap').textContent = cap;
   const l = $('#lb'); l.hidden = false; requestAnimationFrame(() => l.classList.add('on'));
   setTimeout(() => $('[data-closelb]').focus(), 60);
 }
-function closeLb() { const l = $('#lb'); l.classList.remove('on'); wakeWorld(); setTimeout(() => (l.hidden = true), 420); lbFocus?.focus?.(); }
+function closeLb() { const l = $('#lb'); const v = $('#lb-vid'); if (v) v.innerHTML = ''; l.classList.remove('on'); wakeWorld(); setTimeout(() => (l.hidden = true), 420); lbFocus?.focus?.(); }
 
 /* ---------- compass menu ---------- */
 function buildNav() {
@@ -745,17 +758,22 @@ function showStop(i) {
 }
 
 /* ---------- material table: prints of real renders you can drag around ---------- */
+const VIDEOS = [
+  { id: '7716905977072586002', cover: 'a/tiktok/cover-1.webp', ar: 'مكتبة Design Scape جوه سكتش أب', en: 'The Design Scape library inside SketchUp' },
+  { id: '7717047808167136530', cover: 'a/tiktok/cover-2.webp', ar: 'دولاب على مقاس الحيط', en: 'A wardrobe cut to the wall' },
+  { id: '7717048546091863304', cover: 'a/tiktok/cover-3.webp', ar: 'كل حاجة في المطبخ بتتعدل قدامك', en: 'Everything in the kitchen adjusts in front of you' }
+];
 function buildPrints() {
   const box = $('#prints'); box.innerHTML = '';
-  const picks = projects.filter(p => p.featured).slice(0, PRINT_SPOTS.length);
+  const picks = VIDEOS.slice(0, PRINT_SPOTS.length);
   picks.forEach((p, i) => {
     const el = document.createElement('button'); el.type = 'button'; el.className = 'print';
     const [x, y] = PRINT_SPOTS[i];
     el.dataset.x = x; el.dataset.y = y;
     const rot = (i % 2 ? 1 : -1) * (3 + (i * 7) % 6);
     el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
-    const title = EN ? p.title_en : p.title_ar;
-    el.innerHTML = `<img src="${esc(p.media.renders[0])}" alt="${esc(title)}" loading="lazy"><span>${esc(title)}</span>`;
+    const title = EN ? p.en : p.ar;
+    el.innerHTML = `<img src="${esc(p.cover)}" alt="${esc(title)}" loading="lazy"><span>${esc(title)}</span>`;
     let sx, sy, ox, oy, moved = false;
     el.addEventListener('pointerdown', e => {
       sx = e.clientX; sy = e.clientY; ox = parseFloat(el.style.left) || 0; oy = parseFloat(el.style.top) || 0; moved = false;
@@ -777,9 +795,9 @@ function buildPrints() {
       el.dataset.y = (((parseFloat(el.style.top) - g.oy) / g.dh) * 100).toFixed(2);
       if (moved) Sound.blip(220, 0.1, 'triangle', 0.08);
     };
-    el.addEventListener('pointerup', () => { const was = moved; up(); if (!was) openLb(p.media.renders[0], title); });
+    el.addEventListener('pointerup', () => { const was = moved; up(); if (!was) openVideo(p.id, title); });
     el.addEventListener('pointercancel', up);
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(p.media.renders[0], title); } });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(p.id, title); } });
     box.appendChild(el);
   });
   layout('beyond');
