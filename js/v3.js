@@ -43,6 +43,7 @@ const HOTSPOTS = {
 const BULBS = [[56, 5.3], [61.6, 11], [65.2, 12], [69, 11], [75.3, 13.8], [85.5, 14.7], [96.8, 10.2], [69, 21.3], [70.4, 26.7], [71.4, 29.3], [72.4, 29.3], [73.9, 32.4], [74.9, 36], [77.4, 35.1], [81.8, 36.6], [86.5, 36.4], [91.3, 34]];
 const PRINT_SPOTS = [[45.5, 16], [57, 50], [42, 86], [86, 44], [9, 24], [93, 88]];
 const STOPS = [
+  { x: 7.2, y: 61.0, yr: '2016', ar: ['أول مرة', 'أول مرة أروح مواقع بناء وأشوف التشطيبات بتتعمل قدامي. من هنا بدأت الحكاية.'], en: ['First time', 'The first time I walked onto building sites and watched the finishing work happen. That is where it started.'] },
   { x: 11.3, y: 63.5, yr: '2019', ar: ['أول خط', 'بدأت دراسة العمارة في CIC بالجيزة، وأول مرة أفتح AutoCAD وPhotoshop.'], en: ['First line', 'Started architecture at CIC in Giza, and opened AutoCAD and Photoshop for the first time.'] },
   { x: 14.4, y: 65.5, yr: '2021', ar: ['أول موديل', 'اتعلمت Revit و3ds Max، وبقيت أبني المكان قبل ما أرسمه.'], en: ['First model', 'Learned Revit and 3ds Max, and started building the space before drawing it.'] },
   { x: 19.7, y: 67.8, yr: '2022', ar: ['أول ضوء', 'Lumion للرندر والأنيميشن: إزاي المكان يبان في النور قبل ما يتبني.'], en: ['First light', 'Lumion for renders and animation: how a place looks in the light before it is built.'] },
@@ -740,7 +741,7 @@ function showStop(i) {
   const s = STOPS[i], b = $('#board'), [h, p] = EN ? s.en : s.ar;
   $$('.flag').forEach((f, j) => { f.classList.toggle('on', j === i); f.querySelector('button').setAttribute('aria-pressed', String(j === i)); });
   b.classList.add('flip'); Sound.blip(330, 0.2, 'triangle');
-  setTimeout(() => { b.innerHTML = `<p class="yr">${esc(s.yr)} · ${i + 1}/6</p><h3>${esc(h)}</h3><p>${esc(p)}</p>`; b.classList.remove('flip'); }, calm ? 0 : 220);
+  setTimeout(() => { b.innerHTML = `<p class="yr">${esc(s.yr)} · ${i + 1}/${STOPS.length}</p><h3>${esc(h)}</h3><p>${esc(p)}</p>`; b.classList.remove('flip'); }, calm ? 0 : 220);
 }
 
 /* ---------- material table: prints of real renders you can drag around ---------- */
