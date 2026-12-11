@@ -369,8 +369,8 @@ body.en .cp-panel{transform:translateX(110%)}
   .hero{left:14px;right:14px;bottom:80px}
   .g2{left:14px}
   .board{bottom:70px;right:12px}
-  .ring-wrap{top:calc(var(--top) + 4px);inset-inline:0;width:auto;transform:scale(.6);transform-origin:top center}
-  .ring-wrap .shake{height:34px;font-size:.8rem}
+  .ring-wrap{top:calc(var(--top) + 54px);inset-inline:0;width:auto;scale:.62;transform-origin:top center}
+  .ring-wrap .shake{display:none}
   .s-about-card-open .ring-wrap{display:none}
   .g2{bottom:auto;top:calc(var(--top) + 10px)}
   .open-btn{inset-inline:12px;bottom:84px;text-align:center}
