@@ -45,7 +45,8 @@
         "Working Drawings"
       ],
       "code_note": null,
-      "source": "Architecture1 site, projects data (Dec 2026)"
+      "source": "Architecture1 site, projects data (Dec 2026)",
+      "sketch": "a/facade/sketch.webp"
     },
     {
       "id": "store",
@@ -93,7 +94,8 @@
         "Lighting Design"
       ],
       "code_note": null,
-      "source": "Architecture1 site, projects data (Dec 2026)"
+      "source": "Architecture1 site, projects data (Dec 2026)",
+      "sketch": "a/store/sketch.webp"
     },
     {
       "id": "double-height-reception",
@@ -225,7 +227,8 @@
       "code_note": null,
       "source": "Architecture1 site, projects data (Dec 2026)",
       "place_en": "Hyde Park, Mountain View",
-      "status_en": "Built, turnkey handover"
+      "status_en": "Built, turnkey handover",
+      "sketch": "a/neoclassical-apartment/sketch.webp"
     },
     {
       "id": "dressing",

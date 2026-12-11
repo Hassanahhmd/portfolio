@@ -23,7 +23,7 @@ const HOTSPOTS = {
     { x: 51.4, y: 61.5, to: 'sound',   ar: 'الراديو: صوت المرسم',    en: 'Radio: studio sound' },
     { x: 91.2, y: 85.5, to: 'beyond',  ar: 'العينات: ورا الرسومات',  en: 'Samples: behind the drawings' },
     { x: 89.6, y: 50.5, to: 'journey', ar: 'الخوذة: مشوار الشغل',    en: 'Helmet: the journey' },
-    { x: 26,   y: 33,   to: 'contact', ar: 'الشباك: كلمني',          en: 'Window: talk to me' }
+    { x: 33,   y: 27,   to: 'contact', ar: 'الشباك: كلمني',          en: 'Window: talk to me' }
   ],
   beyond: [
     { x: 26,   y: 30,   ar: 'رخام كرارة', en: 'Carrara marble' },
@@ -220,7 +220,7 @@ function layout(scene) {
     const out = l < -10 || l > g.W + 10 || t2 < 0 || t2 > g.H;
     n.classList.toggle('off', out && !n.dataset.w);
   });
-  if (scene === 'home') { const [hx, hy] = toPx(g, HAND.x, HAND.y); $('#home-cam').style.transformOrigin = `${hx}px ${hy}px`; }
+  if (scene === 'home') { const h = phone() ? { x: 69, y: 45 } : { x: 67, y: 48 }; const [hx, hy] = toPx(g, h.x, h.y); $('#home-cam').style.transformOrigin = `${hx}px ${hy}px`; }
   if (scene === 'works') { const [sx, sy] = toPx(g, SHEET_C.x, SHEET_C.y); $('#works-cam').style.transformOrigin = `${sx}px ${sy}px`; }
   if (scene === 'journey') drawTrail(g);
 }
@@ -285,7 +285,7 @@ function camJob(now) {
     if (c.dur > 0) { const k = Math.min(1, (now - c.t0) / c.dur); c.s = c.from + (c.to - c.from) * c.ease(k); if (k < 1) moving = true; else c.dur = 0; }
     else c.s = c.to;
     let sc = c.s;
-    if (id === 'home') sc *= (2.5 - 1.47 * easeOut(homeP)) / 1.03;
+    if (id === 'home') sc *= (phone() ? (1.18 - 0.15 * easeOut(homeP)) : (2.2 - 1.17 * easeOut(homeP))) / 1.03;
     el.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${sc.toFixed(4)})`;
   });
   return moving;
@@ -613,8 +613,20 @@ function openFile(id) {
   $('#file-body').innerHTML = `<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
     <h3 id="file-t">${esc(title)}</h3>
     <p>${esc(EN ? p.idea_en || p.summary_en : p.idea_ar || p.summary_ar)}</p>
+    ${p.sketch ? `<div class="cmp" dir="ltr">
+      <div class="cmp-imgs"><img class="cmp-a" src="${esc(p.sketch)}" alt="${esc(t('رسمة قلم للمشروع: ', 'Pencil drawing of ') + title)}"><img class="cmp-b" src="${esc(p.media.renders[0])}" alt="${esc(t('رندر المشروع: ', 'Render of ') + title)}"><span class="cmp-handle" aria-hidden="true"><i></i></span></div>
+      <input class="cmp-r" type="range" min="0" max="100" value="52" step="0.5" aria-label="${esc(t('اسحب: من الرسمة للرندر', 'Drag: drawing or render'))}">
+      <p class="cmp-cap"><span>${esc(t('قلم', 'Pencil'))}</span><span>${esc(t('رندر', 'Render'))}</span></p>
+      <p class="cmp-hint">${esc(t('اسحب الخط: المشروع من الرسمة للرندر.', 'Drag the line: the project from drawing to render.'))}</p>
+    </div>` : ''}
     <div class="file-gal">${p.media.renders.map((src, i) => `<button type="button" data-lb="${esc(src)}" data-cap="${esc(title)}"><img src="${esc(src)}" alt="${esc(t('رندر ', 'Render ') + (i + 1) + ': ' + title)}"></button>`).join('')}</div>
     <p class="plain">${esc(t('العميل', 'Client'))}: ${esc(p.client)}${p.place ? ' · ' + esc(p.place) : ''}${p.status ? ' · ' + esc(p.status) : ''} · ${esc((p.tools || []).join(' · '))}</p>`;
+  const cmpR = $('#file .cmp-r');
+  if (cmpR) {
+    const box = $('#file .cmp-imgs');
+    const set = () => box.style.setProperty('--p', cmpR.value + '%');
+    cmpR.addEventListener('input', set); set();
+  }
   const f = $('#file'); f.hidden = false; requestAnimationFrame(() => f.classList.add('on'));
   setTimeout(() => $('.f-x').focus(), 60);
   Sound.blip(520);
