@@ -129,6 +129,7 @@ const Sound = {
       this.master.gain.setTargetAtTime(0.9, this.ctx.currentTime, 0.4);
       this.t0 = performance.now() - this.pos * 1000;
       this.scratchLoop();
+      this.tick();
     } else if (this.ctx) {
       this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.25);
       clearTimeout(this.timer);
@@ -141,14 +142,16 @@ const Sound = {
       pl.setAttribute('aria-label', v ? t('وقّف صوت المرسم', 'Pause the studio sound') : t('شغّل صوت المرسم', 'Play the studio sound'));
     }
   },
-  tick() { // seek bar: the ambient bed is a 5-minute loop
-    if (this.on) {
+  tick() { // seek bar: the ambient bed is a 5-minute loop; updates only while it plays
+    clearInterval(this.iv);
+    if (!this.on) return;
+    this.iv = setInterval(() => {
+      if (!this.on) return clearInterval(this.iv);
       this.pos = ((performance.now() - this.t0) / 1000) % 300;
       const sk = $('#seek'); if (sk && document.activeElement !== sk) sk.value = Math.floor(this.pos);
       const m = Math.floor(this.pos / 60), s = String(Math.floor(this.pos % 60)).padStart(2, '0');
       $('#t-now').textContent = `${m}:${s}`;
-    }
-    requestAnimationFrame(() => this.tick());
+    }, 500);
   }
 };
 
@@ -188,7 +191,7 @@ function applyLang() {
   $('#lang').setAttribute('aria-label', EN ? 'التحويل للعربي' : 'Switch to English');
   document.title = EN ? 'Hassan Lasheen · Architect & interior designer · Cairo' : 'حسن لاشين · معماري ومصمم داخلي · القاهرة';
   splitGiant();
-  buildSpots(); buildFlags(); buildRing(); buildNav(); buildProjects(); buildPrints();
+  buildSpots(); buildFlags(); buildRing(); buildNav(); buildProjects(); buildPrints(); buildRail();
   $('#where').textContent = nameOf(current);
   Sound.set(Sound.on);
 }
@@ -237,21 +240,63 @@ addEventListener('resize', () => { clearTimeout(layoutAll.t); layoutAll.t = setT
   addEventListener('touchend', () => { sx = null; }, { passive: true });
 })();
 
-/* desktop: the camera leans a little toward the mouse */
+/* ---------- one animation clock: it runs only while something moves, and sleeps otherwise ---------- */
+const Tick = {
+  jobs: new Set(), raf: 0,
+  add(fn) { this.jobs.add(fn); this.wake(); },
+  wake() { if (!this.raf && this.jobs.size && !document.hidden) this.raf = requestAnimationFrame(n => this.run(n)); },
+  run(now) {
+    this.raf = 0;
+    const list = [...this.jobs]; this.jobs.clear();
+    for (const f of list) { try { if (f(now)) this.jobs.add(f); } catch (err) { console.error(err); } }
+    this.wake();
+  }
+};
+document.addEventListener('visibilitychange', () => Tick.wake());
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeIn = x => x * x * x;
+const easeInOut = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+/* camera: one transform per moving scene, written straight to the layer (no CSS variables, so nothing else recalculates) */
+const camEl = {}, CAM = {}, activeCams = new Set(['home']);
+SCENES.forEach(k => (CAM[k] = { s: 1.03, from: 1.03, to: 1.03, t0: 0, dur: 0, ease: easeOut }));
+function zoom(id, to, dur = 1400, ease = easeOut, from) {
+  const c = CAM[id];
+  c.from = from ?? c.s; c.to = to; c.t0 = performance.now(); c.dur = calm ? 0 : dur; c.ease = ease;
+  if (!c.dur) c.s = to;
+  Tick.add(camJob);
+}
 let mx = 0, my = 0, lx = 0, ly = 0;
-if (fine && !calm) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
-function parallax() {
-  lx += (mx - lx) * 0.05; ly += (my - ly) * 0.05;
-  const w = $('#world'); w.style.setProperty('--px', (-lx * 22).toFixed(2) + 'px'); w.style.setProperty('--py', (-ly * 14).toFixed(2) + 'px');
-  requestAnimationFrame(parallax);
+if (fine && !calm) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; if (!overlayOpen()) Tick.add(camJob); }, { passive: true });
+function camJob(now) {
+  let moving = false;
+  lx += (mx - lx) * 0.06; ly += (my - ly) * 0.06;
+  if (Math.abs(mx - lx) > 0.0005 || Math.abs(my - ly) > 0.0005) moving = true;
+  if (homeP !== homeTarget) {
+    homeP += (homeTarget - homeP) * 0.09;
+    if (Math.abs(homeTarget - homeP) < 0.0008) homeP = homeTarget; else moving = true;
+    homeUI();
+  }
+  const tx = (-lx * 22).toFixed(2), ty = (-ly * 14).toFixed(2);
+  activeCams.forEach(id => {
+    const c = CAM[id], el = camEl[id]; if (!el) return;
+    if (c.dur > 0) { const k = Math.min(1, (now - c.t0) / c.dur); c.s = c.from + (c.to - c.from) * c.ease(k); if (k < 1) moving = true; else c.dur = 0; }
+    else c.s = c.to;
+    let sc = c.s;
+    if (id === 'home') sc *= (2.5 - 1.47 * easeOut(homeP)) / 1.03;
+    el.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${sc.toFixed(4)})`;
+  });
+  return moving;
 }
 
 /* ---------- hotspots ---------- */
+const centre = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 function makeSpot(box, h, onClick) {
   const tag = h.href ? 'a' : 'button';
   const b = document.createElement(tag);
   if (h.href) { b.href = h.href; if (/^https?:/.test(h.href)) { b.target = '_blank'; b.rel = 'noopener'; } } else b.type = 'button';
-  b.className = 'spot'; b.dataset.x = h.x; b.dataset.y = h.y;
+  b.className = 'spot'; b.dataset.x = h.x; b.dataset.y = h.y; b.style.setProperty('--i', box.children.length);
+  if (SCENES.includes(h.to)) { const pre = () => ensureScene(h.to); b.addEventListener('pointerenter', pre); b.addEventListener('focus', pre); }
   b.innerHTML = `<span class="dot"></span><span class="lab">${esc(t(h.ar, h.en))}</span>`;
   if (onClick) b.addEventListener('click', onClick);
   box.appendChild(b);
@@ -259,7 +304,7 @@ function makeSpot(box, h, onClick) {
 }
 function buildSpots() {
   const box = $('#spots'); box.innerHTML = '';
-  HOTSPOTS.home.forEach(h => makeSpot(box, h, () => { Sound.blip(880); if (h.to === 'sound') Sound.set(!Sound.on); else go(h.to); }));
+  HOTSPOTS.home.forEach(h => makeSpot(box, h, e => { Sound.blip(880); if (h.to === 'sound') return Sound.set(!Sound.on); go(h.to, { pt: centre(e.currentTarget.querySelector('.dot')) }); }));
   const bx = $('#spots-beyond'); bx.innerHTML = '';
   HOTSPOTS.beyond.forEach((h, i) => makeSpot(bx, h, e => { Sound.blip(300 + i * 90, 0.15, 'triangle'); live(t(h.ar, h.en)); e.currentTarget.classList.toggle('pin'); }));
   $$('#spots-beyond .spot').forEach(n => n.classList.add('mat'));
@@ -270,81 +315,140 @@ function buildSpots() {
 }
 
 /* ---------- home camera: wheel/touch pulls back from the pen to the whole studio ---------- */
-let homeP = calm ? 1 : 0, homeTarget = homeP;
-function homeFrame() {
-  homeP += (homeTarget - homeP) * 0.08;
-  if (Math.abs(homeTarget - homeP) < 0.0005) homeP = homeTarget;
-  const p = homeP, ease = 1 - Math.pow(1 - p, 3);
-  $('#home-cam').style.setProperty('--s', (2.5 - 1.47 * ease).toFixed(4));
+let homeP = calm ? 1 : 0, homeTarget = homeP, homeKey = '';
+function homeUI() {
   const hero = $('#s-home .hero');
-  if (hero) hero.style.transform = `translateY(${(-p * 20).toFixed(1)}px)`;
-  const done = p > 0.97;
+  if (hero) hero.style.transform = `translate3d(0,${(-homeP * 20).toFixed(1)}px,0)`;
+  const done = homeP > 0.97, key = done + '|' + (current === 'home');
+  if (key === homeKey) return;
+  homeKey = key;
   $('#spots').classList.toggle('on', done);
   $('#home-cue').classList.toggle('show', !done && current === 'home');
   $('#spot-cue').classList.toggle('show', done && current === 'home');
-  requestAnimationFrame(homeFrame);
 }
 
 /* ---------- dust in the light: a few motes drifting through the current scene ---------- */
 const Dust = {
-  c: null, x: null, motes: [],
+  c: null, x: null, motes: [], on: false, f: 0,
   init() {
     if (calm) return;
     this.c = document.createElement('canvas'); this.c.id = 'dust'; this.c.setAttribute('aria-hidden', 'true');
     this.x = this.c.getContext && this.c.getContext('2d');
-    if (!this.x) return;
-    for (let i = 0; i < 70; i++) this.motes.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, vx: (Math.random() - 0.3) * 0.00025, vy: -0.0001 - Math.random() * 0.00025, a: Math.random() * 6.28 });
-    this.move(); this.loop();
+    if (!this.x) { this.c = null; return; }
+    for (let i = 0; i < 34; i++) this.motes.push({ x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 1.6, vx: (Math.random() - 0.3) * 0.0005, vy: -0.0002 - Math.random() * 0.0005, a: Math.random() * 6.28 });
+    this.job = () => this.frame();
+    this.move();
   },
-  move() { if (!this.c) return; const sc = sceneEl(current); sc.insertBefore(this.c, $('.cam', sc).nextSibling); this.size(); },
-  size() { if (!this.c) return; const d = Math.min(2, devicePixelRatio || 1); this.c.width = innerWidth * d; this.c.height = innerHeight * d; this.c.style.opacity = current === 'contact' ? '0' : '1'; },
-  loop() {
-    const x = this.x, W = this.c.width, H = this.c.height;
+  move() {
+    if (!this.c) return;
+    const sc = sceneEl(current); sc.insertBefore(this.c, $('.cam', sc).nextSibling);
+    this.size(); this.on = current !== 'contact'; this.c.style.display = this.on ? '' : 'none';
+    this.wake();
+  },
+  wake() { if (this.c && this.on) Tick.add(this.job); },
+  size() { if (!this.c) return; this.c.width = Math.round(innerWidth * 0.6); this.c.height = Math.round(innerHeight * 0.6); },
+  frame() {
+    if (!this.on || overlayOpen()) return false;
+    if ((this.f++ & 1) === 0) return true;   // draw every other frame: plenty for slow dust
+    const x = this.x, W = this.c.width, H = this.c.height, k = W / innerWidth;
     x.clearRect(0, 0, W, H);
+    x.fillStyle = '#ffecc8';
     for (const m of this.motes) {
-      m.a += 0.01; m.x += m.vx + Math.sin(m.a) * 0.00015; m.y += m.vy;
+      m.a += 0.02; m.x += m.vx + Math.sin(m.a) * 0.0003; m.y += m.vy;
       if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); } if (m.x > 1.02) m.x = -0.02; if (m.x < -0.02) m.x = 1.02;
-      const tw = 0.35 + 0.35 * Math.sin(m.a * 2);
-      x.beginPath(); x.fillStyle = `rgba(255,236,200,${tw.toFixed(3)})`; x.arc(m.x * W, m.y * H, m.r * (W / innerWidth), 0, 6.283); x.fill();
+      x.globalAlpha = 0.3 + 0.3 * Math.sin(m.a * 2);
+      x.beginPath(); x.arc(m.x * W, m.y * H, m.r * k * 1.4, 0, 6.283); x.fill();
     }
-    requestAnimationFrame(() => this.loop());
+    x.globalAlpha = 1;
+    return true;
   }
 };
 addEventListener('resize', () => Dust.size());
+function wakeWorld() { $('#world').classList.remove('asleep'); Tick.add(camJob); Dust.wake(); }
+
+/* ---------- scene paintings load when they are about to be seen, not all at once ---------- */
+const loaded = {};
+function ensureScene(id) {
+  if (loaded[id]) return loaded[id];
+  const img = $('.bg', sceneEl(id));
+  if (!img) return (loaded[id] = Promise.resolve());
+  if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.srcset; delete img.dataset.src; }
+  const ready = img.decode ? img.decode().catch(() => {}) : new Promise(r => { if (img.complete && img.naturalWidth) r(); else { img.onload = img.onerror = () => r(); } });
+  loaded[id] = Promise.race([ready, new Promise(r => setTimeout(r, 1600))]);
+  return loaded[id];
+}
+function preloadRest() {
+  const order = ['works', 'about', 'journey', 'beyond', 'contact']; let i = 0;
+  const next = () => { if (i < order.length) ensureScene(order[i++]).then(() => setTimeout(next, 350)); };
+  (window.requestIdleCallback || (f => setTimeout(f, 900)))(next);
+}
 
 /* ---------- moving between scenes ---------- */
-function go(id, opts = {}) {
+async function go(id, opts = {}) {
   if (id === 'work') return openProjects();
   if (!SCENES.includes(id)) id = 'home';
   if ($('#projects').classList.contains('on')) closeProjects(true);
   if (id === current) { setHash(id); return; }
-  const from = sceneEl(current), to = sceneEl(id);
+  if (busy) return;
   busy = true;
-  Sound.whoosh();
-  from.classList.add('leaving');
-  to.hidden = false;
-  requestAnimationFrame(() => {
-    from.classList.remove('is-on');
-    to.classList.add('is-on');
-    to.removeAttribute('aria-hidden');
-  });
-  setTimeout(() => { from.classList.remove('leaving'); from.hidden = true; busy = false; }, calm ? 30 : 950);
-  if (id === 'home' && !opts.keepHome) homeTarget = homeP = 1;
+  await ensureScene(id);
+  const prev = current, from = sceneEl(prev), to = sceneEl(id);
+  const instant = calm || opts.instant;
+  const pt = opts.pt || { x: innerWidth / 2, y: innerHeight * 0.55 };
   current = id;
-  layout(id); Dust.move();
-  if (phone() && id !== 'home') { const pc = $('#pan-cue'); if (pc && !pc.dataset.seen) { pc.dataset.seen = 1; sceneEl(id).appendChild(pc); pc.classList.add('show'); setTimeout(() => pc.classList.remove('show'), 4000); } }
+  to.hidden = false; to.removeAttribute('aria-hidden');
+  if (id === 'home') { if (opts.homeStart && !calm) homeTarget = homeP = 0; else homeTarget = homeP = 1; }
+  layout(id);
+  if (id !== 'home' && id !== 'works') camEl[id].style.transformOrigin = '';
+  activeCams.add(id);
+  homeKey = ''; homeUI();
+  if (instant) {
+    from.classList.remove('is-on'); from.hidden = true; to.classList.add('is-on');
+    activeCams.delete(prev); CAM[id].s = CAM[id].to = 1.03; CAM[id].dur = 0;
+    Tick.add(camJob); busy = false;
+  } else {
+    Sound.whoosh();
+    to.style.setProperty('--cx', pt.x.toFixed(0) + 'px'); to.style.setProperty('--cy', pt.y.toFixed(0) + 'px');
+    camEl[prev].style.transformOrigin = `${pt.x.toFixed(0)}px ${pt.y.toFixed(0)}px`;
+    zoom(prev, 1.55, 1150, easeInOut);
+    zoom(id, 1.03, 1700, easeOut, id === 'home' && opts.homeStart ? 1.03 : 1.3);
+    from.classList.add('leaving'); to.classList.add('entering');
+    portal(pt);
+    void to.offsetWidth;            // let the closed circle paint before it opens
+    to.classList.add('is-on'); from.classList.remove('is-on');
+    setTimeout(() => {
+      from.classList.remove('leaving'); from.hidden = true; to.classList.remove('entering');
+      activeCams.delete(prev); Object.assign(CAM[prev], { s: 1.03, to: 1.03, dur: 0 });
+      camEl[prev].style.transformOrigin = ''; camEl[prev].style.transform = '';
+      if (prev === 'home' || prev === 'works') layout(prev);
+      busy = false;
+    }, 1180);
+  }
+  Dust.move();
+  if (phone() && id !== 'home') { const pc = $('#pan-cue'); if (pc && !pc.dataset.seen) { pc.dataset.seen = 1; to.appendChild(pc); pc.classList.add('show'); setTimeout(() => pc.classList.remove('show'), 4000); } }
   $('#where').textContent = nameOf(id);
   $$('.cp-nav a').forEach(a => a.setAttribute('aria-current', String(a.dataset.to === id)));
+  $$('[data-rail]').forEach(a => a.setAttribute('aria-current', String(a.dataset.rail === id)));
   if (!opts.noHash) setHash(id);
   live(nameOf(id));
-  if (id === 'about' && !calm) setTimeout(() => swingAll(0.5), 400);
+  if (id === 'about' && !calm) setTimeout(() => swingAll(0.5), 700);
+  const i = SCENES.indexOf(id); [SCENES[i + 1], SCENES[i - 1]].forEach(n => n && ensureScene(n));
+}
+function portal(pt) {
+  let svg = $('#portal');
+  if (!svg) {
+    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'portal'; svg.setAttribute('class', 'portal'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = '<circle/>'; document.body.appendChild(svg);
+  }
+  const c = $('circle', svg); c.setAttribute('cx', pt.x.toFixed(0)); c.setAttribute('cy', pt.y.toFixed(0));
+  svg.classList.remove('go'); void svg.getBoundingClientRect(); svg.classList.add('go');
 }
 function setHash(h) { if (location.hash !== '#' + h) history.replaceState(null, '', '#' + h); }
 function step(dir) {
   if (busy) return;
   if (current === 'home') {
-    if (dir > 0 && homeTarget < 1) { homeTarget = Math.min(1, homeTarget + 0.34); return; }
-    if (dir < 0 && homeTarget > 0 && !calm) { homeTarget = Math.max(0, homeTarget - 0.34); return; }
+    if (dir > 0 && homeTarget < 1) { homeTarget = Math.min(1, homeTarget + 0.34); Tick.add(camJob); return; }
+    if (dir < 0 && homeTarget > 0 && !calm) { homeTarget = Math.max(0, homeTarget - 0.34); Tick.add(camJob); return; }
     if (dir > 0) go('works');
     return;
   }
@@ -368,7 +472,7 @@ addEventListener('wheel', e => {
   if (overlayOpen()) return;
   if (scrollableInside(e.target, e.deltaY)) return;
   if (current === 'home' && !calm) {
-    homeTarget = Math.min(1, Math.max(0, homeTarget + e.deltaY / 900));
+    homeTarget = Math.min(1, Math.max(0, homeTarget + e.deltaY / 900)); Tick.add(camJob);
     if (homeTarget >= 1 && e.deltaY > 0 && homeP > 0.98) { wheelAcc += e.deltaY; if (wheelAcc > 260 && Date.now() > wheelLock) { wheelAcc = 0; wheelLock = Date.now() + 1200; go('works'); } }
     else wheelAcc = 0;
     return;
@@ -401,29 +505,33 @@ const overlayOpen = () => ['#compass', '#file', '#lb', '#projects'].some(s => $(
 /* ---------- works: dive into the bright sheet ---------- */
 function dive() {
   if (busy) return;
-  const sc = $('#s-works');
-  busy = true; Sound.whoosh();
-  $('#s-works .g2').classList.add('ghost');
-  if (calm) { openProjects(); busy = false; return; }
+  const g2 = $('#s-works .g2');
+  busy = true; Sound.whoosh(); g2.classList.add('ghost');
+  if (calm) { openProjects(); g2.classList.remove('ghost'); busy = false; return; }
+  layout('works');
   let wo = $('.whiteout');
   if (!wo) { wo = document.createElement('div'); wo.className = 'whiteout'; document.body.appendChild(wo); }
-  sc.classList.add('diving'); wo.classList.add('on');
-  setTimeout(() => { openProjects(); }, 1250);
-  setTimeout(() => { sc.classList.remove('diving'); wo.classList.remove('on'); $('#s-works .g2').classList.remove('ghost'); busy = false; }, 1900);
+  zoom('works', 4.2, 1300, easeInOut);
+  wo.classList.add('on');
+  setTimeout(() => openProjects(), 1250);
+  setTimeout(() => { wo.classList.remove('on'); g2.classList.remove('ghost'); zoom('works', 1.03, 0); busy = false; }, 1900);
 }
 function openProjects() {
   const p = $('#projects');
   p.hidden = false;
   requestAnimationFrame(() => p.classList.add('on'));
+  document.body.classList.add('pj-open');
   p.scrollTop = 0;
   setHash('work');
   $('#where').textContent = t('شغل مختار', 'Selected work');
   setTimeout(() => $('.pj-h', p).focus?.(), 400);
-  stackFrame();
+  setTimeout(() => { if (p.classList.contains('on')) $('#world').classList.add('asleep'); }, 700);   // nothing behind an opaque page needs to draw
+  Tick.add(stackJob);
 }
 function closeProjects(silent) {
   const p = $('#projects');
-  p.classList.remove('on');
+  p.classList.remove('on'); document.body.classList.remove('pj-open');
+  wakeWorld();
   setTimeout(() => { if (!p.classList.contains('on')) p.hidden = true; }, 650);
   if (!silent) { setHash(current); $('#where').textContent = nameOf(current); $('#open-board')?.focus(); }
 }
@@ -432,48 +540,62 @@ function closeProjects(silent) {
 function buildProjects() {
   const st = $('#stack'), feat = projects.filter(p => p.featured);
   st.innerHTML = feat.map((p, i) => {
-    const title = EN ? p.title_en : p.title_ar, sum = EN ? p.summary_en : p.summary_ar;
+    const title = EN ? p.title_en : p.title_ar, sum = EN ? p.summary_en : p.summary_ar, idea = EN ? p.idea_en : p.idea_ar;
     const cat = CAT[p.category] || ['', ''];
     const meta = [
       [t('النوع', 'TYPE'), EN ? cat[1] : cat[0]],
       [t('العميل', 'CLIENT'), p.client],
-      p.place ? [t('المكان', 'PLACE'), p.place] : null,
-      p.status ? [t('الحالة', 'STATUS'), p.status] : null,
+      p.place ? [t('المكان', 'PLACE'), EN ? p.place_en || p.place : p.place] : null,
+      p.status ? [t('الحالة', 'STATUS'), EN ? p.status_en || p.status : p.status] : null,
       [t('الأدوات', 'TOOLS'), (p.tools || []).slice(0, 3).join(' · ')]
-    ].filter(Boolean);
+    ].filter(x => x && x[1]);
+    const points = (EN ? p.tools || [] : p.tags || []).slice(0, 4);
     const tags = [...(p.tools || []), ...(EN ? [] : p.tags || [])];
     const loop = [...tags, ...tags, ...tags].map(x => `<span>${esc(x)}</span>`).join('');
-    return `<article class="card" style="background:${COLORS[i % COLORS.length]};top:calc(var(--top) + 90px + ${i * 14}px)" data-i="${i}">
-      <div class="tabhead"><span>${esc(p.number)} / ${esc(p.code || '')}</span><span>${esc(EN ? cat[1] : cat[0])}</span></div>
-      <div class="body">
-        <div class="shot" data-open="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(t('افتح ملف ', 'Open the file for ') + title)}"><img src="${esc(p.media.renders[0])}" alt="${esc(t('رندر من مشروع ', 'Render from ') + title)}" loading="lazy"></div>
-        <div><h3>${esc(title)}</h3><p>${esc(sum)}</p>
-          <dl class="meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          <button class="more" type="button" data-open="${esc(p.id)}">${t('افتح الملف', 'Open the file')}</button></div>
+    const r = p.media.renders || [];
+    const shot = (src, k, cls = '') => `<div class="shot ${cls}" data-open="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(t('افتح ملف ', 'Open the file for ') + title)}"><img src="${esc(src)}" alt="${esc(t('رندر من مشروع ', 'Render from ') + title)}${k ? ' ' + (k + 1) : ''}" loading="lazy" decoding="async"></div>`;
+    return `<article class="card" style="--c:${COLORS[i % COLORS.length]};top:calc(var(--top) + 96px + ${i * 16}px)" data-i="${i}">
+      <div class="tabs"><span class="tab">${esc(p.number)} · ${esc(title)}</span><button type="button" class="tab tab2" data-all>${t('كل المشاريع', 'All projects')} <span aria-hidden="true">↗</span></button></div>
+      <div class="sheetc">
+        <header class="chead"><div><h3>${esc(title)}</h3><p class="sub">${esc(sum)}</p></div>
+          <dl class="meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></header>
+        <div class="cgrid${r[1] ? ' three' : ''}">
+          <div class="lead">${idea && idea !== sum ? `<p>${esc(idea)}</p>` : ''}${points.length ? `<ul>${points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+            <button class="more" type="button" data-open="${esc(p.id)}">${t('افتح الملف', 'Open the file')} <span aria-hidden="true">↗</span></button></div>
+          ${r[0] ? shot(r[0], 0) : ''}${r[1] ? shot(r[1], 1, 'side') : ''}
+        </div>
+        <div class="marq" aria-hidden="true"><div>${loop}</div></div>
+        <span class="dim" aria-hidden="true"></span>
       </div>
-      <div class="marq" aria-hidden="true"><div>${loop}</div></div>
     </article>`;
   }).join('') + `<p style="text-align:center;margin:0"><button class="tab-btn" type="button" id="to-about" style="margin:auto">${t('اللي بعده: الدفتر', 'Next: about me')}</button></p>`;
-  // archive
   const cats = ['all', ...new Set(projects.map(p => p.category))];
   $('#filters').innerHTML = cats.map((c, i) => `<button type="button" data-f="${c}" aria-pressed="${i === 0}">${esc(c === 'all' ? t('الكل', 'All') : t(CAT[c][0], CAT[c][1]))}</button>`).join('');
-  $('#grid').innerHTML = projects.map(p => `<button type="button" class="gcard" data-open="${esc(p.id)}" data-c="${esc(p.category)}"><img src="${esc(p.media.renders[0])}" alt="" loading="lazy"><b>${esc(EN ? p.title_en : p.title_ar)}</b><small>${esc(p.number)} · ${esc(t(CAT[p.category][0], CAT[p.category][1]))}</small></button>`).join('');
+  $('#grid').innerHTML = projects.map(p => `<button type="button" class="gcard" data-open="${esc(p.id)}" data-c="${esc(p.category)}"><img src="${esc(p.media.renders[0])}" alt="" loading="lazy" decoding="async"><b>${esc(EN ? p.title_en : p.title_ar)}</b><small>${esc(p.number)} · ${esc(t(CAT[p.category][0], CAT[p.category][1]))}</small></button>`).join('');
+  watchShots();
 }
-function stackFrame() {
+// renders open like a curtain the first time they scroll into view
+let shotIO = null;
+function watchShots() {
+  const items = $$('#projects .shot, #projects .gcard');
+  if (calm || !('IntersectionObserver' in window)) { items.forEach(n => n.classList.add('seen')); return; }
+  shotIO?.disconnect();
+  shotIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); shotIO.unobserve(e.target); } }), { root: $('#projects'), threshold: 0.12 });
+  items.forEach(n => shotIO.observe(n));
+}
+function stackJob() {
   const pj = $('#projects');
-  if (!pj.classList.contains('on')) return;
-  if (!calm) {
-    const cards = $$('.card', pj), top = pj.getBoundingClientRect().top;
-    cards.forEach((c, i) => {
-      const next = cards[i + 1];
-      if (!next) { c.style.transform = ''; return; }
-      const r = next.getBoundingClientRect(), stickTop = parseFloat(getComputedStyle(c).top);
-      const over = Math.min(1, Math.max(0, 1 - (r.top - top - stickTop) / c.offsetHeight));
-      c.style.transform = `scale(${(1 - over * 0.06).toFixed(4)})`;
-      c.style.filter = `brightness(${(1 - over * 0.25).toFixed(3)})`;
-    });
-  }
-  requestAnimationFrame(stackFrame);
+  if (calm || !pj.classList.contains('on')) return false;
+  const cards = $$('.card', pj); if (!cards.length) return false;
+  const top = pj.getBoundingClientRect().top, rects = cards.map(c => c.getBoundingClientRect());   // read everything first...
+  cards.forEach((c, i) => {                                                                          // ...then write
+    if (!c.dataset.st) c.dataset.st = parseFloat(getComputedStyle(c).top) || 0;
+    const next = rects[i + 1];
+    const over = next ? Math.min(1, Math.max(0, 1 - (next.top - top - +c.dataset.st) / Math.max(1, rects[i].height))) : 0;
+    c.style.transform = over > 0.001 ? `scale(${(1 - over * 0.06).toFixed(4)})` : '';
+    const d = c.querySelector('.dim'); if (d) d.style.opacity = (over * 0.32).toFixed(3);
+  });
+  return false;
 }
 
 /* ---------- project file + lightbox ---------- */
@@ -491,7 +613,7 @@ function openFile(id) {
   setTimeout(() => $('.f-x').focus(), 60);
   Sound.blip(520);
 }
-function closeFile() { const f = $('#file'); f.classList.remove('on'); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
+function closeFile() { const f = $('#file'); f.classList.remove('on'); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
 let lbFocus = null;
 function openLb(src, cap) {
   lbFocus = document.activeElement;
@@ -499,7 +621,7 @@ function openLb(src, cap) {
   const l = $('#lb'); l.hidden = false; requestAnimationFrame(() => l.classList.add('on'));
   setTimeout(() => $('[data-closelb]').focus(), 60);
 }
-function closeLb() { const l = $('#lb'); l.classList.remove('on'); setTimeout(() => (l.hidden = true), 420); lbFocus?.focus?.(); }
+function closeLb() { const l = $('#lb'); l.classList.remove('on'); wakeWorld(); setTimeout(() => (l.hidden = true), 420); lbFocus?.focus?.(); }
 
 /* ---------- compass menu ---------- */
 function buildNav() {
@@ -516,7 +638,7 @@ function openCompass() {
   setTimeout(() => $('.cp-x', c).focus(), 80);
 }
 function closeCompass() {
-  const c = $('#compass'); c.classList.remove('on');
+  const c = $('#compass'); c.classList.remove('on'); wakeWorld();
   $('#compass-btn').setAttribute('aria-expanded', 'false');
   setTimeout(() => { if (!c.classList.contains('on')) c.hidden = true; }, 700);
   cpFocus?.focus?.();
@@ -642,16 +764,38 @@ function clock() {
 }
 
 /* ---------- cursor bubble over images ---------- */
-function bubble() {
-  if (!fine) return;
-  const b = $('#bubble'); let x = 0, y = 0, bx = 0, by = 0, on = false;
+function cursor() {
+  if (!fine || calm) return;
+  const b = $('#bubble'), r = $('#cur');
+  let x = -200, y = -200, bx = -200, by = -200, rx = -200, ry = -200, on = false, hot = false;
+  document.body.classList.add('has-cur');
   addEventListener('pointermove', e => {
     x = e.clientX; y = e.clientY;
     const over = !!e.target.closest?.('.shot, .gcard, #sheet-glow');
-    if (over !== on) { on = over; b.classList.toggle('on', on); }
+    if (over !== on) { on = over; b.classList.toggle('on', on); r.classList.toggle('hide', on); }
+    const h = !over && !!e.target.closest?.('a, button, [role=button], .print');
+    if (h !== hot) { hot = h; r.classList.toggle('hot', h); }
+    Tick.add(job);
+  }, { passive: true });
+  const job = () => {
+    bx += (x - bx) * 0.2; by += (y - by) * 0.2; rx += (x - rx) * 0.3; ry += (y - ry) * 0.3;
+    b.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0)`;
+    r.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;
+    return Math.abs(x - bx) + Math.abs(y - by) + Math.abs(x - rx) + Math.abs(y - ry) > 0.4;
+  };
+}
+/* buttons lean toward the pointer */
+function magnetic() {
+  if (!fine || calm) return;
+  $$('.open-btn, .play, .cp-cta, .lang, .compass-btn, .btn.primary').forEach(el => {
+    el.classList.add('mag');
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.translate = `${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.32).toFixed(1)}px`; });
+    el.addEventListener('pointerleave', () => (el.style.translate = ''));
   });
-  const loop = () => { bx += (x - bx) * 0.2; by += (y - by) * 0.2; b.style.left = bx + 'px'; b.style.top = by + 'px'; requestAnimationFrame(loop); };
-  loop();
+}
+/* the scene rail: six dots on the side, always one click from anywhere */
+function buildRail() {
+  $('#rail').innerHTML = SCENES.map(id => `<a href="#${id}" data-rail="${id}" aria-current="${id === current}"><i></i><span>${esc(nameOf(id))}</span></a>`).join('');
 }
 
 /* ---------- clicks everywhere ---------- */
@@ -662,6 +806,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-closefile]') || e.target.id === 'file') return closeFile();
   if (e.target.closest('[data-close]')) return closeCompass();
   const nav = e.target.closest('.cp-nav a, .cp-cta'); if (nav) { e.preventDefault(); closeCompass(); const to = (nav.dataset.to || nav.getAttribute('href').slice(1)); setTimeout(() => go(to), calm ? 0 : 300); return; }
+  const ra = e.target.closest('[data-rail]'); if (ra) { e.preventDefault(); return go(ra.dataset.rail, { pt: centre(ra) }); }
+  if (e.target.closest('[data-all]')) return $('#archive').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   const f = e.target.closest('[data-f]');
   if (f) { $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === f))); $$('.gcard').forEach(g => g.classList.toggle('out', f.dataset.f !== 'all' && g.dataset.c !== f.dataset.f)); return; }
   if (e.target.closest('#to-about')) return go('about');
@@ -689,6 +835,7 @@ function sheetShow() {
 /* ---------- start ---------- */
 async function start() {
   try { const r = await fetch('data/projects.json'); projects = (await r.json()).projects || []; } catch { projects = []; }
+  SCENES.forEach(k => (camEl[k] = $('.cam', sceneEl(k))));
   $('#compass-btn').addEventListener('click', openCompass);
   $('#lang').addEventListener('click', () => { EN = !EN; applyLang(); clock(); });
   $('#play').addEventListener('click', () => Sound.set(!Sound.on));
@@ -697,32 +844,43 @@ async function start() {
   $('#open-board').addEventListener('click', dive);
   $('#sheet-glow').addEventListener('click', dive);
   $('#shake').addEventListener('click', () => { swingAll(1.4); Sound.jingle(); });
-  $('.brand').addEventListener('click', e => { e.preventDefault(); go('home'); if (!calm) homeTarget = homeP = 0; });
+  $('.brand').addEventListener('click', e => {
+    e.preventDefault();
+    if (current !== 'home') return go('home', { homeStart: true, pt: centre($('.brand-face')) });
+    if (!calm) { homeTarget = homeP = 0; homeKey = ''; homeUI(); Tick.add(camJob); }
+  });
+  $('#projects').addEventListener('scroll', () => Tick.add(stackJob), { passive: true });
+  addEventListener('resize', () => { $$('.card').forEach(c => delete c.dataset.st); Tick.add(stackJob); });
   addEventListener('hashchange', () => route());
 
   splitName(); splitGiant();
-  buildSpots(); buildFlags(); buildRing(); buildNav(); buildProjects(); buildPrints();
+  buildSpots(); buildFlags(); buildRing(); buildNav(); buildProjects(); buildPrints(); buildRail();
   clock(); setInterval(clock, 30000);
-  bubble(); homeFrame(); Sound.tick(); parallax(); Dust.init();
+  cursor(); magnetic(); Dust.init();
   $$('.page > *').forEach((n, i) => { n.classList.add('ln'); n.style.setProperty('--i', i); });
   sheetShow();
   layoutAll();
+  homeUI(); Tick.add(camJob);
 
-  // loader: wait for the first two paintings, at most 2.5 s
-  const imgs = $$('#s-home img');
+  // loader: wait for the first painting, at most 2.5 s
+  const imgs = $$('#s-home img.bg');
   let n = 0; const fill = () => ($('#loader-fill').style.width = (++n / imgs.length) * 100 + '%');
   await Promise.race([
-    Promise.all(imgs.map(i => (i.complete ? (fill(), 0) : new Promise(r => { i.onload = i.onerror = () => { fill(); r(); }; })))),
+    Promise.all(imgs.map(i => (i.complete && i.naturalWidth ? (fill(), 0) : new Promise(r => { i.onload = i.onerror = () => { fill(); r(); }; })))),
     new Promise(r => setTimeout(r, 2500))
   ]);
   setTimeout(() => $('#loader').classList.add('done'), calm ? 0 : 500);
-  route(true);
+  await route(true);
+  preloadRest();
 }
-function route(first) {
+async function route(first) {
   const h = location.hash.slice(1);
-  if (h === 'work') { if (first) { $('#s-home').classList.remove('is-on'); $('#s-home').hidden = true; current = 'works'; sceneEl('works').hidden = false; sceneEl('works').classList.add('is-on'); } return openProjects(); }
-  if (SCENES.includes(h) && h !== current) go(h, { noHash: true });
-  else if (!h || h === 'home') { if ($('#projects').classList.contains('on')) closeProjects(true); }
+  if (h === 'work') {
+    if (first) { await ensureScene('works'); $('#s-home').classList.remove('is-on'); $('#s-home').hidden = true; activeCams.delete('home'); activeCams.add('works'); current = 'works'; sceneEl('works').hidden = false; sceneEl('works').classList.add('is-on'); layout('works'); Tick.add(camJob); }
+    return openProjects();
+  }
+  if (SCENES.includes(h) && h !== current) return go(h, { noHash: true, instant: !!first });
+  if ((!h || h === 'home') && $('#projects').classList.contains('on')) closeProjects(true);
 }
 start();
 })();
