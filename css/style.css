@@ -60,7 +60,7 @@ a{color:inherit}
 .lang:hover{color:var(--orange);border-color:var(--orange)}
 body.ov-open .compass,body.ov-open .lang{visibility:hidden}
 
-/* ---------- 3. world: a three-sided prism ---------- */
+/* ---------- 3. world: a five-sided prism of rooms ---------- */
 #world{position:fixed;inset:0;overflow:hidden;perspective:1700px;perspective-origin:50% 46%;
   background-color:#E6DECB;
   background-image:linear-gradient(rgba(46,95,122,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(46,95,122,.08) 1px,transparent 1px);
@@ -393,4 +393,112 @@ body.paused *{animation-play-state:paused!important}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .ov{transition:none}
   .par{transform:none!important}
+}
+
+/* ---------- 14. room 4 · the site walk (work journey) ---------- */
+.room--site{background:#E3D3B0}
+.site-scene{position:absolute;inset:0;width:100%;height:100%}
+.site-room{position:absolute;inset:0}
+.site-h{position:absolute;top:6vh;right:5vw;margin:0;z-index:3}
+.stops{list-style:none;margin:0;padding:0;position:absolute;inset:0;z-index:4}
+.stops li{position:absolute;right:var(--x);top:var(--y);transform:translate(50%,-100%)}
+.stop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 6px;position:relative;transition:transform .25s var(--ease)}
+.stop::before{content:"";display:block;order:2;width:3px;height:64px;background:var(--wood);border:1px solid var(--ink)}
+.stop::after{content:"";position:absolute;bottom:52px;left:calc(50% + 1px);width:34px;height:22px;background:var(--orange);border:1.5px solid var(--ink);clip-path:polygon(0 0,100% 50%,0 100%);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.stop-y{order:0;font-family:var(--f-num);font-size:clamp(20px,1.8vw,30px);line-height:1}
+.stop-t{order:1;font-family:var(--f-hand);font-size:clamp(14px,1.1vw,18px);white-space:nowrap;background:rgba(247,241,227,.8);padding:0 8px;border-radius:2px;margin-bottom:6px}
+.stop:hover,.stop:focus-visible{transform:translateY(-4px)}
+.stop:hover::after,.stop:focus-visible::after{transform:skewY(-8deg) scaleX(1.08)}
+.stop[aria-pressed=true]::after{background:var(--blue)}
+.stop[aria-pressed=true] .stop-y{color:var(--orange)}
+.signboard{position:absolute;left:4vw;top:5vh;width:min(400px,30vw);z-index:5}
+.sb-face{position:relative;background:var(--paper);background-image:var(--noise);border:2.5px solid var(--ink);outline:10px solid var(--wood);outline-offset:0;box-shadow:var(--shadow);padding:22px 24px 20px;min-height:170px}
+.sb-legs{position:absolute;top:100%;left:18%;right:18%;height:9vh;border-left:8px solid var(--wood);border-right:8px solid var(--wood);margin-top:10px}
+.sc{margin:0}
+.sc-intro{font-size:20px;line-height:1.6}
+.sc-y{margin:0;font-family:var(--f-num);font-size:30px;line-height:1;color:var(--orange)}
+.sc h3{margin:4px 0 6px;font-family:var(--f-display);font-weight:800;font-size:24px}
+.sc p:last-child{margin:0;line-height:1.75}
+.sc.in{animation:boardIn .45s var(--ease)}
+@keyframes boardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.site-path{stroke-dashoffset:0}
+.room--site.arrived .site-path{animation:walk 2.2s ease-out}
+@keyframes walk{from{stroke-dashoffset:1400}}
+
+/* ---------- 15. room 5 · the sample table ---------- */
+.room--table{background:#D9CDB4}
+.table-room{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;padding:6vh 5vw 9vh}
+.table-head{display:flex;align-items:flex-end;gap:3vw;margin-bottom:3vh}
+.table-head .room-h{margin-top:0}
+.room-h span{white-space:nowrap}
+.bey-sub{margin:0 0 .6em;font-size:clamp(16px,1.3vw,21px);max-width:34em;opacity:.85}
+.mtable{position:relative;min-height:0;border-radius:10px;background:#B98F63;background-image:var(--noise),repeating-linear-gradient(3deg,rgba(27,26,23,.05) 0 2px,transparent 2px 38px);
+  border:2.5px solid var(--ink);box-shadow:var(--shadow),inset 0 0 0 10px rgba(27,26,23,.06);touch-action:none}
+.mt-item{position:absolute;right:var(--x);top:var(--y);transform:rotate(var(--r,0deg));translate:var(--dx,0) var(--dy,0);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+  transition:box-shadow .2s,scale .2s var(--ease)}
+.mt-item.held{cursor:grabbing;z-index:20;scale:1.04}
+.mt-item:focus-visible{outline:2px dashed var(--ink);outline-offset:6px}
+.mt-print{width:clamp(130px,12vw,200px);background:#fff;padding:7px 7px 6px;border:1px solid rgba(27,26,23,.4);box-shadow:-5px 7px 0 rgba(27,26,23,.18);display:flex;flex-direction:column;gap:4px;text-align:right}
+.mt-print::before{content:"";position:absolute;top:-9px;left:38%;width:44px;height:16px;background:rgba(207,199,180,.8);transform:rotate(-4deg)}
+.mt-print img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;pointer-events:none}
+.mt-print .hand{font-size:14px;line-height:1.3}
+.mt-sample{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mt-sample .hand,.mt-fan .hand{font-size:16px;background:rgba(247,241,227,.85);padding:0 8px;border-radius:2px}
+.sw{display:block;width:clamp(80px,7vw,110px);aspect-ratio:1;border:1.5px solid var(--ink);box-shadow:-4px 6px 0 rgba(27,26,23,.18)}
+.sw-marble{background:linear-gradient(115deg,transparent 40%,rgba(120,120,120,.35) 41%,transparent 44%),linear-gradient(60deg,transparent 62%,rgba(150,140,130,.4) 63%,transparent 65%),linear-gradient(160deg,#f4f1ea,#e2ddd3)}
+.sw-oak{background:repeating-linear-gradient(88deg,#b88a58 0 6px,#a87a4a 6px 9px,#c29463 9px 15px);border-radius:3px}
+.sw-terrazzo{background:radial-gradient(circle at 20% 30%,#D2601A 0 4px,transparent 5px),radial-gradient(circle at 70% 20%,#2E5F7A 0 3px,transparent 4px),radial-gradient(circle at 45% 70%,#5C6B3C 0 5px,transparent 6px),radial-gradient(circle at 80% 75%,#1B1A17 0 3px,transparent 4px),radial-gradient(circle at 30% 85%,#A9805A 0 3px,transparent 4px),#ECE6DA}
+.sw-linen{background:repeating-linear-gradient(0deg,rgba(27,26,23,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(27,26,23,.07) 0 1px,transparent 1px 3px),#E8DEC9;border-radius:2px 14px 2px 2px}
+.mt-fan{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fan{position:relative;display:block;width:120px;height:110px}
+.fan i{position:absolute;bottom:0;left:50px;width:22px;height:104px;border:1.5px solid var(--ink);transform-origin:50% 92%;border-radius:3px 3px 6px 6px}
+.fan i:nth-child(1){background:#5C6B3C;transform:rotate(-36deg)}
+.fan i:nth-child(2){background:#A9805A;transform:rotate(-18deg)}
+.fan i:nth-child(3){background:#F7F1E3;transform:rotate(0)}
+.fan i:nth-child(4){background:#2E5F7A;transform:rotate(18deg)}
+.fan i:nth-child(5){background:#D2601A;transform:rotate(36deg)}
+.tape{position:absolute;right:var(--x);top:var(--y);height:60px;z-index:15;direction:ltr}
+.tape-case{position:absolute;right:0;top:0;width:60px;height:60px;border-radius:50%;background:var(--orange);border:2.5px solid var(--ink);box-shadow:-4px 6px 0 rgba(27,26,23,.2)}
+.tape-case i{position:absolute;inset:16px;border-radius:50%;background:var(--ink);opacity:.85}
+.tape-strip{position:absolute;right:52px;top:38px;height:18px;width:var(--pull,8px);background:#E9C84A;border:1.5px solid var(--ink);border-right:0;
+  background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 50px);background-size:100% 6px,100% 11px;background-repeat:no-repeat;background-position:right top,right top}
+.tape-read{position:absolute;left:8px;top:-30px;font-family:var(--f-num);font-weight:400;font-size:16px;background:var(--paper);border:1px solid var(--ink);padding:0 6px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.tape.pulling .tape-read{opacity:1}
+.tape-tab{position:absolute;top:30px;right:calc(var(--pull,8px) + 44px);width:16px;height:32px;background:#8a8a85;border:2px solid var(--ink);border-radius:2px;cursor:ew-resize;touch-action:none}
+.tape-tab:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+.mt-lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.mt-lb figcaption{display:flex;align-items:center;gap:16px;font-family:var(--f-display);font-size:18px}
+.mt-lb .ink-btn{color:var(--paper)}
+
+/* ---------- 16. drawing board: the sheets come down and get pinned on the first visit ---------- */
+.room--board:not(.arrived) .sheet{opacity:0}
+.room--board.arrived .sheet{animation:pinDown .6s var(--ease) backwards;animation-delay:calc(var(--i,0) * 85ms)}
+@keyframes pinDown{from{opacity:0;transform:translateY(-40px) rotate(calc(var(--r,0deg) * 6))}70%{opacity:1;transform:translateY(3px) rotate(var(--r,0deg))}to{transform:rotate(var(--r,0deg))}}
+.room--board.arrived .sheet .pin{animation:pinIn .3s ease-out backwards;animation-delay:calc(var(--i,0) * 85ms + 480ms)}
+@keyframes pinIn{from{transform:translateY(-14px) scale(1.5);opacity:0}}
+
+@media (max-width:759px){
+  .room--site{min-height:0;padding:30px 0 40px}
+  .site-scene{height:100%}
+  .site-room{position:relative;padding:0 16px}
+  .site-h{position:relative;top:auto;right:auto;margin:20px 6px 18px}
+  .stops{position:relative;inset:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+  .stops li{position:relative;right:auto;top:auto;transform:none}
+  .stop{flex-direction:row;gap:12px;padding:6px 8px;width:100%;background:rgba(247,241,227,.75);border:1.5px solid var(--ink);border-radius:3px}
+  .stop::before,.stop::after{display:none}
+  .stop-t{margin:0;background:none}
+  .signboard{position:relative;left:auto;top:auto;width:auto;margin:10px 4px 0}
+  .sb-legs{display:none}
+  .room--table{padding:30px 0 60px}
+  .table-room{position:relative;display:block;padding:0 16px}
+  .table-head{display:block}
+  .table-head .room-h{margin:20px 6px 10px}
+  .mtable{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;padding:22px 14px 90px;touch-action:auto}
+  .mt-item{position:relative;right:auto;top:auto;translate:none!important}
+  .mt-print{width:auto}
+  .tape{right:auto;left:20px;top:auto;bottom:16px}
+  .room--board:not(.arrived) .sheet{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .room--board:not(.arrived) .sheet{opacity:1}
 }

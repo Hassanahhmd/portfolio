@@ -52,17 +52,28 @@
     foot: '© 2026 Hassan Lasheen · drawings drawn by hand · Cairo',
     zoom: 'Enlarge the image', tabsAria: 'File sections', pfNav: 'Other projects', prev: 'Previous project', next: 'Next project', closeFile: 'Close the file', closeImg: 'Close the image',
     archive: 'All works', filtersAria: 'Filter', fAll: 'All', fBuilt: 'Built', fInterior: 'Interior design', fWd: 'Working drawings', fRender: 'Renders', close: 'Close',
-    ctTitle: 'Show me what you have', ctAvail: 'Open to new projects · Cairo', cEmail: 'Send an email', cWa: 'WhatsApp', cLi: 'LinkedIn', cBe: 'Behance', cCv: 'Download the CV'
+    ctTitle: 'Show me what you have', ctAvail: 'Open to new projects · Cairo', cEmail: 'Send an email', cWa: 'WhatsApp', cLi: 'LinkedIn', cBe: 'Behance', cCv: 'Download the CV',
+    mJourney: 'Work journey', mBeyond: 'Behind the drawings',
+    jour1: 'Work', jour2: 'journey', stopsAria: 'Stops along the way', stIntro: 'Each flag is a stop. Tap it to read what happened there.', hint3: 'tap any flag',
+    st0t: 'First line', st0p: 'Started architecture at CIC in Giza, and opened AutoCAD and Photoshop for the first time.',
+    st1t: 'First model', st1p: 'Learned Revit and 3ds Max, and started building the space before drawing it.',
+    st2t: 'First light', st2p: 'Lumion for renders and animation: how a place looks in the light before it is built.',
+    st3t: 'First site', st3p: 'Site training with Redcon at Linear Park: landscape and external finishing.',
+    st4t: 'Facades', st4p: 'Training with Orascom at Zed Park: curtain walls, insulation and GRC. Graduated with a degree validated by Cape Breton University in Canada.',
+    st5t: 'From idea to keys', st5p: 'I lead architectural and interior design from the idea to handover, with D5 for real-time renders. One of them, a neoclassical apartment, was built and handed over turnkey.',
+    bey1: 'Behind the', bey2: 'drawings', beySub: 'Prints from other projects and samples on the table. Move anything, and tap a print to enlarge it.', tableAria: 'Sample table',
+    smMarble: 'Marble', smOak: 'Oak', smTerrazzo: 'Terrazzo', smLinen: 'Linen', smFan: 'Colour fan', tapeAria: 'Pull the tape measure', hint4: 'drag anything',
+    lbAria: 'The print, enlarged', open2: 'Open the project'
   };
   // strings built in JS
   const T = {
-    ar: { rooms: ['المكتب', 'لوحة الرسم', 'الدفتر'], arrive: ['وصلت المكتب', 'وصلت لوحة الرسم: أعمال مختارة', 'وصلت الدفتر: عني'],
+    ar: { rooms: ['المكتب', 'لوحة الرسم', 'الدفتر', 'المشوار', 'الترابيزة'], arrive: ['وصلت المكتب', 'وصلت لوحة الرسم: أعمال مختارة', 'وصلت الدفتر: عني', 'وصلت الموقع: مشوار الشغل', 'وصلت ترابيزة العينات: ورا الرسومات'], cm: 'سم',
       tData: 'البيانات', tIdea: 'الفكرة', tProblem: 'المشكلة', tDecisions: 'القرارات', tNumbers: 'الأرقام', tResult: 'النتيجة',
       dType: 'النوع', dPlace: 'المكان', dYear: 'السنة', dArea: 'المساحة', dStatus: 'الحالة', dClient: 'العميل', dTools: 'الأدوات', dCode: 'الكود',
       open: 'افتح المشروع', empty: 'مفيش مشاريع تحت الفلتر ده لسه.', img: 'صورة من مشروع',
       noData: 'المشاريع بتتقري من data/projects.json، والمتصفح مش بيسمح بده لما الملف يتفتح مباشرة. افتح الموقع من GitHub Pages أو شغّل python3 -m http.server جوه الفولدر.',
       radioOn: 'الراديو: اقفل صوت المكتب', radioOff: 'الراديو: شغّل صوت المكتب' },
-    en: { rooms: ['Desk', 'Drawing board', 'Notebook'], arrive: ['Arrived at the desk', 'Arrived at the drawing board: selected works', 'Arrived at the notebook: about'],
+    en: { rooms: ['Desk', 'Drawing board', 'Notebook', 'Journey', 'Sample table'], arrive: ['Arrived at the desk', 'Arrived at the drawing board: selected works', 'Arrived at the notebook: about', 'Arrived at the site: work journey', 'Arrived at the sample table: behind the drawings'], cm: 'cm',
       tData: 'Data', tIdea: 'Idea', tProblem: 'Problem', tDecisions: 'Decisions', tNumbers: 'Numbers', tResult: 'Result',
       dType: 'Type', dPlace: 'Place', dYear: 'Year', dArea: 'Area', dStatus: 'Status', dClient: 'Client', dTools: 'Tools', dCode: 'Code',
       open: 'Open the project', empty: 'No projects under this filter yet.', img: 'Image from the project',
@@ -95,7 +106,7 @@
     $('#compass-room').textContent = t('rooms')[current];
     updateRadioLabel();
     cairoTime();
-    if (DATA) { renderSheets(); renderArchive(); if (openId) fillProject(openId); }
+    if (DATA) { renderSheets(); renderArchive(); renderPrints(); if (openId) fillProject(openId); }
   }
   $('.lang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); applyLang(); });
 
@@ -118,7 +129,7 @@
   const K = 95, C = 18.5;                                   // spring from the brief
 
   function layout() {
-    W = innerWidth; R = W * 0.2887;                         // apothem of a 3-sided prism
+    W = innerWidth; R = W / (2 * Math.tan(Math.PI / N));   // apothem of an N-sided prism
     if (isFlat()) {
       rooms.forEach(r => { r.style.transform = ''; r.removeAttribute('data-off'); r.inert = false; r.style.removeProperty('--shade'); });
       ring.style.transform = '';
@@ -136,7 +147,7 @@
     rooms.forEach((r, i) => {
       const rel = mod(i * STEP - angle + 180, 360) - 180;
       r.style.setProperty('--shade', (clamp(Math.abs(rel) / 100, 0, 1) * 0.32).toFixed(3));
-      if (Math.abs(rel) > 125) r.setAttribute('data-off', ''); else r.removeAttribute('data-off');
+      if (Math.abs(rel) > STEP * 1.05) r.setAttribute('data-off', ''); else r.removeAttribute('data-off');
     });
   }
 
@@ -168,6 +179,7 @@
     if (!$('.ov.open')) setHash(rooms[i].dataset.hash);
     H.roomArrived(i);
     if (i === 1) eagerImages();
+    rooms[i].classList.add('arrived');
     if (afterSettle) { const f = afterSettle; afterSettle = null; f(); }
   }
   let afterSettle = null;
@@ -214,7 +226,7 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (closeTop()) e.preventDefault(); return; }
     if ($('.ov.open') || isFlat()) return;
-    if (e.target.closest && e.target.closest('input,textarea,select,.book,.compass-menu,.pf-tabs')) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,.book,.compass-menu,.pf-tabs,.mtable,.stops')) return;
     if (['ArrowDown', 'PageDown', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); goRoom(mod(current + 1, N)); }
     if (['ArrowUp', 'PageUp', 'ArrowRight'].includes(e.key)) { e.preventDefault(); goRoom(mod(current - 1, N)); }
   });
@@ -286,7 +298,7 @@
     const feat = P().filter(p => p.featured).slice(0, 8);
     list.innerHTML = feat.map((p, i) => {
       const img = photos(p)[0];
-      return `<li class="sheet" style="--r:${ROT[i % 8]}deg">
+      return `<li class="sheet" style="--r:${ROT[i % 8]}deg;--i:${i}">
         <span class="pin" aria-hidden="true"></span>
         <a class="sheet-paper" href="#work/${esc(p.id)}" data-work="${esc(p.id)}">
           <span class="mc tl"></span><span class="mc tr"></span><span class="mc bl"></span><span class="mc br"></span>
@@ -345,6 +357,7 @@
   }
   function closeTop() {
     if (menuOpen()) { closeMenu(true); return true; }
+    const mlb = $('#mt-lightbox'); if (!mlb.hidden) { closeMlb(); return true; }
     const lb = $('#pf-lightbox'); if (!lb.hidden) { lb.hidden = true; $('.pf-zoom').focus(); return true; }
     if (stack.length) { closeOverlay(); return true; }
     return false;
@@ -578,6 +591,134 @@
     pol.addEventListener('pointerup', drop); pol.addEventListener('pointercancel', drop);
   });
 
+  /* ---------- 9b. room 4: the site walk ---------- */
+  const stopBtns = $$('.stop');
+  function showStop(n, focusBoard) {
+    stopBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.stop === n)));
+    $$('#signboard .sc').forEach(sc => {
+      const on = sc.classList.contains('sc-intro') ? n < 0 : +sc.dataset.stop === n;
+      sc.hidden = !on; sc.classList.toggle('in', on && !reduced());
+    });
+    if (n >= 0) { H.success('stop'); flipSound(); }
+  }
+  stopBtns.forEach((b, i) => {
+    b.addEventListener('click', () => showStop(+b.dataset.stop));
+    b.addEventListener('keydown', e => {   // arrows walk along the path: right is earlier, left is later
+      const dir = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault(); e.stopPropagation();
+      const n = mod(i + dir, stopBtns.length); stopBtns[n].focus(); showStop(n);
+    });
+  });
+
+  /* ---------- 9c. room 5: the sample table ---------- */
+  const mtable = $('#mtable');
+  const PRINT_POS = [[22, 4, 4], [40, 6, -6], [58, 3, 5], [74, 5, -4], [8, 38, -3], [30, 36, 6], [52, 34, -5], [70, 38, 8]];
+  function renderPrints() {
+    $$('.mt-print', mtable).forEach(x => x.remove());
+    const rest = P().filter(p => !p.featured && photos(p).length).slice(0, PRINT_POS.length);
+    rest.forEach((p, i) => {
+      const [x, y, r] = PRINT_POS[i];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'mt-item mt-print'; b.dataset.work = p.id;
+      b.style.cssText = `--x:${x}%;--y:${y}%;--r:${r}deg`;
+      b.innerHTML = `<img src="${esc(photos(p)[0])}" alt="" loading="lazy" decoding="async"><span class="hand">${esc(title(p))}</span>`;
+      b.setAttribute('aria-label', title(p));
+      mtable.insertBefore(b, mtable.firstChild);
+      makeMovable(b);
+    });
+  }
+  let topZ = 10;
+  function makeMovable(el) {
+    let st = null;
+    el.addEventListener('pointerdown', e => {
+      if (isFlat() || e.button > 0) return;
+      const tb = mtable.getBoundingClientRect(), r = el.getBoundingClientRect();
+      st = { x: e.clientX, y: e.clientY, dx: parseFloat(el.style.getPropertyValue('--dx')) || 0, dy: parseFloat(el.style.getPropertyValue('--dy')) || 0, moved: false,
+        minX: tb.left - r.left, maxX: tb.right - r.right, minY: tb.top - r.top, maxY: tb.bottom - r.bottom };
+      el.setPointerCapture(e.pointerId); el.classList.add('held'); el.style.zIndex = ++topZ;
+    });
+    el.addEventListener('pointermove', e => {
+      if (!st) return;
+      const mx = e.clientX - st.x, my = e.clientY - st.y;
+      if (Math.hypot(mx, my) > 5) st.moved = true;
+      el.style.setProperty('--dx', (st.dx + clamp(mx, st.minX, st.maxX)).toFixed(0) + 'px');
+      el.style.setProperty('--dy', (st.dy + clamp(my, st.minY, st.maxY)).toFixed(0) + 'px');
+    });
+    const drop = () => {
+      if (!st) return;
+      const moved = st.moved; st = null; el.classList.remove('held');
+      if (moved) { el._dragged = true; setTimeout(() => { el._dragged = false; }, 0); H.success('drag'); }
+    };
+    el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+    el.addEventListener('keydown', e => {   // a focused piece moves with the arrow keys
+      const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key];
+      if (!k) return;
+      e.preventDefault(); e.stopPropagation();
+      el.style.setProperty('--dx', ((parseFloat(el.style.getPropertyValue('--dx')) || 0) + k[0]) + 'px');
+      el.style.setProperty('--dy', ((parseFloat(el.style.getPropertyValue('--dy')) || 0) + k[1]) + 'px');
+      H.success('drag');
+    });
+    if (el.classList.contains('mt-print')) el.addEventListener('click', () => { if (!el._dragged) openMlb(el.dataset.work, el); });
+  }
+  $$('.mt-sample, .mt-fan', mtable).forEach(makeMovable);
+
+  const mlb = $('#mt-lightbox');
+  function openMlb(id, from) {
+    const p = byId(id); if (!p) return;
+    $('img', mlb).src = photos(p)[0]; $('img', mlb).alt = title(p);
+    $('.mt-lb-cap', mlb).textContent = title(p);
+    mlb.dataset.work = id; mlb._return = from;
+    mlb.hidden = false; world.inert = true; document.body.classList.add('ov-open');
+    $('[data-close-mlb]', mlb).focus();
+  }
+  function closeMlb() {
+    mlb.hidden = true;
+    if (!stack.length) { world.inert = false; document.body.classList.remove('ov-open'); }
+    if (mlb._return && document.contains(mlb._return)) mlb._return.focus({ preventScroll: true });
+  }
+  $('[data-close-mlb]', mlb).addEventListener('click', closeMlb);
+  mlb.addEventListener('click', e => { if (e.target === mlb) closeMlb(); });
+  $('.mt-lb-open', mlb).addEventListener('click', () => { const id = mlb.dataset.work, from = mlb._return; closeMlb(); openProject(id, null, from); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || mlb.hidden) return;
+    const f = $$('button', mlb), i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[mod(i + (e.shiftKey ? -1 : 1), f.length)].focus();
+  });
+
+  // the tape measure: pull its tab out, let go and it runs back in
+  const tape = $('#tape'), tab = $('.tape-tab', tape), tapeRead = $('#tape-read');
+  let pull = 8, tapeSt = null, tapeRaf = 0;
+  const MAXPULL = () => Math.min(640, (tape.getBoundingClientRect().left - mtable.getBoundingClientRect().left) + 40);
+  function setPull(px) {
+    pull = clamp(px, 8, Math.max(60, MAXPULL()));
+    tape.style.setProperty('--pull', pull.toFixed(0) + 'px');
+    tapeRead.textContent = Math.round((pull - 8) / 5) + ' ' + t('cm');   // 5 px on screen = 1 cm on the tape
+  }
+  function tapeBack() {
+    tape.classList.remove('pulling');
+    if (reduced()) { setPull(8); return; }
+    let v = 0;
+    const step = () => { v += 2.2; setPull(pull - v); if (pull > 8) tapeRaf = requestAnimationFrame(step); else { tapeRaf = 0; snapSound(); } };
+    tapeRaf = requestAnimationFrame(step);
+  }
+  tab.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    cancelAnimationFrame(tapeRaf);
+    tapeSt = { x: e.clientX, p: pull }; tape.classList.add('pulling');
+    tab.setPointerCapture(e.pointerId);
+  });
+  tab.addEventListener('pointermove', e => { if (tapeSt) setPull(tapeSt.p + (tapeSt.x - e.clientX)); });
+  const tapeUp = () => { if (!tapeSt) return; const far = pull > 40; tapeSt = null; if (far) H.success('drag'); tapeBack(); };
+  tab.addEventListener('pointerup', tapeUp); tab.addEventListener('pointercancel', tapeUp);
+  tab.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); tape.classList.add('pulling'); setPull(pull + 25); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); setPull(pull - 25); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapeBack(); }
+  });
+  tab.addEventListener('blur', () => { if (pull > 8) tapeBack(); });
+  setPull(8);
+
   /* ---------- 10. contact rooftop: a few pixels of parallax ---------- */
   const ct = $('#ov-contact');
   ct.addEventListener('pointermove', e => {
@@ -647,6 +788,14 @@
     const g = ac.createGain(); g.gain.value = 0.05;
     s.connect(f).connect(g).connect(ac.destination); s.start();
   }
+  // the tape running back in: a short metal zip, only when the radio is on
+  function snapSound() {
+    if (!soundOn || !ac) return;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(900, ac.currentTime); o.frequency.exponentialRampToValueAtTime(140, ac.currentTime + 0.12);
+    g.gain.setValueAtTime(0.025, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.14);
+    o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.15);
+  }
   document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : soundOn && ac.resume(); });
 
   /* ---------- 12. compass menu ---------- */
@@ -677,7 +826,9 @@
     if (h === 'contact') { openOverlay('contact', null, from); return; }
     if (h === 'archive') { openOverlay('archive', null, from); return; }
     while (stack.length) closeOverlay();
-    if (h === 'works') goRoom(1);
+    const ri = rooms.findIndex(r => r.dataset.hash === h);
+    if (ri > 0) goRoom(ri);
+    else if (h === 'works') goRoom(1);
     else if (h === 'about') goRoom(2);
     else if (h === 'tools') openTools();
     else goRoom(0);
@@ -689,7 +840,7 @@
     const f = isFlat();
     document.body.classList.toggle('flat', f);
     layout();
-    if (f) { buildStrip(); rooms.forEach(r => { r.inert = false; }); }
+    if (f) { buildStrip(); rooms.forEach(r => { r.inert = false; r.classList.add('arrived'); }); }
     else settleRooms();
   }
   function settleRooms() { rooms.forEach((r, k) => { r.inert = k !== current; if (k !== current) r.setAttribute('data-off', ''); else r.removeAttribute('data-off'); }); }
@@ -706,7 +857,7 @@
 
   function boot(data) {
     DATA = data;
-    if (DATA) { renderSheets(); renderArchive(); }
+    if (DATA) { renderSheets(); renderArchive(); renderPrints(); }
     else { const n = $('#board-note'); n.hidden = false; n.textContent = t('noData'); }
     applyLang();
     flatMode();

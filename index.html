@@ -241,6 +241,8 @@
    <li><a href="#works" data-i18n="mWorks">الأعمال</a></li>
    <li><a href="#about" data-i18n="mAbout">عني</a></li>
    <li><a href="#tools" data-i18n="mTools">الأدوات</a></li>
+   <li><a href="#journey" data-i18n="mJourney">مشوار الشغل</a></li>
+   <li><a href="#beyond" data-i18n="mBeyond">ورا الرسومات</a></li>
    <li><a href="#archive" data-i18n="mArchive">كل الأعمال</a></li>
    <li><a href="print.html" data-i18n="mCv">السيرة</a></li>
    <li><a href="https://www.linkedin.com/in/hassan-ahmed-architecture" target="_blank" rel="noopener" data-i18n="mLinkedin">لينكدإن</a></li>
@@ -517,6 +519,79 @@
     <div class="nb-strip" id="nb-strip" aria-label="صفحات الدفتر" data-i18n-aria="stripAria"></div>
    </div>
    <p class="room-hint" data-line="2" data-i18n="hint2">دفتر الشغل، افتحه</p>
+  </section>
+
+  <!-- ROOM 4 · the site walk (work journey): one surveyor's flag for each stop -->
+  <section class="room room--site" id="room-journey" data-room="3" data-hash="journey" aria-labelledby="t-journey">
+   <svg class="site-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1600" height="900" fill="#8FC3DE" fill-opacity=".35"/>
+    <rect width="1600" height="900" fill="url(#dusk)" opacity=".35"/>
+    <g fill="#CFC7B4" stroke="#1B1A17" stroke-width="1.6" stroke-opacity=".5" filter="url(#draw)">
+     <path d="M60 400V250h120v150M210 400V200h90v200M1180 400V230h110v170M1320 400V280h160v120"/>
+    </g>
+    <g fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-linejoin="round" filter="url(#draw)">
+     <path d="M760 400V110M760 110H1040M760 110H660M1000 110l-30 50M760 150l40-40M760 200l40-50M760 250l40-50M760 300l40-50M760 350l40-50"/>
+     <path d="M1030 110v80" stroke-width="1.4"/><rect x="1018" y="190" width="24" height="18" fill="#D2601A"/>
+     <rect x="660" y="104" width="34" height="22" fill="#5C6B3C"/>
+    </g>
+    <path d="M0 400H1600V900H0Z" fill="#E3D3B0"/>
+    <path d="M0 400H1600" stroke="#1B1A17" stroke-width="2.5"/>
+    <g stroke="#1B1A17" stroke-opacity=".12" stroke-width="1.5" fill="none"><path d="M0 470C300 462 700 478 1600 466M0 620C400 610 900 632 1600 612M0 790C500 778 1100 800 1600 784"/></g>
+    <path class="site-path" d="M1490 640C1350 560 1250 520 1140 540S960 640 860 600S720 470 610 500S430 640 320 610S170 520 90 540" fill="none" stroke="#1B1A17" stroke-width="2.4" stroke-dasharray="10 9" stroke-linecap="round"/>
+    <g filter="url(#draw)">
+     <path d="M1500 700l-40 70M1500 700l0 80M1500 700l40 70" stroke="#1B1A17" stroke-width="3" fill="none"/>
+     <rect x="1478" y="676" width="44" height="26" rx="4" fill="#F7F1E3" stroke="#1B1A17" stroke-width="2"/><circle cx="1490" cy="689" r="6" fill="#2E5F7A"/>
+     <path d="M190 760h140l-20 40H210Z" fill="#A9805A" stroke="#1B1A17" stroke-width="2"/><path d="M200 760l30-40h80l20 40" fill="#CFC7B4" stroke="#1B1A17" stroke-width="2"/>
+     <path d="M560 800l60-12 40 18-60 14Z" fill="#D2601A" stroke="#1B1A17" stroke-width="2"/>
+    </g>
+   </svg>
+   <div class="site-room">
+    <h2 class="room-h site-h" id="t-journey"><span data-i18n="jour1">مشوار</span><span data-i18n="jour2">الشغل</span></h2>
+    <ol class="stops" id="stops" aria-label="محطات الشغل" data-i18n-aria="stopsAria">
+     <li style="--x:7%;--y:71%"><button class="stop" type="button" data-stop="0" aria-pressed="false"><span class="stop-y">2019</span><span class="stop-t" data-i18n="st0t">أول خط</span></button></li>
+     <li style="--x:28.7%;--y:60%"><button class="stop" type="button" data-stop="1" aria-pressed="false"><span class="stop-y">2021</span><span class="stop-t" data-i18n="st1t">أول موديل</span></button></li>
+     <li style="--x:46.2%;--y:66.7%"><button class="stop" type="button" data-stop="2" aria-pressed="false"><span class="stop-y">2022</span><span class="stop-t" data-i18n="st2t">أول ضوء</span></button></li>
+     <li style="--x:61.9%;--y:55.6%"><button class="stop" type="button" data-stop="3" aria-pressed="false"><span class="stop-y">2023</span><span class="stop-t" data-i18n="st3t">أول موقع</span></button></li>
+     <li style="--x:80%;--y:67.8%"><button class="stop" type="button" data-stop="4" aria-pressed="false"><span class="stop-y">2024</span><span class="stop-t" data-i18n="st4t">الواجهات</span></button></li>
+     <li style="--x:94.4%;--y:60%"><button class="stop" type="button" data-stop="5" aria-pressed="false"><span class="stop-y">2025–26</span><span class="stop-t" data-i18n="st5t">من الفكرة للمفتاح</span></button></li>
+    </ol>
+    <div class="signboard" id="signboard" aria-live="polite">
+     <span class="sb-legs" aria-hidden="true"></span>
+     <div class="sb-face">
+      <p class="sc sc-intro hand" data-i18n="stIntro">كل علَم محطة. دوس عليه تقرا اللي حصل فيها.</p>
+      <div class="sc" data-stop="0" hidden><p class="sc-y">2019</p><h3 data-i18n="st0t">أول خط</h3><p data-i18n="st0p">بدأت دراسة العمارة في CIC بالجيزة، وأول مرة أفتح AutoCAD وPhotoshop.</p></div>
+      <div class="sc" data-stop="1" hidden><p class="sc-y">2021</p><h3 data-i18n="st1t">أول موديل</h3><p data-i18n="st1p">اتعلمت Revit و3ds Max، وبقيت أبني المكان قبل ما أرسمه.</p></div>
+      <div class="sc" data-stop="2" hidden><p class="sc-y">2022</p><h3 data-i18n="st2t">أول ضوء</h3><p data-i18n="st2p">Lumion للرندر والأنيميشن: إزاي المكان يبان في النور قبل ما يتبني.</p></div>
+      <div class="sc" data-stop="3" hidden><p class="sc-y">2023</p><h3 data-i18n="st3t">أول موقع</h3><p data-i18n="st3p">تدريب في الموقع مع ريدكون في Linear Park: لاندسكيب وتشطيبات خارجية.</p></div>
+      <div class="sc" data-stop="4" hidden><p class="sc-y">2024</p><h3 data-i18n="st4t">الواجهات</h3><p data-i18n="st4p">تدريب مع أوراسكوم في Zed Park: حوائط ستائرية وعزل وGRC. وتخرجت بشهادة معتمدة من Cape Breton University في كندا.</p></div>
+      <div class="sc" data-stop="5" hidden><p class="sc-y">2025–26</p><h3 data-i18n="st5t">من الفكرة للمفتاح</h3><p data-i18n="st5p">بقود التصميم المعماري والداخلي من الفكرة لحد التسليم، وD5 للرندر اللحظي. ومنهم شقة نيوكلاسيك اتنفذت واتسلّمت مفتاح.</p></div>
+     </div>
+    </div>
+   </div>
+   <p class="room-hint" data-line="3" data-i18n="hint3">دوس على أي علَم</p>
+  </section>
+
+  <!-- ROOM 5 · the sample table: prints and material samples you can move, and a tape measure you can pull -->
+  <section class="room room--table" id="room-beyond" data-room="4" data-hash="beyond" aria-labelledby="t-beyond">
+   <div class="table-room">
+    <header class="table-head">
+     <h2 class="room-h" id="t-beyond"><span data-i18n="bey1">ورا</span><span data-i18n="bey2">الرسومات</span></h2>
+     <p class="bey-sub hand" data-i18n="beySub">طبعات من مشاريع تانية وعينات على الترابيزة. حرّك أي حاجة، ودوس على الطبعة تكبر.</p>
+    </header>
+    <div class="mtable" id="mtable" aria-label="ترابيزة العينات" data-i18n-aria="tableAria">
+     <div class="mt-item mt-sample" tabindex="0" style="--x:6%;--y:8%;--r:-8deg"><span class="sw sw-marble"></span><span class="hand" data-i18n="smMarble">رخام</span></div>
+     <div class="mt-item mt-sample" tabindex="0" style="--x:20%;--y:58%;--r:6deg"><span class="sw sw-oak"></span><span class="hand" data-i18n="smOak">خشب بلوط</span></div>
+     <div class="mt-item mt-sample" tabindex="0" style="--x:47%;--y:66%;--r:-4deg"><span class="sw sw-terrazzo"></span><span class="hand" data-i18n="smTerrazzo">تيرازو</span></div>
+     <div class="mt-item mt-sample" tabindex="0" style="--x:84%;--y:62%;--r:9deg"><span class="sw sw-linen"></span><span class="hand" data-i18n="smLinen">كتان</span></div>
+     <div class="mt-item mt-fan" tabindex="0" style="--x:86%;--y:8%;--r:14deg"><span class="fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="hand" data-i18n="smFan">مروحة ألوان</span></div>
+     <div class="tape" id="tape" style="--x:62%;--y:84%">
+      <span class="tape-case" aria-hidden="true"><i></i></span>
+      <span class="tape-strip" aria-hidden="true"><b class="tape-read" id="tape-read"></b></span>
+      <button class="tape-tab" type="button" aria-label="اسحب المتر" data-i18n-aria="tapeAria"></button>
+     </div>
+    </div>
+   </div>
+   <p class="room-hint" data-line="4" data-i18n="hint4">اسحب أي حاجة</p>
    <footer class="foot" data-i18n="foot">© 2026 حسن لاشين · الرسومات مرسومة بالإيد · القاهرة</footer>
   </section>
  </div>
@@ -525,6 +600,12 @@
 <!-- ============================================================
      OVERLAYS
      ============================================================ -->
+
+<!-- a print from the sample table, enlarged -->
+<div class="lightbox mt-lb" id="mt-lightbox" role="dialog" aria-modal="true" aria-label="الطبعة مكبّرة" data-i18n-aria="lbAria" hidden>
+ <figure><img alt=""><figcaption><span class="mt-lb-cap"></span> <button type="button" class="ink-btn mt-lb-open" data-i18n="open2">افتح المشروع</button></figcaption></figure>
+ <button type="button" class="ov-close" data-close-mlb data-i18n="closeImg">اقفل الصورة</button>
+</div>
 
 <!-- project file -->
 <div class="ov ov-project" id="ov-project" role="dialog" aria-modal="true" aria-labelledby="pf-title" hidden>
