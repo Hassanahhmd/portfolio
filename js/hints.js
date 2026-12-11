@@ -141,7 +141,7 @@
   // kind: turn · open-project · flip · open-book · radio · contact · archive
   function success(kind) {
     Object.keys(TABLE).forEach(n => { if (TABLE[n].teaches === kind) retire(n); });
-    const line = { turn: 0, 'open-project': 1, flip: 2 }[kind];   // each room's line goes when its own move is learned
+    const line = { turn: 0, 'open-project': 1, flip: 2, stop: 3, drag: 4 }[kind];   // each room's line goes when its own move is learned
     if (line != null) hideLine(line);
     S.successes++;
     if (S.successes >= 3 && !S.quiet) { S.quiet = true; store.set('hint.quiet', '1'); }
