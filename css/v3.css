@@ -463,7 +463,9 @@ body.en .cp-panel{transform:translateX(110%)}
   .cp-panel{grid-template-columns:1fr;inset-inline:8px;top:8px;bottom:8px;width:auto}
   .cp-side{display:none}
   .bubble{display:none}
-  .print{width:58px;padding:6px 6px 24px}
+  .print{width:64px;padding:6px 6px 22px}
+  .print .tt{font-size:.44rem;padding:2px 4px;gap:2px}
+  .print .tt::before{width:4px;height:4px}
 }
 
 /* calm motion */
