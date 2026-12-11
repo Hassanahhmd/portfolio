@@ -71,7 +71,7 @@ a{color:inherit}
 @keyframes pulse{50%{transform:scale(.6);opacity:.55}}
 .giant{margin:0;color:var(--white);font:800 clamp(2.8rem,6.2vw,7rem)/1.04 var(--disp);letter-spacing:-.01em;text-shadow:0 4px 30px #0005;position:relative;z-index:3}
 .giant>span{display:block}
-.giant .row2{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.giant .row2{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
 .giant .row2 .player{font-size:1rem}
 .giant .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
 .giant .w>b{display:inline-block;font-weight:inherit;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*90ms + .15s)}
@@ -274,7 +274,7 @@ body.has-cur .cur{display:block}
 body.pj-open .rail{opacity:0;pointer-events:none}
 .me-pola{z-index:3;margin:0;width:clamp(110px,9.5vw,210px);padding:8px 8px 34px;background:#fffdf7;box-shadow:0 16px 30px -12px #0009;transform:translate(-50%,-50%) rotate(4deg);transition:transform .5s var(--spring)}
 .me-pola::before{content:"";position:absolute;top:-12px;left:50%;width:72px;height:22px;transform:translateX(-50%) rotate(-4deg);background:#e9dfc4d9;box-shadow:0 1px 2px #0002}
-.me-pola img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.me-pola img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
 .me-pola figcaption{position:absolute;bottom:4px;inset-inline:0;text-align:center;font:400 clamp(.9rem,1.2vw,1.3rem) var(--hand);color:var(--ink)}
 .me-pola:hover{transform:translate(-50%,-50%) rotate(-1deg) scale(1.07)}
 .me-in{display:none}
@@ -333,12 +333,26 @@ body.en .cp-panel{transform:translateX(110%)}
 .lb .cp-x{background:var(--paper);color:var(--ink)}
 .nojs{position:fixed;inset:auto 0 0;padding:16px;background:var(--paper);text-align:center;z-index:99}
 
+/* the drawing / render compare, inside a project file */
+.cmp{margin:16px 0 20px}
+.cmp-imgs{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:12px;box-shadow:0 18px 40px -18px #0009;--p:50%;background:#e6dcc6;touch-action:pan-y}
+.cmp-imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.cmp-b{clip-path:inset(0 0 0 var(--p))}
+.cmp-handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fffdf7;box-shadow:0 0 0 1px #0005,0 0 18px #0005;pointer-events:none}
+.cmp-handle i{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fffdf7;box-shadow:0 4px 14px #0007;display:grid;place-items:center;font:700 15px var(--mono);color:var(--ink);letter-spacing:-2px}
+.cmp-handle i::before{content:"\2194"}
+.cmp-r{width:100%;margin:10px 0 0;accent-color:var(--terra);height:22px;cursor:ew-resize}
+.cmp-cap{display:flex;justify-content:space-between;margin:0;font:700 .78rem var(--mono);color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+.cmp-hint{margin:2px 0 0;font-size:.82rem;color:var(--ink2)}
+
 .spot.mat .dot{width:16px;height:16px;border-width:4px;border-color:var(--brass)}
 .spot.mat.pin .lab{opacity:1;transform:none}
 #pan-cue{bottom:auto;top:calc(var(--top) + 8px)}
 /* phone */
 @media (max-width:760px){
   :root{--top:62px}
+  .cmp-imgs{aspect-ratio:1/1}
+  .cmp-handle i{width:32px;height:32px;margin:-16px 0 0 -16px}
   .brand-name{font-size:1rem}
   .compass-btn #where{display:none}
   .giant{font-size:clamp(2.6rem,13vw,4.4rem)}
@@ -348,7 +362,9 @@ body.en .cp-panel{transform:translateX(110%)}
   .pl-mid{min-width:120px}
   .about-card,.board,.contact{position:absolute;left:12px;right:12px;width:auto;top:auto;bottom:84px;margin:0;max-height:52vh;overflow:auto;padding:20px}
   .about-card{background:var(--paper);border-radius:6px;box-shadow:0 30px 60px -20px #0008;font-size:.92rem}
-  .contact{bottom:20px}
+  .contact{bottom:52px}
+  #pan-cue{top:118px;bottom:auto}
+  .foot{bottom:8px}
   .hero{left:14px;right:14px;bottom:80px}
   .g2{left:14px}
   .board{bottom:70px;right:12px}
