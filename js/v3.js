@@ -41,7 +41,8 @@ const HOTSPOTS = {
   ]
 };
 const BULBS = [[56, 5.3], [61.6, 11], [65.2, 12], [69, 11], [75.3, 13.8], [85.5, 14.7], [96.8, 10.2], [69, 21.3], [70.4, 26.7], [71.4, 29.3], [72.4, 29.3], [73.9, 32.4], [74.9, 36], [77.4, 35.1], [81.8, 36.6], [86.5, 36.4], [91.3, 34]];
-const PRINT_SPOTS = [[45.5, 16], [57, 50], [66, 79], [86, 44], [9, 24], [93, 88]];
+const PRINT_SPOTS = [[22, 20], [47, 15], [72, 24], [25, 60], [50, 56], [76, 68], [9, 24], [93, 88]];
+const PRINT_SPOTS_PHONE = [[43, 24], [57, 34], [43, 45], [57, 56], [43, 67], [57, 78]];
 const STOPS = [
   { x: 7.2, y: 61.0, yr: '2016', ar: ['أول مرة', 'أول مرة أروح مواقع بناء وأشوف التشطيبات بتتعمل قدامي. من هنا بدأت الحكاية.'], en: ['First time', 'The first time I walked onto building sites and watched the finishing work happen. That is where it started.'] },
   { x: 11.3, y: 63.5, yr: '2019', ar: ['أول خط', 'بدأت دراسة العمارة في CIC بالجيزة، وأول مرة أفتح AutoCAD وPhotoshop.'], en: ['First line', 'Started architecture at CIC in Giza, and opened AutoCAD and Photoshop for the first time.'] },
@@ -704,7 +705,7 @@ function buildRing() {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tag';
     b.style.left = (50 + R * Math.sin(rad)).toFixed(2) + '%';
     b.style.top = (50 - R * Math.cos(rad)).toFixed(2) + '%';
-    b.innerHTML = `<span style="background:${COLORS[i % COLORS.length]}">${esc(name)}</span>`;
+    b.innerHTML = `<span>${esc(name)}</span>`;
     r.appendChild(b);
     const st = { el: b, rest: 0, a: 0, v: 0 };
     tags.push(st);
@@ -759,23 +760,29 @@ function showStop(i) {
 
 /* ---------- material table: prints of real renders you can drag around ---------- */
 const VIDEOS = [
-  { id: '7716905977072586002', cover: 'a/tiktok/cover-1.webp', ar: 'مكتبة Design Scape جوه سكتش أب', en: 'The Design Scape library inside SketchUp' },
-  { id: '7717047808167136530', cover: 'a/tiktok/cover-2.webp', ar: 'دولاب على مقاس الحيط', en: 'A wardrobe cut to the wall' },
-  { id: '7717048546091863304', cover: 'a/tiktok/cover-3.webp', ar: 'كل حاجة في المطبخ بتتعدل قدامك', en: 'Everything in the kitchen adjusts in front of you' }
-];
+  { id: '7718057986731642133', cover: 'a/tiktok6/7718057986731642133.jpg' },
+  { id: '7716326619807337749', cover: 'a/tiktok6/7716326619807337749.jpg' },
+  { id: '7716195771187744021', cover: 'a/tiktok6/7716195771187744021.jpg' },
+  { id: '7715220563328781588', cover: 'a/tiktok6/7715220563328781588.jpg' },
+  { id: '7711057361452043541', cover: 'a/tiktok6/7711057361452043541.jpg' },
+  { id: '7627161276568931605', cover: 'a/tiktok6/7627161276568931605.jpg' }
+].map(v => ({ ...v, url: 'https://www.tiktok.com/@designscape_art/video/' + v.id }));
 function buildPrints() {
   const box = $('#prints'); box.innerHTML = '';
-  const picks = VIDEOS.slice(0, PRINT_SPOTS.length);
-  picks.forEach((p, i) => {
-    const el = document.createElement('button'); el.type = 'button'; el.className = 'print';
-    const [x, y] = PRINT_SPOTS[i];
+  const spots = phone() ? PRINT_SPOTS_PHONE : PRINT_SPOTS;
+  VIDEOS.slice(0, spots.length).forEach((p, i) => {
+    const el = document.createElement('div'); el.className = 'print'; el.tabIndex = 0;
+    el.setAttribute('role', 'link');
+    el.setAttribute('aria-label', t('شوف الفيديو على تيك توك', 'Watch the video on TikTok'));
+    const [x, y] = spots[i];
     el.dataset.x = x; el.dataset.y = y;
     const rot = (i % 2 ? 1 : -1) * (3 + (i * 7) % 6);
     el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
-    const title = EN ? p.en : p.ar;
-    el.innerHTML = `<img src="${esc(p.cover)}" alt="${esc(title)}" loading="lazy"><span>${esc(title)}</span>`;
+    el.innerHTML = `<img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async"><a class="tt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(t('شوفه على تيك توك', 'Watch on TikTok'))}</a>`;
+    const open = () => window.open(p.url, '_blank', 'noopener');
     let sx, sy, ox, oy, moved = false;
     el.addEventListener('pointerdown', e => {
+      if (e.target.closest('.tt')) return;
       sx = e.clientX; sy = e.clientY; ox = parseFloat(el.style.left) || 0; oy = parseFloat(el.style.top) || 0; moved = false;
       el.setPointerCapture?.(e.pointerId); el.classList.add('grab');
       el.style.zIndex = String(++buildPrints.z);
@@ -783,21 +790,22 @@ function buildPrints() {
     el.addEventListener('pointermove', e => {
       if (!el.classList.contains('grab')) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.hypot(dx, dy) > 4) moved = true;
+      if (Math.hypot(dx, dy) > 6) moved = true;
       el.style.left = ox + dx + 'px'; el.style.top = oy + dy + 'px';
       el.style.transform = `translate(-50%,-50%) rotate(${rot + dx * 0.04}deg) scale(1.05)`;
     });
     const up = () => {
       if (!el.classList.contains('grab')) return;
       el.classList.remove('grab'); el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
-      const g = geo('beyond');  // remember where it was dropped, in painting %
+      const g = geo('beyond');
       el.dataset.x = (((parseFloat(el.style.left) - g.ox) / g.dw) * 100).toFixed(2);
       el.dataset.y = (((parseFloat(el.style.top) - g.oy) / g.dh) * 100).toFixed(2);
       if (moved) Sound.blip(220, 0.1, 'triangle', 0.08);
     };
-    el.addEventListener('pointerup', () => { const was = moved; up(); if (!was) openVideo(p.id, title); });
+    el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(p.id, title); } });
+    el.addEventListener('click', e => { if (e.target.closest('.tt')) return; if (!moved) open(); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     box.appendChild(el);
   });
   layout('beyond');
