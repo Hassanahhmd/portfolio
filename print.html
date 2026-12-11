@@ -50,90 +50,187 @@ th { border-bottom: .4mm solid var(--ink); font-weight: 700; }
 .contact a { color: var(--ink); }
 .contact ul { padding: 0; }
 .note { position: fixed; top: 4mm; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 2mm 5mm; border-radius: 2mm; font-size: 10pt; }
-@media print { html, body { background: none; } .sheet { margin: 0; box-shadow: none; } .note { display: none; } }
+
+/* language switch (screen only) */
+.topbar { position: fixed; inset: 0 0 auto 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 4mm;
+  padding: 2.5mm 6mm; background: #1B1A17f2; color: var(--paper); font-family: 'IBM Plex Mono', monospace; font-size: 9.5pt; }
+.topbar .hint { opacity: .75; }
+.langsw { display: flex; gap: 1mm; background: #ffffff1f; border-radius: 2mm; padding: 1mm; }
+.langsw button { font: inherit; font-size: 10pt; letter-spacing: .04em; border: 0; cursor: pointer; color: var(--paper);
+  background: transparent; padding: 1.6mm 4.5mm; border-radius: 1.4mm; transition: background .2s, color .2s; }
+.langsw button[aria-pressed="true"] { background: var(--orange); color: #fff; }
+.langsw button:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; }
+body { padding-top: 12mm; }
+@media print { html, body { background: none; } .sheet { margin: 0; box-shadow: none; } .note, .topbar { display: none; } body { padding-top: 0; } }
+
+/* English mode: Latin text face, display name in Anton, same grid */
+body.en-mode { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+body.en-mode h1 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 40pt; letter-spacing: .01em; line-height: 1.05; }
+body.en-mode h2 { font-weight: 700; letter-spacing: -.01em; }
+body.en-mode p { line-height: 1.6; }
+body.en-mode .hand { font-family: 'IBM Plex Sans Arabic', sans-serif; font-style: italic; font-weight: 400; }
+body.en-mode .log b { font-size: 9pt; }
+body.en-mode .tb { font-size: 9.5pt; }
+body.en-mode .tb > span { line-height: 1.25; }
 </style>
 </head>
 <body>
-<p class="note">اطبع الصفحة دي على A4 (Ctrl+P) أو احفظها PDF.</p>
+<div class="topbar">
+ <span class="hint" data-en="Print this page on A4 (Ctrl+P) or save it as a PDF.">اطبع الصفحة دي على A4 (Ctrl+P) أو احفظها PDF.</span>
+ <div class="langsw" role="group" aria-label="اللغة / Language">
+  <button type="button" id="btn-ar" aria-pressed="true" data-lang="ar">عربي</button>
+  <button type="button" id="btn-en" aria-pressed="false" data-lang="en">EN</button>
+ </div>
+</div>
 
 <section class="sheet cover">
  <p class="mono">PORTFOLIO · 2019–2026</p>
- <h1>حسن لاشين</h1>
+ <h1 data-en="Hassan Lasheen">حسن لاشين</h1>
  <div class="line"></div>
- <p class="sub">معماري ومصمم داخلي · القاهرة</p>
- <p class="hand" style="font-size:18pt">أرسمها بإيدي، وأسلّمها بإيدي</p>
- <footer class="tb"><span class="no">00</span><span>ملف الأعمال</span><span class="mono">HASSAN LASHEEN</span><span class="mono">A4</span></footer>
+ <p class="sub" data-en="Architect &amp; Interior Designer · Cairo">معماري ومصمم داخلي · القاهرة</p>
+ <p class="hand" style="font-size:18pt" data-en="Drawn by hand. Delivered by hand.">أرسمها بإيدي، وأسلّمها بإيدي</p>
+ <footer class="tb"><span class="no">00</span><span data-en="Portfolio">ملف الأعمال</span><span class="mono">HASSAN LASHEEN</span><span class="mono">A4</span></footer>
 </section>
 
 <section class="sheet">
- <h2>أنا مين</h2>
+ <h2 data-en="About me">أنا مين</h2>
  <div class="two">
   <div>
-   <p>بقود التصميم المعماري والداخلي من الفكرة لحد التسليم، وبنسّق الموقع وبتابع التفاصيل بنفسي.</p>
-   <p>درست هندسة العمارة في CIC بالجيزة من 2019 لـ 2024، بشهادة معتمدة من Cape Breton University في كندا. اتدربت في الموقع مع أوراسكوم في Zed Park ومع ريدكون في Linear Park.</p>
-   <h2 style="font-size:15pt;margin-top:6mm">سجل الشغل</h2>
+   <p data-en="I lead architectural and interior design from the first concept through to handover, coordinating the site and following the details myself.">بقود التصميم المعماري والداخلي من الفكرة لحد التسليم، وبنسّق الموقع وبتابع التفاصيل بنفسي.</p>
+   <p data-en="I studied architecture at CIC in Giza from 2019 to 2024, with a degree validated by Cape Breton University in Canada. On site I trained with Orascom at Zed Park and with Redcon at Linear Park.">درست هندسة العمارة في CIC بالجيزة من 2019 لـ 2024، بشهادة معتمدة من Cape Breton University في كندا. اتدربت في الموقع مع أوراسكوم في Zed Park ومع ريدكون في Linear Park.</p>
+   <h2 style="font-size:15pt;margin-top:6mm" data-en="Career timeline">سجل الشغل</h2>
    <ul class="log">
-    <li><b>2019</b>بداية دراسة العمارة في CIC، وأول AutoCAD وPhotoshop</li>
-    <li><b>2021</b>Revit و3ds Max</li>
-    <li><b>2022</b>Lumion للرندر والأنيميشن</li>
-    <li><b>2023</b>تدريب موقع مع ريدكون في Linear Park: لاندسكيب وتشطيبات خارجية</li>
-    <li><b>2024</b>تدريب موقع مع أوراسكوم في Zed Park، والتخرج</li>
-    <li><b>2025</b>D5 Render</li>
+    <li><b>2019</b><span data-en="Started architecture at CIC, and my first AutoCAD and Photoshop">بداية دراسة العمارة في CIC، وأول AutoCAD وPhotoshop</span></li>
+    <li><b>2021</b><span data-en="Revit and 3ds Max">Revit و3ds Max</span></li>
+    <li><b>2022</b><span data-en="Lumion for rendering and animation">Lumion للرندر والأنيميشن</span></li>
+    <li><b>2023</b><span data-en="Site internship with Redcon at Linear Park: landscape and exterior finishes">تدريب موقع مع ريدكون في Linear Park: لاندسكيب وتشطيبات خارجية</span></li>
+    <li><b>2024</b><span data-en="Site internship with Orascom at Zed Park, and graduation">تدريب موقع مع أوراسكوم في Zed Park، والتخرج</span></li>
+    <li><b>2025</b><span data-en="D5 Render">D5 Render</span></li>
    </ul>
   </div>
   <div>
-   <img class="portrait" src="a/me/portrait.webp" alt="صورة حسن لاشين">
+   <img class="portrait" src="a/me/portrait.webp" alt="صورة حسن لاشين" data-en-alt="Portrait of Hassan Lasheen">
    <dl style="margin-top:5mm">
-    <dt>الأدوات</dt><dd>AutoCAD · Revit · SketchUp · 3ds Max · Lumion · D5 · Photoshop</dd>
-    <dt>اللغات</dt><dd>العربي لغتي الأم، والإنجليزي في الشغل</dd>
+    <dt data-en="Tools">الأدوات</dt><dd>AutoCAD · Revit · SketchUp · 3ds Max · Lumion · D5 · Photoshop</dd>
+    <dt data-en="Languages">اللغات</dt><dd data-en="Arabic (native) · English (professional)">العربي لغتي الأم، والإنجليزي في الشغل</dd>
    </dl>
   </div>
  </div>
- <footer class="tb"><span class="no">01</span><span>عني</span><span class="mono">ABOUT</span><span class="mono">A4</span></footer>
+ <footer class="tb"><span class="no">01</span><span data-en="About">عني</span><span class="mono">ABOUT</span><span class="mono">A4</span></footer>
 </section>
 
 <div id="projects"></div>
 
 <section class="sheet" id="archive-sheet">
- <h2>كل الأعمال</h2>
- <table><thead><tr><th>#</th><th>المشروع</th><th>النوع</th><th>الأدوات</th></tr></thead><tbody id="arch"></tbody></table>
- <footer class="tb"><span class="no">10</span><span>كل الأعمال</span><span class="mono">ARCHIVE</span><span class="mono">A4</span></footer>
+ <h2 data-en="All works">كل الأعمال</h2>
+ <table><thead><tr><th>#</th><th data-en="Project">المشروع</th><th data-en="Type">النوع</th><th data-en="Tools">الأدوات</th></tr></thead><tbody id="arch"></tbody></table>
+ <footer class="tb"><span class="no">10</span><span data-en="All works">كل الأعمال</span><span class="mono">ARCHIVE</span><span class="mono">A4</span></footer>
 </section>
 
 <section class="sheet contact">
- <h2>ورينا اللي عندك</h2>
- <p>متاح لمشاريع جديدة · القاهرة</p>
+ <h2 data-en="Let's talk">ورينا اللي عندك</h2>
+ <p data-en="Open to new projects · Cairo">متاح لمشاريع جديدة · القاهرة</p>
  <ul>
-  <li>إيميل: <a href="mailto:Hassan.A.Lasheen@gmail.com">Hassan.A.Lasheen@gmail.com</a></li>
-  <li>تليفون وواتساب: <span dir="ltr">+20 109 697 8258</span></li>
-  <li>لينكدإن: <a href="https://www.linkedin.com/in/hassan-ahmed-architecture">linkedin.com/in/hassan-ahmed-architecture</a></li>
-  <li>بهانس: <a href="https://www.behance.net/Hassan_ahhmd">behance.net/Hassan_ahhmd</a></li>
+  <li><span data-en="Email: ">إيميل: </span><a href="mailto:Hassan.A.Lasheen@gmail.com">Hassan.A.Lasheen@gmail.com</a></li>
+  <li><span data-en="Phone &amp; WhatsApp: ">تليفون وواتساب: </span><span dir="ltr">+20 109 697 8258</span></li>
+  <li><span data-en="LinkedIn: ">لينكدإن: </span><a href="https://www.linkedin.com/in/hassan-ahmed-architecture">linkedin.com/in/hassan-ahmed-architecture</a></li>
+  <li><span data-en="Behance: ">بهانس: </span><a href="https://www.behance.net/Hassan_ahhmd">behance.net/Hassan_ahhmd</a></li>
  </ul>
- <p class="hand" style="font-size:14pt;margin-top:10mm">© 2026 حسن لاشين · الرسومات مرسومة بالإيد · القاهرة</p>
- <footer class="tb"><span class="no">11</span><span>تواصل</span><span class="mono">CONTACT</span><span class="mono">A4</span></footer>
+ <p class="hand" style="font-size:14pt;margin-top:10mm" data-en="© 2026 Hassan Lasheen · Every drawing made by hand · Cairo">© 2026 حسن لاشين · الرسومات مرسومة بالإيد · القاهرة</p>
+ <footer class="tb"><span class="no">11</span><span data-en="Contact">تواصل</span><span class="mono">CONTACT</span><span class="mono">A4</span></footer>
 </section>
 
 <script>
-// Fills the 8 project sheets and the archive table from the same data file as the site.
+// Language switch: AR (default, as written) <-> EN. No reload; dir, fonts and copy change in place.
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  fetch('data/projects.json').then(r => r.json()).then(d => {
-    const all = d.projects, feat = all.filter(p => p.featured).slice(0, 8);
+  const PLACE = { 'هايد بارك، ماونتن فيو': 'Hyde Park, Mountain View' };
+  const STATUS = { 'منفّذ وتسليم مفتاح': 'Completed · turnkey handover' };
+  const LABELS = {
+    ar: { type: 'النوع', place: 'المكان', year: 'السنة', status: 'الحالة', client: 'العميل', tools: 'الأدوات' },
+    en: { type: 'Type', place: 'Location', year: 'Year', status: 'Status', client: 'Client', tools: 'Tools' }
+  };
+  const TITLES = {
+    ar: 'حسن لاشين · ملف الأعمال للطباعة',
+    en: 'Hassan Lasheen · Print Portfolio'
+  };
+  const DESCS = {
+    ar: 'نسخة A4 من ملف أعمال حسن لاشين: معماري ومصمم داخلي في القاهرة.',
+    en: 'A4 print portfolio of Hassan Lasheen, architect and interior designer in Cairo.'
+  };
+  let DATA = null;
+  const langNow = () => (document.body.classList.contains('en-mode') ? 'en' : 'ar');
+
+  function renderProjects() {
+    if (!DATA) return;
+    const all = DATA.projects, feat = all.filter(p => p.featured).slice(0, 8);
     const photos = p => { const m = p.media || {}; return [].concat(m.after || [], m.renders || [], m.drawings || []); };
     document.getElementById('projects').outerHTML = feat.map((p, i) => {
       const ph = photos(p);
-      const rows = [['النوع', p.type], ['المكان', p.place], ['السنة', p.year], ['الحالة', p.status], ['العميل', p.client], ['الأدوات', (p.tools || []).join(' · ')]].filter(r => r[1]);
+      const A = LABELS.ar, E = LABELS.en;
+      const rows = [
+        [A.type, p.type, p.type_en, E.type],
+        [A.place, p.place, PLACE[p.place] || p.place, E.place],
+        [A.year, p.year, p.year, E.year],
+        [A.status, p.status, STATUS[p.status] || p.status, E.status],
+        [A.client, p.client, p.client, E.client],
+        [A.tools, (p.tools || []).join(' · '), (p.tools || []).join(' · '), E.tools]
+      ].filter(r => r[1]);
+      const subAr = [p.title_en, p.code].filter(Boolean).join(' · ');
+      const subEn = [p.code, p.type_en].filter(Boolean).join(' · ');
       return `<section class="sheet">
-        <h2>${esc(p.title_ar)}</h2><p class="en">${esc(p.title_en)} · ${esc(p.code || p.number)}</p>
-        ${ph[0] ? `<img class="proj-img" src="${esc(ph[0])}" alt="${esc(p.title_ar)}">` : ''}
+        <h2 data-en="${esc(p.title_en)}">${esc(p.title_ar)}</h2><p class="en" data-en="${esc(subEn)}">${esc(subAr)}</p>
+        ${ph[0] ? `<img class="proj-img" src="${esc(ph[0])}" alt="${esc(p.title_ar)}" data-en-alt="${esc(p.title_en)}">` : ''}
         ${ph.length > 1 ? `<div class="thumbs">${ph.slice(1, 5).map(s => `<img src="${esc(s)}" alt="">`).join('')}</div>` : ''}
-        <div class="two"><p>${esc(p.idea_ar || p.summary_ar)}</p><dl>${rows.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>
-        <footer class="tb"><span class="no">${String(i + 2).padStart(2, '0')}</span><span>${esc(p.title_ar)}</span><span class="mono">${esc(p.number)}</span><span class="mono">A4</span></footer>
+        <div class="two"><p data-en="${esc(p.idea_en || p.summary_en || '')}">${esc(p.idea_ar || p.summary_ar)}</p><dl>${rows.map(r => `<dt data-en="${esc(r[3])}">${esc(r[0])}</dt><dd data-en="${esc(r[2] || r[1])}">${esc(r[1])}</dd>`).join('')}</dl></div>
+        <footer class="tb"><span class="no">${String(i + 2).padStart(2, '0')}</span><span data-en="${esc(p.title_en)}">${esc(p.title_ar)}</span><span class="mono">${esc(p.number)}</span><span class="mono">A4</span></footer>
       </section>`;
     }).join('');
-    document.getElementById('arch').innerHTML = all.map(p => `<tr><td class="mono">${esc(p.number)}</td><td>${esc(p.title_ar)}</td><td>${esc(p.type)}</td><td class="mono">${esc((p.tools || []).join(', '))}</td></tr>`).join('');
+    document.getElementById('arch').innerHTML = all.map(p => `<tr><td class="mono">${esc(p.number)}</td><td data-en="${esc(p.title_en)}">${esc(p.title_ar)}</td><td data-en="${esc(p.type_en || p.type)}">${esc(p.type)}</td><td class="mono">${esc((p.tools || []).join(', '))}</td></tr>`).join('');
+  }
+
+  function applyLang(lang) {
+    const en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'ar';
+    document.documentElement.dir = en ? 'ltr' : 'rtl';
+    document.body.classList.toggle('en-mode', en);
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (!('ar' in el.dataset)) el.dataset.ar = el.textContent;
+      el.textContent = en ? el.dataset.en : el.dataset.ar;
+    });
+    document.querySelectorAll('[data-en-alt]').forEach(el => {
+      if (!('arAlt' in el.dataset)) el.dataset.arAlt = el.getAttribute('alt') || '';
+      el.setAttribute('alt', en ? el.dataset.enAlt : el.dataset.arAlt);
+    });
+    document.title = TITLES[en ? 'en' : 'ar'];
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', DESCS[en ? 'en' : 'ar']);
+    document.getElementById('btn-ar').setAttribute('aria-pressed', String(!en));
+    document.getElementById('btn-en').setAttribute('aria-pressed', String(en));
+  }
+
+  function setLang(lang, remember) {
+    applyLang(lang);
+    if (remember) { try { localStorage.setItem('printLang', lang); } catch (e) {} }
+    const url = new URL(location.href);
+    if (lang === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+    history.replaceState(null, '', url.pathname + (url.search ? url.search : '') + url.hash);
+  }
+
+  document.querySelectorAll('.langsw button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+  const q = new URLSearchParams(location.search).get('lang');
+  let stored = null;
+  try { stored = localStorage.getItem('printLang'); } catch (e) {}
+  const startLang = q === 'en' ? 'en' : q === 'ar' ? 'ar' : (stored === 'en' ? 'en' : 'ar');
+
+  fetch('data/projects.json').then(r => r.json()).then(d => {
+    DATA = d;
+    renderProjects();
+    applyLang(startLang);
   }).catch(() => {
-    document.getElementById('projects').outerHTML = '<section class="sheet"><p>المشاريع بتتقري من data/projects.json. افتح الصفحة من سيرفر (python3 -m http.server) عشان تظهر.</p></section>';
+    document.getElementById('projects').outerHTML = '<section class="sheet"><p data-en="The projects load from data/projects.json. Open this page from a server (python3 -m http.server) to see them.">المشاريع بتتقري من data/projects.json. افتح الصفحة من سيرفر (python3 -m http.server) عشان تظهر.</p></section>';
+    applyLang(startLang);
   });
 })();
 </script>
