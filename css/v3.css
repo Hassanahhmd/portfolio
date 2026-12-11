@@ -149,13 +149,14 @@ body.en .page .ln{clip-path:inset(0 100% 0 0)}
 .page.reveal{transform:none}
 .loves i{font-style:normal;display:inline-block;margin:3px;padding:2px 10px;border-radius:99px;background:var(--lime);border:1px dashed var(--ink2);font-size:.85rem}
 .ring-wrap{position:absolute;z-index:3;left:clamp(10px,2vw,40px);top:calc(var(--top) + 2vh);width:min(330px,90vw);color:var(--white);text-align:center;text-shadow:0 2px 10px #000a}
-.ring{position:relative;height:250px}
-.ring::before{content:"";position:absolute;top:0;left:50%;width:70px;height:70px;margin-left:-35px;border-radius:50%;border:5px solid var(--brass);box-shadow:inset 0 0 0 2px #0003,0 4px 12px #0005}
-.tag{position:absolute;top:56px;left:50%;width:84px;margin-left:-42px;transform-origin:50% -18px;display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0}
-.tag::before{content:"";width:2px;height:24px;background:var(--brass)}
-.tag span{padding:8px 6px;border-radius:8px 8px 14px 14px;font:700 .72rem var(--mono);color:var(--white);box-shadow:0 6px 14px #0006;min-width:72px;line-height:1.2;position:relative}
-.tag span::before{content:"";position:absolute;top:5px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#0005}
-.tag span{padding-top:18px}
+.ring{position:relative;width:min(292px,82vw);aspect-ratio:1;margin:2px auto 0}
+.ring::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px solid var(--brass);box-shadow:inset 0 0 0 2px #0003,0 4px 12px #0005}
+.ring::after{content:"";position:absolute;z-index:0;left:50%;top:50%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--brass);opacity:.6}
+.ring-wires{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ring-wires line{stroke:var(--brass);stroke-width:1.6;opacity:.75;stroke-linecap:round}
+.tag{position:absolute;z-index:1;left:50%;top:50%;width:clamp(66px,20vw,86px);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0;cursor:pointer}
+.tag span{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:8px 5px;border-radius:9px 9px 14px 14px;font:700 clamp(.58rem,2.1vw,.68rem)/1.15 var(--mono);color:var(--white);text-align:center;box-shadow:0 6px 14px #0006,inset 0 1px 0 #ffffff26;overflow-wrap:anywhere;hyphens:none}
+.tag:focus-visible span{outline:2px solid var(--brass);outline-offset:3px}
 .shake{margin-top:6px;height:40px;padding:0 18px;border-radius:99px;border:1px solid #fff8;background:#1d1a1680;color:var(--white)}
 
 /* journey */
@@ -274,7 +275,7 @@ body.has-cur .cur{display:block}
 body.pj-open .rail{opacity:0;pointer-events:none}
 .me-pola{z-index:3;margin:0;width:clamp(110px,9.5vw,210px);padding:8px 8px 34px;background:#fffdf7;box-shadow:0 16px 30px -12px #0009;transform:translate(-50%,-50%) rotate(4deg);transition:transform .5s var(--spring)}
 .me-pola::before{content:"";position:absolute;top:-12px;left:50%;width:72px;height:22px;transform:translateX(-50%) rotate(-4deg);background:#e9dfc4d9;box-shadow:0 1px 2px #0002}
-.me-pola img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
+.me-pola img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
 .me-pola figcaption{position:absolute;bottom:4px;inset-inline:0;text-align:center;font:400 clamp(.9rem,1.2vw,1.3rem) var(--hand);color:var(--ink)}
 .me-pola:hover{transform:translate(-50%,-50%) rotate(-1deg) scale(1.07)}
 .me-in{display:none}
@@ -368,7 +369,8 @@ body.en .cp-panel{transform:translateX(110%)}
   .hero{left:14px;right:14px;bottom:80px}
   .g2{left:14px}
   .board{bottom:70px;right:12px}
-  .ring-wrap{top:calc(var(--top) + 6px);inset-inline:0;width:auto;transform:scale(.8);transform-origin:top center}
+  .ring-wrap{top:calc(var(--top) + 4px);inset-inline:0;width:auto;transform:scale(.6);transform-origin:top center}
+  .ring-wrap .shake{height:34px;font-size:.8rem}
   .s-about-card-open .ring-wrap{display:none}
   .g2{bottom:auto;top:calc(var(--top) + 10px)}
   .open-btn{inset-inline:12px;bottom:84px;text-align:center}
