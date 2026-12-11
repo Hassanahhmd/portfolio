@@ -677,17 +677,27 @@ addEventListener('keydown', e => {
 const tags = [];
 function buildRing() {
   const r = $('#ring'); r.innerHTML = ''; tags.length = 0;
+  const N = TOOLS.length, R = 40, NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'ring-wires'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('aria-hidden', 'true');
+  r.appendChild(svg);
   TOOLS.forEach((name, i) => {
+    const a = -90 + (i * 360) / N, rad = a * Math.PI / 180;
+    const l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', (50 + 17.4 * Math.sin(rad)).toFixed(2)); l.setAttribute('y1', (50 - 17.4 * Math.cos(rad)).toFixed(2));
+    l.setAttribute('x2', (50 + 30 * Math.sin(rad)).toFixed(2)); l.setAttribute('y2', (50 - 30 * Math.cos(rad)).toFixed(2));
+    svg.appendChild(l);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tag';
-    const spread = (i - (TOOLS.length - 1) / 2) * 15;
+    b.style.left = (50 + R * Math.sin(rad)).toFixed(2) + '%';
+    b.style.top = (50 - R * Math.cos(rad)).toFixed(2) + '%';
     b.innerHTML = `<span style="background:${COLORS[i % COLORS.length]}">${esc(name)}</span>`;
     r.appendChild(b);
-    const st = { el: b, rest: spread, a: spread, v: 0 };
+    const st = { el: b, rest: 0, a: 0, v: 0 };
     tags.push(st);
     const kick = d => { st.v += d; ringLoop(); Sound.blip(1200 + i * 120, 0.08, 'triangle', 0.05); };
-    b.addEventListener('pointerenter', e => kick(Math.max(-5, Math.min(5, (e.movementX || 3) * 0.4))));
-    b.addEventListener('focus', () => kick(3));
-    b.addEventListener('click', () => kick(5));
+    b.addEventListener('pointerenter', e => kick(Math.max(-3, Math.min(3, (e.movementX || 2) * 0.3))));
+    b.addEventListener('focus', () => kick(2));
+    b.addEventListener('click', () => kick(3));
   });
   draw();
 }
@@ -704,7 +714,7 @@ function ringLoop() {
   };
   requestAnimationFrame(tick);
 }
-function draw() { tags.forEach(s => (s.el.style.transform = `rotate(${s.a.toFixed(2)}deg)`)); }
+function draw() { tags.forEach(s => (s.el.style.transform = `translate(-50%,-50%) rotate(${s.a.toFixed(2)}deg)`)); }
 
 /* ---------- journey: a marker on each real survey flag, joined by a dotted walk ---------- */
 function buildFlags() {
