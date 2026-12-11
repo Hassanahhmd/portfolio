@@ -166,7 +166,8 @@ function splitGiant() {
 function splitName() {
   const n = $('#brand-name'); const txt = n.textContent;
   n.setAttribute('aria-label', txt);
-  n.innerHTML = [...txt].map((ch, i) => `<span class="l" aria-hidden="true" style="--i:${i}">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('');
+  const parts = EN ? [...txt] : txt.split(/(\s+)/).filter(Boolean);   // Arabic letters join, so Arabic moves word by word
+  n.innerHTML = parts.map((ch, i) => `<span class="l" aria-hidden="true" style="--i:${i * (EN ? 1 : 3)}">${/^\s+$/.test(ch) ? '&nbsp;' : esc(ch)}</span>`).join('');
 }
 
 /* ---------- language ---------- */
@@ -194,6 +195,7 @@ function applyLang() {
   buildSpots(); buildFlags(); buildRing(); buildNav(); buildProjects(); buildPrints(); buildRail();
   $('#where').textContent = nameOf(current);
   Sound.set(Sound.on);
+  Hint.cur = ''; Hint.scene();
 }
 
 /* ---------- painting geometry: map % of the painting to pixels, as object-fit: cover shows it ---------- */
@@ -322,6 +324,7 @@ function homeUI() {
   const done = homeP > 0.97, key = done + '|' + (current === 'home');
   if (key === homeKey) return;
   homeKey = key;
+  if (!Hint.hover) Hint.scene();
   $('#spots').classList.toggle('on', done);
   $('#home-cue').classList.toggle('show', !done && current === 'home');
   $('#spot-cue').classList.toggle('show', done && current === 'home');
@@ -431,6 +434,7 @@ async function go(id, opts = {}) {
   $$('[data-rail]').forEach(a => a.setAttribute('aria-current', String(a.dataset.rail === id)));
   if (!opts.noHash) setHash(id);
   live(nameOf(id));
+  if (!Hint.hover) Hint.scene();
   if (id === 'about' && !calm) setTimeout(() => swingAll(0.5), 700);
   const i = SCENES.indexOf(id); [SCENES[i + 1], SCENES[i - 1]].forEach(n => n && ensureScene(n));
 }
@@ -527,12 +531,14 @@ function openProjects() {
   setTimeout(() => $('.pj-h', p).focus?.(), 400);
   setTimeout(() => { if (p.classList.contains('on')) $('#world').classList.add('asleep'); }, 700);   // nothing behind an opaque page needs to draw
   Tick.add(stackJob);
+  Hint.scene();
 }
 function closeProjects(silent) {
   const p = $('#projects');
   p.classList.remove('on'); document.body.classList.remove('pj-open');
   wakeWorld();
   setTimeout(() => { if (!p.classList.contains('on')) p.hidden = true; }, 650);
+  Hint.scene();
   if (!silent) { setHash(current); $('#where').textContent = nameOf(current); $('#open-board')?.focus(); }
 }
 
@@ -798,6 +804,71 @@ function buildRail() {
   $('#rail').innerHTML = SCENES.map(id => `<a href="#${id}" data-rail="${id}" aria-current="${id === current}"><i></i><span>${esc(nameOf(id))}</span></a>`).join('');
 }
 
+/* ---------- the glass hint bubble in the header: what to do here, and what the thing under the pointer does ---------- */
+const SCENE_HINT = {
+  home0: ['لف بالماوس أو انزل لتحت، والكاميرا هترجع لورا', 'Scroll down and the camera pulls back'],
+  home0p: ['اسحب لتحت، والكاميرا هترجع لورا', 'Swipe up and the camera pulls back'],
+  home: ['دوس على أي نقطة منوّرة: كل واحدة بتفتح حتة من الموقع', 'Click any glowing dot: each one opens a part of the site'],
+  works: ['دوس على الورقة المنوّرة أو «افتح اللوحة» وادخل جوه الشغل', 'Click the glowing sheet or "Open the board" to dive into the work'],
+  projects: ['انزل لتحت والكروت هتتراص، ودوس على أي صورة تفتح المشروع', 'Scroll and the cards stack; click any image to open the project'],
+  about: ['اقرا عني في الدفتر، وهز الحلقة تشوف البرامج اللي بشتغل بيها', 'Read about me in the sketchbook, and shake the ring to see my tools'],
+  journey: ['دوس على كل علم برتقاني تشوف السنة دي حصل فيها إيه', 'Click each orange flag to see what happened that year'],
+  beyond: ['اسحب الصور على الترابيزة، ودوس على أي خامة تعرف اسمها', 'Drag the prints around, and click a material to see its name'],
+  contact: ['دوس على الموبايل للواتساب، أو على كوباية الشاي تبعتلي إيميل', 'Click the phone for WhatsApp, or the tea glass to email me']
+};
+const HINT_FOR = [
+  ['#spots-contact .spot', el => t('دوس: ', 'Click: ') + el.querySelector('.lab').textContent],
+  ['.spot.mat', el => t('دوس تثبّت اسم الخامة: ', 'Click to pin the name: ') + el.querySelector('.lab').textContent],
+  ['.spot', el => t('دوس وروح على ', 'Click to go to ') + el.querySelector('.lab').textContent],
+  ['[data-rail]', el => t('روح على: ', 'Go to: ') + el.textContent.trim()],
+  ['#compass-btn', () => t('البوصلة: كل المشاهد والصوت في مكان واحد', 'The compass: every scene and the sound in one place')],
+  ['#lang', () => t('حوّل الموقع للإنجليزي', 'Switch the site to Arabic')],
+  ['#play, #cp-sound', () => t('شغّل صوت المرسم أو اقفله', 'Play or stop the studio sound')],
+  ['#sheet-glow, #open-board', () => t('دوس وادخل جوه اللوحة تشوف المشاريع', 'Click to dive into the board and see the projects')],
+  ['.tag', () => t('عدّي عليها بالماوس وهي تتهز', 'Hover it and it swings')],
+  ['#shake', () => t('هز الحلقة كلها مرة واحدة', 'Shake the whole ring')],
+  ['.flag', () => t('دوس تشوف السنة دي حصل فيها إيه', 'Click to see what happened that year')],
+  ['.print', () => t('اسحب الصورة على الترابيزة، أو دوس تكبّرها', 'Drag the print around, or click to enlarge it')],
+  ['.tab2', () => t('انزل لكل المشاريع مرة واحدة', 'Jump to every project')],
+  ['.shot, .gcard, .more', () => t('دوس تفتح ملف المشروع كامل', 'Click to open the full project file')],
+  ['[data-f]', () => t('فلتر المشاريع حسب النوع', 'Filter the projects by type')],
+  ['.me-pola', () => t('ده أنا، حسن', "That's me, Hassan")],
+  ['.brand', () => t('ارجع لأول الموقع', 'Back to the start')],
+  ['#to-about', () => t('كمّل على الدفتر', 'Go on to the sketchbook')]
+];
+const Hint = {
+  el: null, txt: null, cur: '', hover: null, back: 0,
+  init() {
+    this.el = $('#hint'); this.txt = $('#hint-t'); if (!this.el) return;
+    const find = target => { for (const [sel, fn] of HINT_FOR) { const m = target.closest?.(sel); if (m) return [m, fn]; } return null; };
+    const enter = e => {
+      const hit = find(e.target); if (!hit) return;
+      clearTimeout(this.back); this.hover = hit[0]; this.show(hit[1](hit[0]), true);
+    };
+    const leave = e => {
+      if (!this.hover || this.hover.contains(e.relatedTarget)) return;
+      this.hover = null; clearTimeout(this.back); this.back = setTimeout(() => this.scene(), 600);
+    };
+    document.addEventListener('pointerover', enter); document.addEventListener('pointerout', leave);
+    document.addEventListener('focusin', enter); document.addEventListener('focusout', leave);
+    this.scene();
+  },
+  scene() {
+    if (!this.el) return;
+    let k = current;
+    if (document.body.classList.contains('pj-open')) k = 'projects';
+    else if (current === 'home' && homeP < 0.97) k = phone() ? 'home0p' : 'home0';
+    this.show(t(...SCENE_HINT[k]), false);
+  },
+  show(text, hot) {
+    this.el.classList.toggle('hot', hot);
+    if (text === this.cur) return;
+    this.cur = text;
+    this.txt.classList.remove('in'); void this.txt.offsetWidth;
+    this.txt.textContent = text; this.txt.classList.add('in');
+  }
+};
+
 /* ---------- clicks everywhere ---------- */
 document.addEventListener('click', e => {
   const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); return openFile(op.dataset.open); }
@@ -856,7 +927,7 @@ async function start() {
   splitName(); splitGiant();
   buildSpots(); buildFlags(); buildRing(); buildNav(); buildProjects(); buildPrints(); buildRail();
   clock(); setInterval(clock, 30000);
-  cursor(); magnetic(); Dust.init();
+  cursor(); magnetic(); Dust.init(); Hint.init();
   $$('.page > *').forEach((n, i) => { n.classList.add('ln'); n.style.setProperty('--i', i); });
   sheetShow();
   layoutAll();
