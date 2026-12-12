@@ -639,7 +639,7 @@ function openFile(id) {
       <p class="cmp-cap"><span>${esc(t('قلم', 'Pencil'))}</span><span>${esc(t('رندر', 'Render'))}</span></p>
       <p class="cmp-hint">${esc(t('اسحب الخط: المشروع من الرسمة للرندر.', 'Drag the line: the project from drawing to render.'))}</p>
     </div>` : ''}
-    <div class="file-gal">${p.media.renders.map((src, i) => `<button type="button" data-lb="${esc(src)}" data-cap="${esc(title)}"><img src="${esc(src)}" alt="${esc((EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}"></button>`).join('')}</div>
+    <div class="file-gal${p.wide ? ' has-plates' : ''}">${p.media.renders.map((src, i) => { const caps = (EN ? p.captions_en : p.captions_ar) || []; const plate = (p.wide || []).indexOf(i) > -1; return `<button type="button"${plate ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(caps[i] || title)}"><img src="${esc(src)}" alt="${esc(caps[i] || (EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}">${caps[i] ? `<span class="gal-cap">${esc(caps[i])}</span>` : ''}</button>`; }).join('')}</div>
     ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" style="opacity:.72;font-size:.85em;margin:.5em 0 0">${esc(EN ? p.caption_en : p.caption_ar)}</p>` : ''}
     <p class="plain">${esc(t('العميل', 'Client'))}: ${esc(p.client)}${p.place ? ' · ' + esc(p.place) : ''}${p.status ? ' · ' + esc(p.status) : ''} · ${esc((p.tools || []).join(' · '))}</p>`;
   const cmpR = $('#file .cmp-r');

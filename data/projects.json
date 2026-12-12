@@ -1,5 +1,5 @@
 {
- "_how_to_add": "Add one object to projects, put its photos in a/<id>/ (1.webp is the cover). Empty fields stay hidden. Every entry in numbers needs a source.",
+ "_how_to_add": "Add one object to projects, put its photos in a/<id>/ (1.webp is the cover). Empty fields stay hidden. Every entry in numbers needs a source. captions_ar/captions_en: one line per render, in render order. wide: indexes (from 0) of renders that are plates and run the full width.",
  "projects": [
   {
    "id": "facade",
@@ -1428,14 +1428,36 @@
     "before": [],
     "drawings": [],
     "renders": [
-     "a/retail-mivida/0.webp",
-     "a/retail-mivida/2.webp",
-     "a/retail-mivida/3.webp",
-     "a/retail-mivida/1.webp"
+     "a/retail-mivida/entrance.webp",
+     "a/retail-mivida/lounge.webp",
+     "a/retail-mivida/partition.webp",
+     "a/retail-mivida/main-space.webp",
+     "a/retail-mivida/layout-board.webp",
+     "a/retail-mivida/ceiling-plan.webp",
+     "a/retail-mivida/counter-detail.webp"
     ],
     "after": [],
     "video": null
    },
+   "captions_ar": [
+    "تصور داخلي للمدخل. قوس حجري، ووحدة عرض منحنية تحت الجدارية، وإضاءة خطية على الحوائط.",
+    "تصور داخلي لصالة العرض. جدارية مطبوعة على الحائط خلف كنبة كابيتونيه، ووحدتا عرض منخفضتان.",
+    "تصور داخلي للفاصل. قوس حجري يفتح على الغرفة الخلفية خلف فاصل حديد وزجاج.",
+    "تصور داخلي شامل. الأقواس والأعمدة بالطوب، ومنطقة الاجتماعات في الخلف.",
+    "لوحة الأثاث والتوزيع. المسقط بعد التنسيق، بمناطق العرض والاجتماعات والتخزين.",
+    "لوحة السقف المستعارة. نفس المسقط، بمسارات الإضاءة والتكييف وأرقام القطاعات من S-1 إلى S-7.",
+    "تفصيلة منضدة العرض. المسقط والواجهة والقطاع، بمواصفات المرايا والخشب والأدراج."
+   ],
+   "captions_en": [
+    "Interior visualisation of the entrance. A stone arch, a curved display piece under the mural, and linear wall lighting.",
+    "Interior visualisation of the display lounge. A printed mural wall behind a deep-buttoned sofa, with two low display pieces.",
+    "Interior visualisation of the partition. A stone arch opening onto the back room behind a steel and glass screen.",
+    "Interior visualisation of the main space. Brick piers and arches, with the meeting area at the back.",
+    "Furniture and layout board. The plan after furnishing, with display, meeting and storage zones.",
+    "Reflected ceiling plan. The same plan, with lighting runs, air conditioning and section marks S-1 to S-7.",
+    "Display counter detail. Plan, elevation and section, with the mirror, timber and drawer specifications."
+   ],
+   "wide": [4, 5, 6],
    "numbers": [],
    "tools": [
     "AutoCAD",
@@ -1444,7 +1466,7 @@
     "Site Supervision"
    ],
    "code_note": null,
-   "source": "CV, Selected Projects (Retail Store, Mivida) + Drive: Roove Mivida folder (site video 11/2025, shopfront section, MEP sheet)",
+   "source": "CV, Selected Projects (Retail Store, Mivida) + project folder (site video 11/2025, shopfront section, MEP sheet, presentation and detail drawings)",
    "sketch": null,
    "print_lead": "a/retail-mivida/print-lead.webp"
   },
