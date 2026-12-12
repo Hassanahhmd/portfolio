@@ -33,7 +33,7 @@ a{color:inherit}
 .top{position:fixed;inset:0 0 auto;height:var(--bar,var(--top));z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,36px);pointer-events:none}
 .top>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);text-shadow:0 1px 8px #0006}
-.brand-face{border-radius:50%;border:2px solid var(--white);object-fit:cover;box-shadow:0 2px 10px #0005}
+.brand-face{border-radius:50%;border:2px solid var(--white);object-fit:cover;box-shadow:0 2px 10px #0005;width:42px;height:42px}
 .brand-name{font:700 1.15rem var(--hand);letter-spacing:.01em;color:var(--terra);text-shadow:0 1px 12px #1d1a1655}
 .brand-name .l{display:inline-block;opacity:0;transform:translateY(.4em) rotate(-6deg);animation:letter .5s var(--spring) forwards;animation-delay:calc(var(--i)*55ms + .2s)}
 @keyframes letter{to{opacity:1;transform:none}}
@@ -784,7 +784,8 @@ body:not(.fonts-ready) .hero{visibility:hidden}
  .hero-title{font-size:clamp(2.45rem,10.5vw,3.8rem)}
  .hero-feature{min-height:44px}
  .hero-feature img{max-height:57px}
- .top-end>.tour-btn,.top-end>.lang{display:none}
+ .top-end>.tour-btn{display:none}                     /* the tour stays one tap inside the compass on a phone */
+ .top-end>.lang{height:40px;min-width:44px;padding:0 12px;font-size:.8rem}  /* R4: the EN toggle is back in the phone row, a 44px tap target */
  .cp-tools{display:flex;gap:10px;align-items:center;margin-top:8px}
  .cp-tools button{min-height:44px;border:1px solid var(--ink);border-radius:99px;padding-inline:14px;background:var(--ink);color:var(--white)}
 }
@@ -867,6 +868,8 @@ body:not(.fonts-ready) .hero{visibility:hidden}
   .hint{display:none}
   :root{--top:64px}                                  /* the header row alone, no bar hanging under it */
   .brand{min-height:44px}                            /* his name is a link home: a 44px tap target */
+ .brand-face{width:44px;height:44px}                /* R4: his portrait leads the row and is clearly visible */
+ .brand-name{font-size:1.08rem}
   /* the six scene pills stay - they are how a phone reaches the scenes - but a little smaller and softer,
      so they sit under the header instead of competing with it */
   .opt{height:34px;font-size:.7rem;box-shadow:0 4px 12px #00000030}
