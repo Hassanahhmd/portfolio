@@ -2,8 +2,87 @@
  "_how_to_add": "Add one object to projects, put its photos in a/<id>/ (1.webp is the cover). Empty fields stay hidden. Every entry in numbers needs a source. captions_ar/captions_en: one line per render, in render order. wide: indexes (from 0) of renders that are plates and run the full width.",
  "projects": [
   {
-   "id": "facade",
+   "id": "retail-mivida",
    "number": "001",
+   "featured": true,
+   "code": "R.E.T.A.I.L",
+   "title_ar": "متجر تجاري — ميفيدا",
+   "title_en": "Retail Store, Mivida",
+   "category": "retail",
+   "type": "تجاري",
+   "type_en": "Commercial",
+   "place": "ميفيدا، القاهرة الجديدة",
+   "place_en": "Mivida, New Cairo",
+   "year": "2025",
+   "area_m2": null,
+   "duration": null,
+   "status": null,
+   "status_en": null,
+   "client": "Italian Brand",
+   "summary_ar": "تصميم فرع علامة إيطالية في ميفيدا ومتابعة تنفيذه: تجليدات خشب وحجر بروح فينتاج، أقواس داخلية، وتنسيق كامل لأعمال الكهرباء والتكييف والصرف مع مواعيد تسليم ضيقة.",
+   "summary_en": "Design of an Italian brand's Egyptian branch in Mivida and follow-through on site: wood and stone cladding with a vintage feel, arched niches, and full MEP coordination to a tight deadline.",
+   "tags": [
+    "تجاري",
+    "تنفيذ",
+    "تنسيق MEP"
+   ],
+   "problem_ar": "",
+   "idea_ar": "استلمت المحل على الهيكل: تقسيم الفراغ، تفاصيل الجبس والأقواس، تجليدات الخشب والحجر، وتنسيق الكهرباء والتكييف والصرف مع الورش لحد التسليم.",
+   "idea_en": "Taken from the shell: the layout, the gypsum and arch details, the wood and stone cladding, and the electrical, HVAC and drainage coordination with the trades through to handover.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [
+     "a/retail-mivida/entrance.webp",
+     "a/retail-mivida/lounge.webp",
+     "a/retail-mivida/partition.webp",
+     "a/retail-mivida/main-space.webp",
+     "a/retail-mivida/layout-board.webp",
+     "a/retail-mivida/ceiling-plan.webp",
+     "a/retail-mivida/counter-detail.webp"
+    ],
+    "after": [],
+    "video": null
+   },
+   "captions_ar": [
+    "تصور داخلي للمدخل. قوس حجري، ووحدة عرض منحنية تحت الجدارية، وإضاءة خطية على الحوائط.",
+    "تصور داخلي لصالة العرض. جدارية مطبوعة على الحائط خلف كنبة كابيتونيه، ووحدتا عرض منخفضتان.",
+    "تصور داخلي للفاصل. قوس حجري يفتح على الغرفة الخلفية خلف فاصل حديد وزجاج.",
+    "تصور داخلي شامل. الأقواس والأعمدة بالطوب، ومنطقة الاجتماعات في الخلف.",
+    "لوحة الأثاث والتوزيع. المسقط بعد التنسيق، بمناطق العرض والاجتماعات والتخزين.",
+    "لوحة السقف المستعارة. نفس المسقط، بمسارات الإضاءة والتكييف وأرقام القطاعات من S-1 إلى S-7.",
+    "تفصيلة منضدة العرض. المسقط والواجهة والقطاع، بمواصفات المرايا والخشب والأدراج."
+   ],
+   "captions_en": [
+    "Interior visualisation of the entrance. A stone arch, a curved display piece under the mural, and linear wall lighting.",
+    "Interior visualisation of the display lounge. A printed mural wall behind a deep-buttoned sofa, with two low display pieces.",
+    "Interior visualisation of the partition. A stone arch opening onto the back room behind a steel and glass screen.",
+    "Interior visualisation of the main space. Brick piers and arches, with the meeting area at the back.",
+    "Furniture and layout board. The plan after furnishing, with display, meeting and storage zones.",
+    "Reflected ceiling plan. The same plan, with lighting runs, air conditioning and section marks S-1 to S-7.",
+    "Display counter detail. Plan, elevation and section, with the mirror, timber and drawer specifications."
+   ],
+   "wide": [
+    4,
+    5,
+    6
+   ],
+   "numbers": [],
+   "tools": [
+    "AutoCAD",
+    "Working Drawings",
+    "MEP Coordination",
+    "Site Supervision"
+   ],
+   "code_note": null,
+   "source": "CV, Selected Projects (Retail Store, Mivida) + project folder (site video 11/2025, shopfront section, MEP sheet, presentation and detail drawings)",
+   "sketch": null,
+   "print_lead": "a/retail-mivida/print-lead.webp"
+  },
+  {
+   "id": "facade",
+   "number": "002",
    "featured": true,
    "code": "F.A.C.A.D.E",
    "title_ar": "واجهة عمارة سكنية نيوكلاسيك ملكي",
@@ -50,7 +129,7 @@
   },
   {
    "id": "store",
-   "number": "002",
+   "number": "003",
    "featured": true,
    "code": "S.T.O.R.E",
    "title_ar": "متجر مجوهرات وألماس فاخر",
@@ -99,7 +178,7 @@
   },
   {
    "id": "double-height-reception",
-   "number": "003",
+   "number": "004",
    "featured": true,
    "code": "DOUBLE HIGHT RECEPTION",
    "title_ar": "ريسيبشن مزدوج الارتفاع فخم",
@@ -142,7 +221,7 @@
   },
   {
    "id": "master-bedroom-proposal",
-   "number": "004",
+   "number": "005",
    "featured": true,
    "code": "Master-bedroom design proposal",
    "title_ar": "جناح النوم الرئيسي الفاخر",
@@ -185,7 +264,7 @@
   },
   {
    "id": "neoclassical-apartment",
-   "number": "005",
+   "number": "006",
    "featured": true,
    "code": "Neoclassical Apartment",
    "title_ar": "شقة نيوكلاسيك هايد بارك ماونتن فيو",
@@ -232,7 +311,7 @@
   },
   {
    "id": "dressing",
-   "number": "006",
+   "number": "007",
    "featured": true,
    "code": "D.R.E.S.S.I.N.G",
    "title_ar": "غرفة ملابس ودريسنج روم ماستر",
@@ -276,7 +355,7 @@
   },
   {
    "id": "majles",
-   "number": "007",
+   "number": "008",
    "featured": true,
    "code": "M.A.J.L.E.S",
    "title_ar": "مجلس ضيوف فاخر معاصر",
@@ -318,7 +397,7 @@
   },
   {
    "id": "roof-design",
-   "number": "008",
+   "number": "009",
    "featured": true,
    "code": "ROOF DESIGN",
    "title_ar": "تصميم روف وتراس خارجي",
@@ -360,7 +439,7 @@
   },
   {
    "id": "luxe-villa",
-   "number": "009",
+   "number": "010",
    "featured": false,
    "code": "L.U.X.E. V.I.L.L.A",
    "title_ar": "فيلا لوكس ولاندسكيب متكامل",
@@ -403,7 +482,7 @@
   },
   {
    "id": "villa-entrance",
-   "number": "010",
+   "number": "011",
    "featured": false,
    "code": "V.I.L.L.A. E.N.T.R.A.N.C.E",
    "title_ar": "مدخل فيلا ملكي معاصر",
@@ -446,7 +525,7 @@
   },
   {
    "id": "reception-american",
-   "number": "011",
+   "number": "012",
    "featured": false,
    "code": "Reception with American kitchen",
    "title_ar": "ريسبشن مع مطبخ أمريكي",
@@ -489,7 +568,7 @@
   },
   {
    "id": "kitchen-design",
-   "number": "012",
+   "number": "013",
    "featured": false,
    "code": "KITCHEN DESIGN",
    "title_ar": "مطبخ عصري مدمج",
@@ -531,7 +610,7 @@
   },
   {
    "id": "modern-kitchen-360",
-   "number": "013",
+   "number": "014",
    "featured": false,
    "code": "Modern Kitchen 360",
    "title_ar": "مطبخ مودرن بانورامي تفاعلي",
@@ -573,7 +652,7 @@
   },
   {
    "id": "panoramic-bedroom",
-   "number": "014",
+   "number": "015",
    "featured": false,
    "code": "Panoramic guest's bedroom design",
    "title_ar": "غرفة نوم ضيوف بانورامية",
@@ -615,7 +694,7 @@
   },
   {
    "id": "bathroom",
-   "number": "015",
+   "number": "016",
    "featured": false,
    "code": "B.A.T.H.R.O.O.M",
    "title_ar": "حمام ماستر فاخر",
@@ -657,7 +736,7 @@
   },
   {
    "id": "boss-desk",
-   "number": "016",
+   "number": "017",
    "featured": false,
    "code": "B.O.S.S. D.E.S.K",
    "title_ar": "مكتب إداري وتنفيذي راقي",
@@ -721,7 +800,7 @@
     ],
     "video": null
    },
-   "number": "017",
+   "number": "018",
    "numbers": [],
    "place": "Sheikh Zayed, Egypt",
    "problem_ar": "",
@@ -769,7 +848,7 @@
     ],
     "video": null
    },
-   "number": "018",
+   "number": "019",
    "numbers": [],
    "place": "Egypt",
    "problem_ar": "",
@@ -814,7 +893,7 @@
     ],
     "video": null
    },
-   "number": "019",
+   "number": "020",
    "numbers": [],
    "place": "Sheikh Zayed, Egypt",
    "problem_ar": "",
@@ -861,7 +940,7 @@
     ],
     "video": null
    },
-   "number": "020",
+   "number": "021",
    "numbers": [],
    "place": "Mokattam, Egypt",
    "problem_ar": "",
@@ -909,7 +988,7 @@
     ],
     "video": null
    },
-   "number": "021",
+   "number": "022",
    "numbers": [],
    "place": "Mokattam, Egypt",
    "problem_ar": "",
@@ -956,7 +1035,7 @@
     ],
     "video": null
    },
-   "number": "022",
+   "number": "023",
    "numbers": [],
    "place": "Mokattam, Egypt",
    "problem_ar": "",
@@ -1001,7 +1080,7 @@
     ],
     "video": null
    },
-   "number": "023",
+   "number": "024",
    "numbers": [],
    "place": "Mokattam, Egypt",
    "problem_ar": "",
@@ -1048,7 +1127,7 @@
     ],
     "video": null
    },
-   "number": "024",
+   "number": "025",
    "numbers": [],
    "place": "Mokattam, Egypt",
    "problem_ar": "",
@@ -1093,7 +1172,7 @@
     ],
     "video": null
    },
-   "number": "025",
+   "number": "026",
    "numbers": [],
    "place": "Dokki, Egypt",
    "problem_ar": "",
@@ -1141,7 +1220,7 @@
     ],
     "video": null
    },
-   "number": "026",
+   "number": "027",
    "numbers": [],
    "place": "Cairo, Egypt",
    "problem_ar": "",
@@ -1186,7 +1265,7 @@
     ],
     "video": null
    },
-   "number": "027",
+   "number": "028",
    "numbers": [],
    "place": "Egypt",
    "problem_ar": "",
@@ -1234,7 +1313,7 @@
     ],
     "video": null
    },
-   "number": "028",
+   "number": "029",
    "numbers": [],
    "place": "Egypt",
    "problem_ar": "",
@@ -1279,7 +1358,7 @@
     ],
     "video": null
    },
-   "number": "029",
+   "number": "030",
    "numbers": [],
    "place": "Egypt",
    "problem_ar": "",
@@ -1325,7 +1404,7 @@
     ],
     "video": null
    },
-   "number": "030",
+   "number": "031",
    "numbers": [],
    "place": "Dokki, Cairo",
    "problem_ar": "",
@@ -1371,7 +1450,7 @@
     ],
     "video": null
    },
-   "number": "031",
+   "number": "032",
    "numbers": [],
    "place": "Egypt",
    "problem_ar": "",
@@ -1394,81 +1473,6 @@
    "type": "داخلي",
    "type_en": "Interior",
    "year": 2023
-  },
-  {
-   "id": "retail-mivida",
-   "number": "032",
-   "featured": false,
-   "code": "R.E.T.A.I.L",
-   "title_ar": "متجر تجاري — ميفيدا",
-   "title_en": "Retail Store, Mivida",
-   "category": "retail",
-   "type": "تجاري",
-   "type_en": "Commercial",
-   "place": "ميفيدا، القاهرة الجديدة",
-   "place_en": "Mivida, New Cairo",
-   "year": "2025",
-   "area_m2": null,
-   "duration": null,
-   "status": null,
-   "status_en": null,
-   "client": "Italian Brand",
-   "summary_ar": "تصميم فرع علامة إيطالية في ميفيدا ومتابعة تنفيذه: تجليدات خشب وحجر بروح فينتاج، أقواس داخلية، وتنسيق كامل لأعمال الكهرباء والتكييف والصرف مع مواعيد تسليم ضيقة.",
-   "summary_en": "Design of an Italian brand's Egyptian branch in Mivida and follow-through on site: wood and stone cladding with a vintage feel, arched niches, and full MEP coordination to a tight deadline.",
-   "tags": [
-    "تجاري",
-    "تنفيذ",
-    "تنسيق MEP"
-   ],
-   "problem_ar": "",
-   "idea_ar": "استلمت المحل على الهيكل: تقسيم الفراغ، تفاصيل الجبس والأقواس، تجليدات الخشب والحجر، وتنسيق الكهرباء والتكييف والصرف مع الورش لحد التسليم.",
-   "idea_en": "Taken from the shell: the layout, the gypsum and arch details, the wood and stone cladding, and the electrical, HVAC and drainage coordination with the trades through to handover.",
-   "decisions": [],
-   "media": {
-    "before": [],
-    "drawings": [],
-    "renders": [
-     "a/retail-mivida/entrance.webp",
-     "a/retail-mivida/lounge.webp",
-     "a/retail-mivida/partition.webp",
-     "a/retail-mivida/main-space.webp",
-     "a/retail-mivida/layout-board.webp",
-     "a/retail-mivida/ceiling-plan.webp",
-     "a/retail-mivida/counter-detail.webp"
-    ],
-    "after": [],
-    "video": null
-   },
-   "captions_ar": [
-    "تصور داخلي للمدخل. قوس حجري، ووحدة عرض منحنية تحت الجدارية، وإضاءة خطية على الحوائط.",
-    "تصور داخلي لصالة العرض. جدارية مطبوعة على الحائط خلف كنبة كابيتونيه، ووحدتا عرض منخفضتان.",
-    "تصور داخلي للفاصل. قوس حجري يفتح على الغرفة الخلفية خلف فاصل حديد وزجاج.",
-    "تصور داخلي شامل. الأقواس والأعمدة بالطوب، ومنطقة الاجتماعات في الخلف.",
-    "لوحة الأثاث والتوزيع. المسقط بعد التنسيق، بمناطق العرض والاجتماعات والتخزين.",
-    "لوحة السقف المستعارة. نفس المسقط، بمسارات الإضاءة والتكييف وأرقام القطاعات من S-1 إلى S-7.",
-    "تفصيلة منضدة العرض. المسقط والواجهة والقطاع، بمواصفات المرايا والخشب والأدراج."
-   ],
-   "captions_en": [
-    "Interior visualisation of the entrance. A stone arch, a curved display piece under the mural, and linear wall lighting.",
-    "Interior visualisation of the display lounge. A printed mural wall behind a deep-buttoned sofa, with two low display pieces.",
-    "Interior visualisation of the partition. A stone arch opening onto the back room behind a steel and glass screen.",
-    "Interior visualisation of the main space. Brick piers and arches, with the meeting area at the back.",
-    "Furniture and layout board. The plan after furnishing, with display, meeting and storage zones.",
-    "Reflected ceiling plan. The same plan, with lighting runs, air conditioning and section marks S-1 to S-7.",
-    "Display counter detail. Plan, elevation and section, with the mirror, timber and drawer specifications."
-   ],
-   "wide": [4, 5, 6],
-   "numbers": [],
-   "tools": [
-    "AutoCAD",
-    "Working Drawings",
-    "MEP Coordination",
-    "Site Supervision"
-   ],
-   "code_note": null,
-   "source": "CV, Selected Projects (Retail Store, Mivida) + project folder (site video 11/2025, shopfront section, MEP sheet, presentation and detail drawings)",
-   "sketch": null,
-   "print_lead": "a/retail-mivida/print-lead.webp"
   },
   {
    "id": "qabbani-factories",
