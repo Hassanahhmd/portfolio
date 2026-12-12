@@ -355,7 +355,7 @@ function buildSpots() {
   HOTSPOTS.beyond.forEach((h, i) => makeSpot(bx, h, e => { Sound.blip(300 + i * 90, 0.15, 'triangle'); live(t(h.ar, h.en)); e.currentTarget.classList.toggle('pin'); }));
   $$('#spots-beyond .spot').forEach(n => n.classList.add('mat'));
   const cx = $('#spots-contact'); cx.innerHTML = '';
-  HOTSPOTS.contact.forEach(h => makeSpot(cx, { ...h, href: h.to === 'wa' ? 'https://wa.me/201096978258' : 'mailto:Hassan.A.Lasheen@gmail.com' }));
+  HOTSPOTS.contact.forEach(h => makeSpot(cx, { ...h, href: h.to === 'wa' ? 'https://wa.me/201096978258' : 'mailto:contact@hassanlasheen.net' }));
   const bl = $('#bulbs'); bl.innerHTML = BULBS.map(([x, y], i) => `<span class="bulb" data-x="${x}" data-y="${y}" style="animation-delay:${(i * 0.37) % 3.6}s"></span>`).join('');
   layoutAll();
 }
