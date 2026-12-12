@@ -54,7 +54,7 @@ const STOPS = [
 ];
 const TOOLS = ['AutoCAD 2019', 'Revit 2021', 'SketchUp', '3ds Max 2021', 'Lumion 2022', 'D5 Render 2025'];
 const COLORS = ['#b8562f', '#1f5c5a', '#6f7a3c', '#9a6a26', '#2b2620', '#7d3b22', '#164644', '#55602c'];
-const CAT = { architectural: ['معماري', 'Architecture'], interior: ['داخلي', 'Interior'], retail: ['تجاري', 'Commercial'] };
+const CAT = { architectural: ['معماري', 'Architecture'], interior: ['داخلي', 'Interior'], retail: ['تجاري', 'Commercial'], industrial: ['صناعي', 'Industrial'] };
 
 let projects = [];
 let current = 'home';
@@ -583,7 +583,7 @@ function buildProjects() {
   }).join('') + `<p style="text-align:center;margin:0"><button class="tab-btn" type="button" id="to-about" style="margin:auto">${t('اللي بعده: الدفتر', 'Next: about me')}</button></p>`;
   const cats = ['all', ...new Set(projects.map(p => p.category))];
   $('#filters').innerHTML = cats.map((c, i) => `<button type="button" data-f="${c}" aria-pressed="${i === 0}">${esc(c === 'all' ? t('الكل', 'All') : t(CAT[c][0], CAT[c][1]))}</button>`).join('');
-  $('#grid').innerHTML = projects.map(p => `<button type="button" class="gcard" data-open="${esc(p.id)}" data-c="${esc(p.category)}">${p.media.renders[0] ? `<img src="${esc(p.media.renders[0])}" alt="" loading="lazy" decoding="async">` : `<span class="gcard-noimg" aria-hidden="true"></span>`}<b>${esc(EN ? p.title_en : p.title_ar)}</b><small>${esc(p.number)} · ${esc(t(CAT[p.category][0], CAT[p.category][1]))}</small></button>`).join('');
+  $('#grid').innerHTML = projects.map(p => `<button type="button" class="gcard" data-open="${esc(p.id)}" data-c="${esc(p.category)}">${p.media.renders[0] ? `<img src="${esc(p.media.renders[0])}" alt="" loading="lazy" decoding="async">` : `<span class="gcard-noimg" aria-hidden="true"><i>${esc(p.code || '')}</i></span>`}<b>${esc(EN ? p.title_en : p.title_ar)}</b><small>${esc(p.number)} · ${esc(t(CAT[p.category][0], CAT[p.category][1]))}</small></button>`).join('');
   watchShots();
 }
 // renders open like a curtain the first time they scroll into view

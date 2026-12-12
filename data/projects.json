@@ -1394,6 +1394,393 @@
    "type": "داخلي",
    "type_en": "Interior",
    "year": 2023
+  },
+  {
+   "id": "baxster-mivida",
+   "number": "032",
+   "featured": false,
+   "code": "R.E.T.A.I.L",
+   "title_ar": "متجر تجاري — ميفيدا",
+   "title_en": "Retail Store, Mivida",
+   "category": "retail",
+   "type": "تجاري",
+   "type_en": "Commercial",
+   "place": "ميفيدا، القاهرة الجديدة",
+   "place_en": "Mivida, New Cairo",
+   "year": "2025",
+   "area_m2": null,
+   "duration": null,
+   "status": null,
+   "status_en": null,
+   "client": "Italian Brand",
+   "summary_ar": "تصميم فرع علامة إيطالية في ميفيدا ومتابعة تنفيذه: تجليدات خشب وحجر بروح فينتاج، أقواس داخلية، وتنسيق كامل لأعمال الكهرباء والتكييف والصرف مع مواعيد تسليم ضيقة.",
+   "summary_en": "Design of an Italian brand's Egyptian branch in Mivida and follow-through on site: wood and stone cladding with a vintage feel, arched niches, and full MEP coordination to a tight deadline.",
+   "tags": [
+    "تجاري",
+    "تنفيذ",
+    "تنسيق MEP"
+   ],
+   "problem_ar": "",
+   "idea_ar": "استلمت المحل على الهيكل: تقسيم الفراغ، تفاصيل الجبس والأقواس، تجليدات الخشب والحجر، وتنسيق الكهرباء والتكييف والصرف مع الورش لحد التسليم.",
+   "idea_en": "Taken from the shell: the layout, the gypsum and arch details, the wood and stone cladding, and the electrical, HVAC and drainage coordination with the trades through to handover.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [
+     "a/baxster-mivida/1.webp",
+     "a/baxster-mivida/2.webp"
+    ],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "AutoCAD",
+    "Working Drawings",
+    "MEP Coordination",
+    "Site Supervision"
+   ],
+   "code_note": null,
+   "source": "CV, Selected Projects (Baxster Retail Store, Mivida) + Drive: Roove Mivida folder (site video 11/2025, shopfront section, MEP sheet)",
+   "sketch": null
+  },
+  {
+   "id": "qabbani-factories",
+   "number": "033",
+   "featured": false,
+   "code": "I.N.D.U.S.T.R.Y",
+   "title_ar": "مصنعان صناعيان — السادس من أكتوبر",
+   "title_en": "Two Industrial Buildings, 6th of October",
+   "category": "industrial",
+   "type": "صناعي",
+   "type_en": "Industrial",
+   "place": "السادس من أكتوبر",
+   "place_en": "6th of October City",
+   "year": null,
+   "area_m2": null,
+   "duration": null,
+   "status": "منفّذ وتسليم",
+   "status_en": "Built · handover",
+   "client": "Industrial Client",
+   "summary_ar": "تنفيذ مبنيين صناعيين من الإنشاء لحد التشطيب الكامل وتسليم المفتاح، كمقاول مستقل.",
+   "summary_en": "Two industrial buildings executed from construction through full finishing to key handover, as an independent contractor.",
+   "tags": [
+    "صناعي",
+    "تنفيذ",
+    "مقاولات"
+   ],
+   "problem_ar": "",
+   "idea_ar": "الشغل هنا تنفيذ مش تصميم: إنشاء المبنيين، الأعمال الكهروميكانيكية والتشطيبات، ومتابعة الموقع لحد التسليم النهائي.",
+   "idea_en": "Execution rather than design: constructing both buildings, the MEP works and the finishes, and running the site through to final handover.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "Construction",
+    "Finishing",
+    "Site Management"
+   ],
+   "code_note": null,
+   "source": "CV, Selected Projects (Two Industrial Factories, October — Qabbani Company)",
+   "sketch": null
+  },
+  {
+   "id": "arabia-aluminium",
+   "number": "034",
+   "featured": false,
+   "code": "F.A.C.T.O.R.Y",
+   "title_ar": "مصنع صناعي",
+   "title_en": "Industrial Factory",
+   "category": "industrial",
+   "type": "صناعي",
+   "type_en": "Industrial",
+   "place": null,
+   "place_en": null,
+   "year": null,
+   "area_m2": null,
+   "duration": null,
+   "status": "منفّذ وتسليم",
+   "status_en": "Built · handover",
+   "client": "Aluminium Manufacturer",
+   "summary_ar": "تنفيذ مبنى صناعي بالإنشاء والتشطيب الكامل وتسليم المفتاح، كمقاول مستقل.",
+   "summary_en": "An industrial building executed with construction and full finishing through to key handover, as an independent contractor.",
+   "tags": [
+    "صناعي",
+    "تنفيذ",
+    "مقاولات"
+   ],
+   "problem_ar": "",
+   "idea_ar": "نفس نموذج الشغل الصناعي: إنشاء وتشطيب كامل ومتابعة على الموقع لحد التسليم.",
+   "idea_en": "The same industrial model: construction, full finishing and site supervision through to handover.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "Construction",
+    "Finishing",
+    "Site Management"
+   ],
+   "code_note": null,
+   "source": "CV, Selected Projects (Industrial Factory — Arabia Aluminium)",
+   "sketch": null
+  },
+  {
+   "id": "manawat-villa",
+   "number": "035",
+   "featured": false,
+   "code": "V.I.L.L.A",
+   "title_ar": "فيلا سكنية — المنوات، الجيزة",
+   "title_en": "Residential Villa, Al Manawat, Giza",
+   "category": "architectural",
+   "type": "معماري",
+   "type_en": "Architecture",
+   "place": "المنوات، الجيزة",
+   "place_en": "Al Manawat, Giza",
+   "year": "2024",
+   "area_m2": null,
+   "duration": null,
+   "status": "لوحات تنفيذية",
+   "status_en": "Execution drawings",
+   "client": "Private Client",
+   "summary_ar": "مبنى سكني بطراز نيوكلاسيكي: واجهة حجرية بأعمدة وتيجان مذهبة ومصعد بانورامي زجاجي، مع لوحات تنفيذية للأدوار الأرضي والمتكرر والدوبلكس والبدروم ولوحات الكهرباء.",
+   "summary_en": "A neoclassical residential building: stone facade with columns and gilded corbels, a glass panoramic lift, and execution drawings for the ground, typical, duplex and basement levels plus the electrical sheets.",
+   "tags": [
+    "معماري",
+    "لوحات تنفيذية",
+    "واجهات"
+   ],
+   "problem_ar": "",
+   "idea_ar": "الشغل هنا تنفيذي بالكامل: شبكة محاور وقياسات ومناسيب، تفاصيل الواجهة، ولوحات الكهرباء للأرضي والبدروم — نفس اللوحات اللي في قسم اللوحات التنفيذية.",
+   "idea_en": "Fully executional work: a structural grid with dimensions and levels, the facade details, and the electrical sheets for the ground floor and basement — the same sheets shown in the execution drawings section.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [
+     "a/manawat-villa/2.webp",
+     "a/manawat-villa/1.webp",
+     "a/manawat-villa/3.webp"
+    ],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "AutoCAD",
+    "3ds Max",
+    "Lumion",
+    "Working Drawings"
+   ],
+   "code_note": null,
+   "source": "Drive: Manawat Villa folder (Final Exterior renders, 26 typical/dublex drawings, electrical set) + the four published execution sheets",
+   "sketch": null
+  },
+  {
+   "id": "cafe-zed",
+   "number": "036",
+   "featured": false,
+   "code": "C.A.F.É",
+   "title_ar": "كافيه — زد بارك، الشيخ زايد",
+   "title_en": "Café, Zed Park, Sheikh Zayed",
+   "category": "retail",
+   "type": "تجاري",
+   "type_en": "Commercial",
+   "place": "زد بارك، الشيخ زايد",
+   "place_en": "Zed Park, Sheikh Zayed",
+   "year": null,
+   "area_m2": null,
+   "duration": null,
+   "status": "كونسبت وتوزيع",
+   "status_en": "Concept layout",
+   "client": "Café Operator",
+   "summary_ar": "توزيع كافيه على مسطح مفتوح: مدخل، ركن بيع، جرب آند جو، فاترينة حلويات، كاشير واستلام — مع لوحة أثاث وقائمة معدات ولوحة حركة مرقّمة.",
+   "summary_en": "A café layout on an open floor: entrance, retail corner, grab & go, pastry chiller, cash and pickup — with a furniture plan, an equipment list and a numbered circulation plan.",
+   "tags": [
+    "تجاري",
+    "توزيع فراغات",
+    "أثاث ومعدات"
+   ],
+   "problem_ar": "",
+   "idea_ar": "اللوحتين اللي في قسم اللوحات التنفيذية (D-06 و D-07) هما نفس الشغل: لوحة الأثاث والمعدات ولوحة الحركة المرقّمة.",
+   "idea_en": "The two sheets in the execution drawings section (D-06 and D-07) are this same job: the furniture and equipment plan and the numbered circulation plan.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [
+     "a/cafe-zed/1.webp",
+     "a/cafe-zed/2.webp"
+    ],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "AutoCAD",
+    "Space Planning",
+    "FF&E"
+   ],
+   "code_note": null,
+   "source": "Published execution sheets D-06/D-07 (Café — West Cairo, Zed Park)",
+   "sketch": null
+  },
+  {
+   "id": "madinaty-apartment",
+   "number": "037",
+   "featured": false,
+   "code": "M.A.D.I.N.A.T.Y",
+   "title_ar": "شقة مدينتي — تصميم داخلي كامل",
+   "title_en": "Madinaty Apartment — Full Interior",
+   "category": "interior",
+   "type": "داخلي",
+   "type_en": "Interior",
+   "place": "مدينتي",
+   "place_en": "Madinaty",
+   "year": null,
+   "area_m2": null,
+   "duration": null,
+   "status": null,
+   "status_en": null,
+   "client": "Private Client",
+   "summary_ar": "تصميم داخلي كامل لشقة في مدينتي: مطبخ بجزيرة ووحدة عرض زجاجية، ريسبشن وغرف نوم — توزيع وتفاصيل تنفيذ وخامات.",
+   "summary_en": "Full interior design for a Madinaty apartment: a kitchen with an island and a glazed display unit, reception and bedrooms — layout, execution details and materials.",
+   "tags": [
+    "داخلي",
+    "مطبخ",
+    "خامات"
+   ],
+   "problem_ar": "",
+   "idea_ar": "بدأت بتوزيع الفراغات، وبعدها تفاصيل كل غرفة: خشب دافئ مع بيج، إضاءة مخفية، ونجارة مخصوصة على المقاس.",
+   "idea_en": "It started with the space planning, then the detail of each room: warm wood against beige, hidden lighting and joinery made to measure.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [
+     "a/madinaty-apartment/1.webp",
+     "a/madinaty-apartment/2.webp"
+    ],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "AutoCAD",
+    "3ds Max",
+    "Photoshop"
+   ],
+   "code_note": null,
+   "source": "Drive: Madinaty folder (kitchen renders, living room and bedroom design PDFs)",
+   "sketch": null
+  },
+  {
+   "id": "haram-apartment",
+   "number": "038",
+   "featured": false,
+   "code": "H.A.R.A.M",
+   "title_ar": "شقة الهرم — ريسبشن وغرف",
+   "title_en": "Haram Apartment — Reception & Rooms",
+   "category": "interior",
+   "type": "داخلي",
+   "type_en": "Interior",
+   "place": "الهرم، الجيزة",
+   "place_en": "Haram, Giza",
+   "year": null,
+   "area_m2": null,
+   "duration": null,
+   "status": null,
+   "status_en": null,
+   "client": "Private Client",
+   "summary_ar": "تصميم داخلي لشقة في الهرم: ريسبشن نيوكلاسيك بكرانيش ونجفة، معيشة بجدار تلفزيون ونجارة، وغرفة أولاد — بتفاصيلها التنفيذية.",
+   "summary_en": "Interior design for a Haram apartment: a neoclassical reception with cornices and a chandelier, a living room with a media wall and joinery, and a kids' room.",
+   "tags": [
+    "داخلي",
+    "نيوكلاسيك",
+    "نجارة"
+   ],
+   "problem_ar": "",
+   "idea_ar": "النيوكلاسيك في الريسبشن اتوازن مع خطوط أهدى في المعيشة وغرفة الأولاد، وكل حاجة اترسمت بالتفصيل قبل التنفيذ.",
+   "idea_en": "The neoclassical reception is balanced against quieter lines in the living room and the kids room, with every element drawn in detail before execution.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [
+     "a/haram-apartment/1.webp",
+     "a/haram-apartment/2.webp",
+     "a/haram-apartment/3.webp",
+     "a/haram-apartment/4.webp"
+    ],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "AutoCAD",
+    "3ds Max",
+    "Photoshop"
+   ],
+   "code_note": null,
+   "source": "Drive: Haram Apartment folder (Apartment.dwg, model PDF, three 360 renders)",
+   "sketch": null
+  },
+  {
+   "id": "saudi-detox-center",
+   "number": "039",
+   "featured": false,
+   "code": "S.A.U.D.I",
+   "title_ar": "مركز تأهيل وعلاج — السعودية",
+   "title_en": "Detox & Rehabilitation Centre, Saudi Arabia",
+   "category": "architectural",
+   "type": "معماري",
+   "type_en": "Architecture",
+   "place": "السعودية",
+   "place_en": "Saudi Arabia",
+   "year": null,
+   "area_m2": null,
+   "duration": null,
+   "status": "كونسبت",
+   "status_en": "Concept",
+   "client": "Healthcare Client",
+   "summary_ar": "كونسبت لمركز متخصص للتأهيل وعلاج الإدمان في السعودية، مصمم على الكود السعودي.",
+   "summary_en": "A concept for a specialised detox and rehabilitation centre in Saudi Arabia, designed to the Saudi code.",
+   "tags": [
+    "معماري",
+    "الكود السعودي",
+    "كونسبت"
+   ],
+   "problem_ar": "",
+   "idea_ar": "المشروع وقف عند مرحلة الكونسبت، وكل تفاصيله متوافقة مع الكود السعودي.",
+   "idea_en": "The project reached concept stage, with all of it designed to the Saudi code.",
+   "decisions": [],
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "AutoCAD",
+    "3D Visualization"
+   ],
+   "code_note": null,
+   "source": "CV, experience (Saudi detox and rehabilitation centre, concept stage)",
+   "sketch": null
   }
  ]
 }
