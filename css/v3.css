@@ -607,3 +607,33 @@ html[dir="rtl"] [data-tr="next"] svg,html[dir="rtl"] [data-tr="back"] svg{transf
 }
 .pano-load{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:#f4ecdcb0;font-size:.9rem;letter-spacing:.02em;animation:panoPulse 1.6s ease-in-out infinite}
 @keyframes panoPulse{50%{opacity:.45}}
+
+/* ================= hero at 70% =================
+   He said the first frame reads too crowded: everything in the hero is 30% smaller, in the tight frame
+   and after the swipe, on phone and on desktop. One scale factor, applied to the hero block and to the
+   overlays that belong to it, so the composition keeps its anchors and nothing else on the site moves. */
+:root{--hs:.7}
+.hero{scale:var(--hs);transform-origin:100% 100%}          /* RTL: the greeting and the title hang off the right */
+body.en .hero{transform-origin:0 100%}
+#home-opts{scale:var(--hs);transform-origin:50% 0}          /* the phone menu shrinks under the header */
+.rail{scale:var(--hs);transform-origin:100% 0}               /* the six dots: the translateY(-50%) anchors on its top edge */
+.hint{scale:var(--hs);transform-origin:0 0}                 /* the hint's translate(-50%) anchors on its top-left corner */
+#s-home .cue{scale:var(--hs);transform-origin:0 100%}       /* the cue's translateX(-50%) anchors on its bottom-left corner */
+
+/* the greeting line and the estimator button share one row */
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 18px}
+.hero-top .chip{margin:0}
+
+/* the cost estimator: an orange pill drawn in the hero's own hand, not a pasted web button */
+.est{position:relative;display:inline-flex;align-items:center;gap:7px;padding:12px 18px 13px;border-radius:99px;
+  background:linear-gradient(180deg,#ffa95f,#ff8f3a 58%,#f07c1f);color:#2a1503;text-decoration:none;
+  font:800 1.1rem/1.4 var(--disp);letter-spacing:0;white-space:nowrap;
+  box-shadow:0 10px 24px -10px #e2701fcc,0 2px 0 #c9600f59,inset 0 1px 0 #fff9;
+  transition:transform .35s var(--spring),box-shadow .3s}
+.est::after{content:"";position:absolute;inset:-3px -4px -4px -3px;border-radius:99px;border:1.5px solid #ffb478b8;
+  transform:rotate(-1.4deg);pointer-events:none;transition:transform .35s var(--spring),border-color .3s}
+.est:hover{transform:translateY(-2px) rotate(-.8deg);box-shadow:0 16px 30px -12px #e2701fdd,0 2px 0 #c9600f59,inset 0 1px 0 #fff9}
+.est:hover::after{border-color:#ffd0a8;transform:rotate(1deg)}
+.est:active{transform:translateY(0) scale(.98)}
+.est-i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+@media (prefers-reduced-motion:reduce){.est,.est::after{transition:none}}

@@ -193,6 +193,10 @@ function applyLang() {
     if (!('arAlt' in el.dataset)) el.dataset.arAlt = el.alt;
     el.alt = EN ? el.dataset.enAlt : el.dataset.arAlt;
   });
+  $$('[data-en-href]').forEach(el => {
+    if (!('arHref' in el.dataset)) el.dataset.arHref = el.getAttribute('href') || '';
+    el.setAttribute('href', EN ? el.dataset.enHref : el.dataset.arHref);
+  });
   const nm = $('#brand-name'); nm.textContent = EN ? 'Hassan Lasheen' : 'حسن لاشين'; splitName();
   $('#lang').textContent = EN ? 'ع' : 'EN';
   $('#lang').setAttribute('aria-label', EN ? 'التحويل للعربي' : 'Switch to English');
