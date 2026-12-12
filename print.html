@@ -41,6 +41,7 @@ dd { margin: 0; }
 .log b { font-family: 'IBM Plex Mono', monospace; font-weight: 400; color: var(--orange); margin-inline-end: 2mm; }
 .sheet:has(.thumbs) .proj-img { height: 100mm; }
 .proj-img { width: 100%; height: 126mm; object-fit: cover; border: .4mm solid var(--ink); display: block; margin-bottom: 4mm; background: var(--grey); }
+.proj-img.contain { object-fit: contain; background: #f4ecdc; }
 .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-bottom: 4mm; }
 .thumbs img { width: 100%; height: 18mm; object-fit: cover; border: .3mm solid var(--ink); }
 .en { font-family: 'IBM Plex Mono', monospace; font-size: 9pt; color: var(--blue); margin-bottom: 3mm; }
@@ -253,7 +254,7 @@ body.en-mode .tb > span { line-height: 1.25; }
       const subEn = [p.code, p.type_en].filter(Boolean).join(' · ');
       return `<section class="sheet">
         <h2 data-en="${esc(p.title_en)}">${esc(p.title_ar)}</h2><p class="en" data-en="${esc(subEn)}">${esc(subAr)}</p>
-        ${ph[0] ? `<img class="proj-img" src="${esc(ph[0])}" alt="${esc(p.title_ar)}" data-en-alt="${esc(p.title_en)}">` : ''}
+        ${(p.print_lead || ph[0]) ? `<img class="proj-img${p.print_lead ? ' contain' : ''}" src="${esc(p.print_lead || ph[0])}" alt="${esc(p.title_ar)}" data-en-alt="${esc(p.title_en)}">` : ''}
         ${ph.length > 1 ? `<div class="thumbs">${ph.slice(1, 5).map(s => `<img src="${esc(s)}" alt="">`).join('')}</div>` : ''}
         <div class="two"><p data-en="${esc(p.idea_en || p.summary_en || '')}">${esc(p.idea_ar || p.summary_ar)}</p><dl>${rows.map(r => `<dt data-en="${esc(r[3])}">${esc(r[0])}</dt><dd data-en="${esc(r[2] || r[1])}">${esc(r[1])}</dd>`).join('')}</dl></div>
         <footer class="tb"><span class="no">${String(i + 2).padStart(2, '0')}</span><span data-en="${esc(p.title_en)}">${esc(p.title_ar)}</span><span class="mono">${esc(p.number)}</span><span class="mono">A4</span></footer>
