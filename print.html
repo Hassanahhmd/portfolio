@@ -62,6 +62,18 @@ th { border-bottom: .4mm solid var(--ink); font-weight: 700; }
 .langsw button:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; }
 body { padding-top: 12mm; }
 @media print { html, body { background: none; } .sheet { margin: 0; box-shadow: none; } .note, .topbar { display: none; } body { padding-top: 0; } }
+/* Narrow screens: fit the sheet to the viewport instead of forcing a 794px A4 canvas sideways. Printing is unaffected. */
+@media screen and (max-width: 820px) {
+  .sheet { width: auto; max-width: calc(100% - 8mm); height: auto; min-height: 0; margin: 6mm auto; padding: 12mm 8mm 24mm; }
+  .proj-img { height: 62mm; }
+  .thumbs { grid-template-columns: repeat(2, 1fr); }
+  .two { grid-template-columns: 1fr; gap: 4mm; }
+  h2 { font-size: 17pt; }
+  p, .log li { font-size: 10.5pt; }
+  .contact li { font-size: 11pt; }
+  dl { grid-template-columns: 26mm 1fr; }
+  .note { display: none; }
+}
 
 /* English mode: Latin text face, display name in Anton, same grid */
 body.en-mode { font-family: 'IBM Plex Sans Arabic', sans-serif; }

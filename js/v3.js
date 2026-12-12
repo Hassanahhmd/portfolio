@@ -563,7 +563,7 @@ function buildProjects() {
     ].filter(x => x && x[1]);
     const points = (EN ? p.tools || [] : p.tags || []).slice(0, 4);
     const tags = [...(p.tools || []), ...(EN ? [] : p.tags || [])];
-    const loop = [...tags, ...tags, ...tags].map(x => `<span>${esc(x)}</span>`).join('');
+    const loop = [...tags.map(x => `<span>${esc(x)}</span>`), ...tags.map(x => `<span class="dup">${esc(x)}</span>`), ...tags.map(x => `<span class="dup">${esc(x)}</span>`)].join('');
     const r = p.media.renders || [];
     const shot = (src, k, cls = '') => `<div class="shot ${cls}" data-open="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(t('افتح ملف ', 'Open the file for ') + title)}"><img src="${esc(src)}" alt="${esc(t('رندر من مشروع ', 'Render from ') + title)}${k ? ' ' + (k + 1) : ''}" loading="lazy" decoding="async"></div>`;
     return `<article class="card" style="--c:${COLORS[i % COLORS.length]};top:calc(var(--top) + 96px + ${i * 16}px)" data-i="${i}">
