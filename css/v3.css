@@ -338,6 +338,10 @@ body.en .cp-panel{transform:translateX(110%)}
 .file-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:16px 0}
 .file-gal button{border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in}
 .file-gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.file-gal.has-plates{grid-template-columns:repeat(2,1fr)}
+.file-gal .gal-cap{display:block;font-size:.74em;line-height:1.6;color:#6b6656;padding:7px 2px 2px;text-align:start}
+.file-gal button.wide{grid-column:1/-1}
+.file-gal button.wide img{aspect-ratio:auto;object-fit:contain;background:#FBF8F2;padding:6px}
 .lb img{max-width:92vw;max-height:82vh;border-radius:8px;box-shadow:0 30px 80px #000a;transform:scale(.94);transition:transform .45s var(--spring)}
 .lb.on img{transform:none}
 .lb p{color:var(--paper);margin:10px 0 0;text-align:center}
