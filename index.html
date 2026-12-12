@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hassan Lasheen","alternateName":"حسن لاشين","jobTitle":"Architect and interior designer","email":"contact@hassanlasheen.net","telephone":"+201096978258","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"areaServed":[{"@type":"City","name":"Cairo"},{"@type":"City","name":"Riyadh"}],"url":"https://hassanlasheen.net/","sameAs":["https://www.linkedin.com/in/hassan-ahmed-architecture","https://www.behance.net/Hassan_ahhmd"]}</script>
 <link rel="preload" href="scenes/01-home-1280.webp" as="image" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" href="f/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="f/fonts.css">
-<link rel="stylesheet" href="css/v3.css?v=ux3">
+<link rel="stylesheet" href="css/v3.css?v=r2">
 </head>
 <body class="loading">
 <a class="skip" href="#spots" data-en="Skip to the scene">روح للمشهد على طول</a>
@@ -90,7 +90,7 @@
     </div>
     <h2 class="giant g2"><span data-en="Work">الشغل</span></h2>
     <button class="open-btn" id="open-board" type="button"><span data-en="Open the board">افتح اللوحة</span></button>
-    <p class="cue show"><span data-en="Scroll, or tap the bright sheet">اسحب، أو دوس على الورقة المنوّرة</span> <svg viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg></p>
+    <p class="cue show"><span data-en="Click the glowing sheet or &quot;Open the board&quot; to dive into the work">دوس على الورقة المنوّرة أو «افتح اللوحة» وادخل جوه الشغل</span> <svg viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg></p>
   </section>
 
   <!-- 3. ABOUT: the sketchbook -->
@@ -117,7 +117,7 @@
       <ol class="flags" id="flags" aria-label="محطات المشوار" data-en-aria="Journey stops"></ol>
     </div>
     <h2 class="giant g2 small"><span data-en="Journey">المشوار</span></h2>
-    <aside class="board paper" id="board" aria-live="polite"><p class="board-intro" data-en="Every flag is a stop. Tap one to read what happened there.">كل علَم محطة. دوس عليه تقرا اللي حصل فيها.</p></aside>
+    <aside class="board paper" id="board" aria-live="polite"><p class="board-intro" data-en="Click each orange flag to see what happened that year">دوس على كل علم برتقاني تشوف السنة دي حصل فيها إيه</p></aside>
   </section>
 
   <!-- 5. BEYOND: the material table -->
@@ -127,7 +127,7 @@
       <div class="prints" id="prints"></div>
     </div>
     <h2 class="giant g2 small"><span data-en="Materials">الخامات</span></h2>
-    <p class="cue show"><span data-en="Drag the prints, tap one to enlarge">حرّك الصور، ودوس على أي واحدة تكبر</span></p>
+    <p class="cue show"><span data-en="Drag the prints around, and click a material to see its name">اسحب الصور على الترابيزة، ودوس على أي خامة تعرف اسمها</span></p>
   </section>
 
   <!-- 6. CONTACT: the rooftop -->
@@ -135,6 +135,7 @@
     <div class="cam" id="contact-cam"><img loading="lazy" class="bg" data-scene-1280="scenes/07-contact-1280.webp" data-scene-1672="scenes/07-contact-1672.webp" decoding="async" width="1672" height="941" alt="رسمة: حسن ساند على سور سطح في القاهرة بعد المغرب، والنيل وبرج القاهرة والمآذن منوّرين، ولمبات متعلقة فوق السطح، وكوبايتين شاي وموبايل على ترابيزة صغيرة." data-en-alt="Painted scene: Hassan leaning on a Cairo rooftop wall at dusk, the Nile, the Cairo Tower and minarets lit up, string lights overhead, two glasses of tea and a phone on a small table.">
       <div class="bulbs" id="bulbs" aria-hidden="true"></div><div class="spots on" id="spots-contact"></div></div>
     <div class="contact paper reveal" data-collapsed="true">
+      <img class="contact-face" src="a/me/hassan.webp" alt="حسن لاشين" data-en-alt="Hassan Lasheen" width="640" height="800" loading="lazy" decoding="async">
       <button class="contact-handle" type="button" aria-expanded="false" aria-controls="contact-details"><span aria-hidden="true"></span><b data-en="Contact">كلمني</b></button>
       <div id="contact-details">
       <h2 class="t2" data-en="Contact">كلمني</h2>
@@ -152,7 +153,7 @@
       <p class="plain">contact@hassanlasheen.net · <span dir="ltr">+20 109 697 8258</span></p>
       </div>
     </div>
-    <footer class="foot" data-en="© 2026 Hassan Lasheen · Cairo">© 2026 حسن لاشين · القاهرة</footer>
+    <footer class="foot" data-en="© 2026 Hassan Lasheen · Cairo · Riyadh">© 2026 حسن لاشين · القاهرة والرياض</footer>
   </section>
 </main>
 
@@ -227,6 +228,6 @@
 <p class="cue" id="pan-cue"><span data-en="Drag sideways to look around">اسحب يمين وشمال تشوف المشهد كله</span></p>
 <div class="sr" id="live" aria-live="polite"></div>
 <noscript><p class="nojs">الموقع ده محتاج JavaScript. ممكن تكلمني على contact@hassanlasheen.net</p></noscript>
-<script src="js/v3.js?v=ux2"></script>
+<script src="js/v3.js?v=r2"></script>
 </body>
 </html>
