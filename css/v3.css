@@ -253,6 +253,7 @@ body.en .marq div{animation-name:marqL}
 .filters button{height:38px;padding:0 16px;border-radius:99px;border:1.5px solid var(--ink);background:none;font-weight:500}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.gcard-noimg{display:block;width:100%;aspect-ratio:4/3;background:var(--grey,#cfc7b4);border-radius:6px}
 .gcard{border:0;padding:0;background:var(--white);border-radius:14px;overflow:hidden;text-align:start;box-shadow:0 10px 24px -14px #0006;transition:transform .4s var(--spring),box-shadow .3s;cursor:none}
 .gcard:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 20px 34px -16px #0007}
 .gcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
