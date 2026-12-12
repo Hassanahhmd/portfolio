@@ -459,6 +459,7 @@ body.en .cp-panel{transform:translateX(110%)}
   .marq div{display:flex;animation:none;flex-wrap:wrap;white-space:normal;gap:8px 16px;transform:none;font-size:.82rem;width:100%;justify-content:flex-start}
   .marq div .dup{display:none}
   .marq div span::after{content:none;margin:0}
+  .pj-top{background:var(--paper)}
   .tabs{gap:6px}
   .tab{padding:0 12px;font-size:.74rem;max-width:52%}
   .tab.tab2{flex:0 0 auto;max-width:none;padding:0 12px}
