@@ -348,12 +348,16 @@ function camJob(now) {
     if (Math.abs(homeTarget - homeP) < 0.0008) homeP = homeTarget; else moving = true;
     homeUI();
   }
+  if (homePush !== homePushT) {
+    homePush += (homePushT - homePush) * 0.12;
+    if (Math.abs(homePushT - homePush) < 0.002) homePush = homePushT; else moving = true;
+  }
   activeCams.forEach(id => {
     const c = CAM[id], el = camEl[id]; if (!el) return;
     if (c.dur > 0) { const k = Math.min(1, (now - c.t0) / c.dur); c.s = c.from + (c.to - c.from) * c.ease(k); if (k < 1) moving = true; else c.dur = 0; }
     else c.s = c.to;
     let sc = c.s;
-    if (id === 'home') { const s = phone() ? TIGHT_S_P : TIGHT_S; sc *= (s - (s - 1.03) * easeOut(homeP)) / 1.03; }
+    if (id === 'home') { const s = phone() ? TIGHT_S_P : TIGHT_S; sc *= (s - (s - 1.03) * easeOut(homeP)) / 1.03; sc *= 1 + 0.12 * homePush; }
     sc = Math.min(1.15, sc);
     /* the drift follows the pointer only as far as the zoom leaves room, so the painting never
        slides off its own edge (R2-2) */
@@ -410,17 +414,22 @@ function buildSpots() {
 
 /* ---------- home camera: wheel/touch pulls back from the pen to the whole studio ---------- */
 let homeP = 1, homeTarget = 1, homeKey = '', homeScrolled = false;
+/* R3: the studio pushes in as the work list rises over it. 0 is the resting frame, 1 is fully pushed,
+   and the scroll is what moves it, so coming down from the header reads as one move. */
+let homePush = 0, homePushT = 0;
 function homeUI() {
   const hero = $('#s-home .hero');
   if (hero) hero.style.transform = `translate3d(0,${(-homeP * 20).toFixed(1)}px,0)`;
-  const done = true, key = done + '|' + (current === 'home');
+  const done = true, key = done + '|' + (current === 'home') + '|' + homeScrolled;
   if (key === homeKey) return;
   homeKey = key;
   if (!Hint.hover) Hint.scene();
   $('#spots').classList.toggle('on', done);
   $('#home-opts').classList.toggle('on', done && current === 'home');
-  $('#home-cue').classList.toggle('show', !done && current === 'home');
-  $('#spot-cue').classList.toggle('show', done && current === 'home');
+  /* R3: the scroll cue is back. It is the first thing the room asks for; once he has come back up from the
+     work, the room asks him to pick something instead. */
+  $('#home-cue').classList.toggle('show', !homeScrolled && current === 'home');
+  $('#spot-cue').classList.toggle('show', homeScrolled && current === 'home');
 }
 
 /* ---------- dust in the light: a few motes drifting through the current scene ---------- */
@@ -497,7 +506,9 @@ async function go(id, opts = {}) {
   to.classList.remove('title-off');
   current = id;
   to.hidden = false; to.removeAttribute('aria-hidden');
-  if (id === 'home') { if (opts.homeStart && !calm) homeTarget = homeP = 0; else homeTarget = homeP = 1; }
+  /* R3: the studio always rests at the wide frame. The tight start it used to open on is gone with the
+     intro pull-back, so coming home from a scene settles in one move instead of stopping zoomed in. */
+  if (id === 'home') { homeTarget = homeP = 1; homePushT = 0; }
   layout(id);
   if (id !== 'home' && id !== 'works') camEl[id].style.transformOrigin = '';
   activeCams.add(id);
@@ -540,7 +551,12 @@ async function go(id, opts = {}) {
 function setHash(id) { const h = hashOf(id); if (location.hash !== '#' + h) history.replaceState(null, '', '#' + h); }
 function step(dir) {
   if (busy) return;
-  if (current === 'home') { if (dir > 0) { homeScrolled = true; openProjects(); } return; }
+  if (current === 'home') {
+    /* R3: coming down from the header is one move now: the studio pushes in while the work list rises */
+    if (dir > 0) { homeScrolled = true; homePushT = 1; homeKey = ''; homeUI(); Tick.add(camJob); openProjects(); return; }
+    if (dir < 0) { homePushT = 0; Tick.add(camJob); }
+    return;
+  }
   if (current === 'works' && dir > 0) return dive();
   const i = SCENES.indexOf(current) + dir;
   if (i >= 0 && i < SCENES.length) go(SCENES[i]);
@@ -560,7 +576,22 @@ function scrollableInside(el, dy) {
 addEventListener('wheel', e => {
   if (overlayOpen()) return;
   if (scrollableInside(e.target, e.deltaY)) return;
-  if (current === 'home') { if (e.deltaY > 0) step(1); return; }
+  if (current === 'home') {
+    /* R3: the scroll drives the studio camera again, as it did before the framed mode was removed. Down
+       pushes the painting in and the work list comes up with it; up pulls the room back. */
+    const d = Math.max(-1, Math.min(1, e.deltaY / 200));
+    if (d > 0) {
+      homeScrolled = true;
+      homePushT = Math.min(1, homePushT + d);
+      homeKey = ''; homeUI(); Tick.add(camJob);
+      if (homePushT >= 1 && Date.now() > wheelLock) { wheelLock = Date.now() + 1100; openProjects(); }
+    } else if (d < 0 && homePushT > 0) {
+      homePushT = Math.max(0, homePushT + d);
+      Tick.add(camJob);
+    }
+    wheelAcc = 0;
+    return;
+  }
   wheelAcc += e.deltaY;
   if (Math.abs(wheelAcc) > 90 && Date.now() > wheelLock) { wheelLock = Date.now() + 1100; step(Math.sign(wheelAcc)); wheelAcc = 0; }
   clearTimeout(scrollableInside.t); scrollableInside.t = setTimeout(() => (wheelAcc = 0), 200);
@@ -631,6 +662,7 @@ function closeProjects(silent) {
   const p = $('#projects');
   p.classList.remove('on'); p.inert = true; document.body.classList.remove('pj-open');
   $('#world').inert = false; $('#rail').inert = false;
+  homePushT = 0; Tick.add(camJob);        // the studio settles back as the list goes
   wakeWorld();
   sceneEl(current).classList.remove('title-off');
   setTimeout(() => { if (!p.classList.contains('on')) p.hidden = true; }, 650);
@@ -1266,8 +1298,13 @@ async function start() {
   $('#shake').addEventListener('click', () => { swingAll(1.4); Sound.jingle(); });
   $('.brand').addEventListener('click', e => {
     e.preventDefault();
+    /* R3: his name always lands on the home page, from a scene, from the work list, from an open window,
+       and in both languages. */
+    if (overlayOpen()) closeWindows();
+    if ($('#projects').classList.contains('on')) closeProjects();
+    homeScrolled = false; homePushT = 0;
     if (current !== 'home') return go('home', { homeStart: true, pt: centre($('.brand-face')) });
-    if (!calm) { homeTarget = homeP = 0; homeKey = ''; homeUI(); Tick.add(camJob); }
+    homeTarget = homeP = 1; homeKey = ''; homeUI(); Tick.add(camJob);
   });
   $('#projects').addEventListener('scroll', () => Tick.add(stackJob), { passive: true });
   addEventListener('resize', () => { $$('.card').forEach(c => delete c.dataset.st); Tick.add(stackJob); });
