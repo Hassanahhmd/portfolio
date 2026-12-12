@@ -354,6 +354,24 @@ body.en .cp-panel{transform:translateX(110%)}
 .file-gal .gal-cap{display:block;font-size:.74em;line-height:1.6;color:#6b6656;padding:7px 2px 2px;text-align:start}
 .file-gal button.wide{grid-column:1/-1}
 .file-gal button.wide img{aspect-ratio:auto;object-fit:contain;background:#FBF8F2;padding:6px}
+/* real execution footage: the poster loads with the file, the clip only when someone presses play */
+.clip{margin:18px 0 22px;display:flex;flex-direction:column;align-items:center}
+.clip-frame{position:relative;width:min(320px,100%);border-radius:16px;overflow:hidden;background:#1d1a16;box-shadow:0 0 0 1px #1d1a161f,0 22px 44px -22px #0007}
+.clip-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#1d1a16}
+.clip-play{position:relative;display:block;width:100%;padding:0;border:0;background:#1d1a16;cursor:pointer;line-height:0}
+.clip-play img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.clip-disc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:#f4ecdcea;display:grid;place-items:center;box-shadow:0 10px 26px #00000059,inset 0 0 0 1px #1d1a1624;transition:transform .35s var(--spring),background .3s}
+.clip-play:hover .clip-disc,.clip-play:focus-visible .clip-disc{transform:translate(-50%,-50%) scale(1.07);background:var(--terra)}
+.clip-disc i{width:0;height:0;border-inline-start:17px solid var(--ink);border-block:10px solid transparent;margin-inline-start:4px}
+.clip-time{position:absolute;bottom:10px;inset-inline-end:10px;padding:3px 9px;border-radius:99px;background:#1d1a16bf;color:#fffaf0;font:700 .68rem var(--mono);letter-spacing:.06em}
+.clip-cap{display:flex;align-items:center;gap:12px;margin:12px 0 0;font:700 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.clip-tag{display:inline-flex;align-items:center;gap:8px}
+.clip-tag::before{content:"";width:0;height:0;border-inline-start:9px solid var(--terra);border-block:6px solid transparent}
+.clip-secs{opacity:.65;letter-spacing:.04em}
+.clip-note{margin:6px 0 0;max-width:44ch;text-align:center;font-size:.86rem;line-height:1.85;color:var(--ink2)}
+.clip-badge{position:absolute;top:10px;inset-inline-start:10px;width:30px;height:30px;border-radius:50%;background:#fffaf0e0;display:grid;place-items:center;box-shadow:0 6px 14px #0000004d;z-index:1;pointer-events:none}
+.clip-badge i{width:0;height:0;border-inline-start:10px solid var(--ink);border-block:6px solid transparent;margin-inline-start:2px}
+.gcard{position:relative}
 .lb img{max-width:92vw;max-height:82vh;border-radius:8px;box-shadow:0 30px 80px #000a;transform:scale(.94);transition:transform .45s var(--spring)}
 .lb.on img{transform:none}
 .lb p{color:var(--paper);margin:10px 0 0;text-align:center}
@@ -450,6 +468,9 @@ body.en .cp-panel{transform:translateX(110%)}
   :root{--top:62px}
   .cmp-imgs{aspect-ratio:1/1}
   .cmp-handle i{width:32px;height:32px;margin:-16px 0 0 -16px}
+  .clip{margin:14px 0 18px}
+  .clip-frame{width:min(300px,100%)}
+  .clip-note{font-size:.82rem}
   .brand-name{font-size:1rem}
   .compass-btn #where{display:none}
   .giant{font-size:clamp(2.6rem,13vw,4.4rem)}

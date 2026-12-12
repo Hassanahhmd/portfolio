@@ -43,7 +43,16 @@
      "a/retail-mivida/counter-detail.webp"
     ],
     "after": [],
-    "video": null
+    "video": {
+     "src": "a/retail-mivida/execution.mp4",
+     "poster": "a/retail-mivida/execution-poster.webp",
+     "seconds": 14,
+     "loop": true,
+     "label_ar": "من الموقع — تنفيذ فعلي",
+     "label_en": "On site — real execution",
+     "caption_ar": "لقطة حقيقية من المحل بعد التنفيذ، مش رندر: كل مساحة بلقطة واحدة، من الجدارية والمنضدة للصالة والشبكة الزجاجية، على مقطع واحد قصير بيلف على نفسه.",
+     "caption_en": "Real footage from the finished shop, not a render: one shot of each space, from the mural and the table through the lounge and the glass screen, cut into one short loop."
+    }
    },
    "captions_ar": [
     "تصور داخلي للمدخل. قوس حجري، ووحدة عرض منحنية تحت الجدارية، وإضاءة خطية على الحوائط.",

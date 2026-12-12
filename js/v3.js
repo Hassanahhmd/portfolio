@@ -618,7 +618,8 @@ function buildProjects() {
     const tags = [...(p.tools || []), ...(EN ? [] : p.tags || [])];
     const loop = [...tags.map(x => `<span>${esc(x)}</span>`), ...tags.map(x => `<span class="dup">${esc(x)}</span>`), ...tags.map(x => `<span class="dup">${esc(x)}</span>`)].join('');
     const r = p.media.renders || [];
-    const shot = (src, k, cls = '') => `<div class="shot ${cls}" data-open="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(t('افتح ملف ', 'Open the file for ') + title)}"><img src="${esc(src)}" alt="${esc(t('رندر من مشروع ', 'Render from ') + title)}${k ? ' ' + (k + 1) : ''}" loading="lazy" decoding="async"></div>`;
+    const hasVid = !!(p.media.video && p.media.video.src);
+    const shot = (src, k, cls = '') => `<div class="shot ${cls}" data-open="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(t('افتح ملف ', 'Open the file for ') + title)}"><img src="${esc(src)}" alt="${esc(t('رندر من مشروع ', 'Render from ') + title)}${k ? ' ' + (k + 1) : ''}" loading="lazy" decoding="async">${hasVid && !k ? `<span class="clip-badge" aria-hidden="true"><i></i></span>` : ''}</div>`;
     return `<article class="card" style="--c:${COLORS[i % COLORS.length]};top:calc(var(--top) + 96px + ${i * 16}px)" data-i="${i}">
       <div class="tabs"><span class="tab">${esc(p.number)} · ${esc(title)}</span><button type="button" class="tab tab2" data-all>${t('كل المشاريع', 'All projects')} <span aria-hidden="true">↗</span></button></div>
       <div class="sheetc">
@@ -636,7 +637,7 @@ function buildProjects() {
   }).join('') + `<p style="text-align:center;margin:0"><button class="tab-btn" type="button" id="to-about" style="margin:auto">${t('اللي بعده: الدفتر', 'Next: about me')}</button></p>`;
   const cats = ['all', ...new Set(projects.map(p => p.category))];
   $('#filters').innerHTML = cats.map((c, i) => `<button type="button" data-f="${c}" aria-pressed="${i === 0}">${esc(c === 'all' ? t('الكل', 'All') : t(CAT[c][0], CAT[c][1]))}</button>`).join('');
-  $('#grid').innerHTML = projects.map(p => `<button type="button" class="gcard" data-open="${esc(p.id)}" data-c="${esc(p.category)}">${p.media.renders[0] ? `<img src="${esc(p.media.renders[0])}" alt="" loading="lazy" decoding="async">` : `<span class="gcard-noimg" aria-hidden="true"><i>${esc(p.code || '')}</i></span>`}<b>${esc(EN ? p.title_en : p.title_ar)}</b><small>${esc(p.number)} · ${esc(t(CAT[p.category][0], CAT[p.category][1]))}</small></button>`).join('');
+  $('#grid').innerHTML = projects.map(p => `<button type="button" class="gcard" data-open="${esc(p.id)}" data-c="${esc(p.category)}">${p.media.renders[0] ? `<img src="${esc(p.media.renders[0])}" alt="" loading="lazy" decoding="async">` : `<span class="gcard-noimg" aria-hidden="true"><i>${esc(p.code || '')}</i></span>`}${p.media.video && p.media.video.src ? '<span class="clip-badge" aria-hidden="true"><i></i></span>' : ''}<b>${esc(EN ? p.title_en : p.title_ar)}</b><small>${esc(p.number)} · ${esc(t(CAT[p.category][0], CAT[p.category][1]))}</small></button>`).join('');
   watchShots();
 }
 // renders open like a curtain the first time they scroll into view
@@ -767,6 +768,26 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pano-stage')?.c
 
 /* ---------- project file + lightbox ---------- */
 let lastFocus = null;
+// real footage of the built project, if the data has any: a poster first, the player only when someone presses play
+function videoHTML(p) {
+  const v = p.media && p.media.video; if (!v || !v.src) return '';
+  const title = EN ? p.title_en : p.title_ar;
+  const label = (EN ? v.label_en : v.label_ar) || '';
+  const cap = (EN ? v.caption_en : v.caption_ar) || '';
+  const secs = v.seconds ? v.seconds + 's' : '';
+  const play = t('شغّل الفيديو', 'Play the video') + ': ' + title;
+  return `<figure class="clip">
+    <div class="clip-frame">
+      <button type="button" class="clip-play" data-clip="${esc(v.src)}"${v.loop ? ' data-loop="1"' : ''} aria-label="${esc(play)}">
+        ${v.poster ? `<img src="${esc(v.poster)}" alt="" width="540" height="960" loading="lazy" decoding="async">` : ''}
+        <span class="clip-disc" aria-hidden="true"><i></i></span>
+        ${secs ? `<span class="clip-time" dir="ltr">${esc(secs)}</span>` : ''}
+      </button>
+    </div>
+    ${label || secs ? `<figcaption class="clip-cap">${label ? `<span class="clip-tag">${esc(label)}</span>` : ''}${secs ? `<span class="clip-secs" dir="ltr">${esc(secs)}</span>` : ''}</figcaption>` : ''}
+    ${cap ? `<p class="clip-note">${esc(cap)}</p>` : ''}
+  </figure>`;
+}
 function openFile(id) {
   destroyPano();
   const p = projects.find(x => x.id === id); if (!p) return;
@@ -775,6 +796,7 @@ function openFile(id) {
   $('#file-body').innerHTML = `<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
     <h3 id="file-t">${esc(title)}</h3>
     <p>${esc(EN ? p.idea_en || p.summary_en : p.idea_ar || p.summary_ar)}</p>
+    ${videoHTML(p)}
     ${p.pano && p.pano.length ? panoHTML(p) : ''}
     ${p.sketch ? `<div class="cmp" dir="ltr">
       <div class="cmp-imgs"><img class="cmp-a" src="${esc(p.sketch)}" alt="${esc(t('رسمة قلم للمشروع: ', 'Pencil drawing of ') + title)}"><img class="cmp-b" src="${esc(p.media.renders[0])}" alt="${esc(t('رندر المشروع: ', 'Render of ') + title)}"><span class="cmp-handle" aria-hidden="true"><i></i></span></div>
@@ -786,6 +808,19 @@ function openFile(id) {
     ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" style="opacity:.72;font-size:.85em;margin:.5em 0 0">${esc(EN ? p.caption_en : p.caption_ar)}</p>` : ''}
     <p class="plain">${esc(t('العميل', 'Client'))}: ${esc(p.client)}${p.place ? ' · ' + esc(p.place) : ''}${p.status ? ' · ' + esc(p.status) : ''} · ${esc((p.tools || []).join(' · '))}</p>`;
   if (p.pano && p.pano.length) requestAnimationFrame(() => initPano(p.pano));
+  const clipBtn = $('#file .clip-play');
+  if (clipBtn) clipBtn.addEventListener('click', () => {
+    const clip = document.createElement('video');
+    clip.controls = true; clip.playsInline = true; clip.preload = 'auto';
+    if (clipBtn.dataset.loop) clip.loop = true;
+    clip.width = 540; clip.height = 960;
+    clip.setAttribute('aria-label', clipBtn.getAttribute('aria-label') || '');
+    const still = clipBtn.querySelector('img'); if (still) clip.poster = still.getAttribute('src');
+    const source = document.createElement('source'); source.src = clipBtn.dataset.clip; source.type = 'video/mp4';
+    clip.appendChild(source);
+    clipBtn.replaceWith(clip);
+    clip.play().catch(() => {});
+  });
   const cmpR = $('#file .cmp-r');
   if (cmpR) {
     const box = $('#file .cmp-imgs');
