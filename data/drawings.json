@@ -1,0 +1,89 @@
+{
+ "_how_to_add": "Each entry is one A4 sheet in the print portfolio, placed after the archive and before the contact page. file: image under a/drawings/. title_ar/title_en are the sheet heading, meta_ar/meta_en the line under it, note_ar/note_en the paragraph.",
+ "drawings": [
+  {
+   "id": "villa-giza-ground",
+   "file": "a/drawings/villa-giza-ground.webp",
+   "project_ar": "فيلا في الجيزة",
+   "project_en": "Villa in Giza",
+   "title_ar": "لوحة الدور الأرضي",
+   "title_en": "Ground Floor Plan",
+   "meta_ar": "A2 · مقياس 1:1 · 17/10/2024",
+   "meta_en": "A2 · scale 1:1 · 17/10/2024",
+   "note_ar": "لوحة تنفيذية للدور الأرضي: صالون مزدوج الارتفاع، سفرة، مطبخ، سلم حلزوني، ومدخل سيارات. الرسم بالكامل مع شبكة محاور وقياسات تنفيذية.",
+   "note_en": "Working drawing of the ground floor: double-height salon, dining, kitchen, spiral stair and car entry, fully dimensioned with a structural grid."
+  },
+  {
+   "id": "villa-giza-typical",
+   "file": "a/drawings/villa-giza-typical.webp",
+   "project_ar": "فيلا في الجيزة",
+   "project_en": "Villa in Giza",
+   "title_ar": "لوحة الدور المتكرر",
+   "title_en": "Typical Floor Plan",
+   "meta_ar": "A2 · مقياس 1:1 · 17/10/2024",
+   "meta_en": "A2 · scale 1:1 · 17/10/2024",
+   "note_ar": "الدور المتكرر بنفس شبكة المحاور، بغرف النوم والحمامات وتوزيع السلم.",
+   "note_en": "The typical floor on the same grid, with bedrooms, bathrooms and stair layout."
+  },
+  {
+   "id": "villa-giza-duplex",
+   "file": "a/drawings/villa-giza-duplex.webp",
+   "project_ar": "فيلا في الجيزة",
+   "project_en": "Villa in Giza",
+   "title_ar": "لوحة مستوى الدوبلكس",
+   "title_en": "Duplex Level Plan",
+   "meta_ar": "A2 · مقياس 1:1 · 17/10/2024",
+   "meta_en": "A2 · scale 1:1 · 17/10/2024",
+   "note_ar": "مستوى الدوبلكس ومنسوبه بالنسبة للدور الأرضي، مع فراغات المعيشة المفتوحة.",
+   "note_en": "The duplex level and its relationship to the ground floor, with open living spaces."
+  },
+  {
+   "id": "villa-giza-basement",
+   "file": "a/drawings/villa-giza-basement.webp",
+   "project_ar": "فيلا في الجيزة",
+   "project_en": "Villa in Giza",
+   "title_ar": "لوحة البيسمنت",
+   "title_en": "Basement Plan",
+   "meta_ar": "A2 · مقياس 1:1 · 17/10/2024",
+   "meta_en": "A2 · scale 1:1 · 17/10/2024",
+   "note_ar": "البيسمنت: غرفة كهرباء، مخزن، سلم، ومدخل مائل للسيارات.",
+   "note_en": "Basement: electrical room, storage, stair and the sloped car ramp."
+  },
+  {
+   "id": "mtamer-first-floor",
+   "file": "a/drawings/mtamer-first-floor.webp",
+   "project_ar": "ماونتن فيو",
+   "project_en": "Mountain View",
+   "title_ar": "لوحة الدور الأول",
+   "title_en": "First Floor Plan",
+   "meta_ar": "التجمع الأول · A2 · مقياس 1:150",
+   "meta_en": "First Settlement · A2 · scale 1:150",
+   "note_ar": "توزيع الدور الأول: ماستر بغرفة ملابس وحمام، غرفتين، مطبخ، ومعيشة على السلم مباشرة.",
+   "note_en": "First floor layout: master with dressing and bath, two bedrooms, kitchen and living off the stair."
+  },
+  {
+   "id": "cafz-furniture",
+   "file": "a/drawings/cafz-furniture.webp",
+   "project_ar": "كافيه — غرب القاهرة",
+   "project_en": "Café — West Cairo",
+   "title_ar": "لوحة الأثاث والمعدات",
+   "title_en": "Furniture & Equipment Plan",
+   "meta_ar": "زد بارك، الشيخ زايد · A3 · Concept Submission · أغسطس 2023",
+   "meta_en": "Zed Park, Sheikh Zayed · A3 · concept submission · August 2023",
+   "note_ar": "خطة الأثاث مع جدول معدات البار كامل: 24 بند من ماكينة الإسبريسو للثلاجات، وكل بند بمقاسه.",
+   "note_en": "Furniture plan with the full bar equipment legend: 24 items from espresso machine to fridges, each with its size."
+  },
+  {
+   "id": "cafz-circulation",
+   "file": "a/drawings/cafz-circulation.webp",
+   "project_ar": "كافيه — غرب القاهرة",
+   "project_en": "Café — West Cairo",
+   "title_ar": "لوحة مسارات الحركة",
+   "title_en": "Circulation Plan",
+   "meta_ar": "زد بارك، الشيخ زايد · A3 · Concept Submission · أغسطس 2023",
+   "meta_en": "Zed Park, Sheikh Zayed · A3 · concept submission · August 2023",
+   "note_ar": "خطة الحركة: مسار الزبون من المدخل للبار وللكاشير، ومسار الخدمة منفصل تمامًا عنه.",
+   "note_en": "Circulation plan: the customer path from entry to bar and cashier, with the service route kept separate."
+  }
+ ]
+}
