@@ -856,3 +856,30 @@ body:not(.fonts-ready) .hero{visibility:hidden}
   .cp-sound{padding-top:8px;font-size:.9rem}
   .cp-cta{height:46px;border-radius:15px;font-size:1.08rem}
 }
+
+/* ================= round three =================
+   1. The phone header is one calm row. The instruction bar was the thing that crowded the top of a 390px
+   screen: the header row, a full-width glass bar under it and the six scene pills read as three stacked
+   bands. On a phone the bar goes: what is left is the avatar, his name and the compass, and every scene
+   keeps its own one-line cue at the bottom (the home cue is back below). The bar stays on a desktop,
+   where there is room for it and the pointer can use it. */
+@media (max-width:760px){
+  .hint{display:none}
+  :root{--top:64px}                                  /* the header row alone, no bar hanging under it */
+  .brand{min-height:44px}                            /* his name is a link home: a 44px tap target */
+  /* the six scene pills stay - they are how a phone reaches the scenes - but a little smaller and softer,
+     so they sit under the header instead of competing with it */
+  .opt{height:34px;font-size:.7rem;box-shadow:0 4px 12px #00000030}
+  #s-home .cue{bottom:calc(56px + 8px + env(safe-area-inset-bottom,0px));font-size:.8rem;padding:6px 12px;width:max-content;max-width:calc(100vw - 28px)}
+}
+/* on a desktop the header bar already carries the same sentence, so the studio cue stays on phones */
+@media (min-width:761px){#s-home .cue{display:none}}
+
+/* 2. The work list rises over the studio instead of cutting in, so scrolling down from the header reads as
+   one move: the painting pushes in (js drives that) and the list comes up under the header. */
+.projects{transform:translate3d(0,26px,0);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility .6s}
+.projects.on{transform:none}
+@media (prefers-reduced-motion:reduce){.projects{transform:none;transition:none}}
+
+/* 3. the contact sheet portrait is a square head crop now, so it needs no vertical nudge */
+.contact-face{object-position:50% 50%}
