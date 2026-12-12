@@ -48,7 +48,9 @@ dd { margin: 0; }
 .dw img { display: block; margin: 0 auto; width: 100%; max-height: 196mm; object-fit: contain; background: #fff; border: .4mm solid var(--ink); }
 .sheet.drawing .two p { font-size: 10pt; }
 table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
-.sheet:has(#arch) th, .sheet:has(#arch) td { padding: .7mm 1.5mm; font-size: 9pt; }
+.sheet:has(#arch) th, .sheet:has(#arch) td { padding: .32mm 1.2mm; font-size: 7.4pt; line-height: 1.18; }
+.sheet:has(#arch) thead th { font-size: 7.8pt; }
+.sheet:has(#arch) h2 { margin-bottom: 2mm; }
 th, td { text-align: start; border-bottom: .3mm solid var(--grey); padding: 2mm 1.5mm; vertical-align: top; }
 th { border-bottom: .4mm solid var(--ink); font-weight: 700; }
 .contact li { font-size: 12pt; margin-bottom: 3mm; list-style: none; }
@@ -209,8 +211,13 @@ body.en-mode .tb > span { line-height: 1.25; }
 // Language switch: AR (default, as written) <-> EN. No reload; dir, fonts and copy change in place.
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const PLACE = { 'هايد بارك، ماونتن فيو': 'Hyde Park, Mountain View' };
-  const STATUS = { 'منفّذ وتسليم مفتاح': 'Completed · turnkey handover' };
+  const PLACE = { 'هايد بارك، ماونتن فيو': 'Hyde Park, Mountain View',
+    'ميفيدا، القاهرة الجديدة': 'Mivida, New Cairo', 'السادس من أكتوبر': '6th of October City',
+    'المنوات، الجيزة': 'Al Manawat, Giza', 'زد بارك، الشيخ زايد': 'Zed Park, Sheikh Zayed',
+    'مدينتي': 'Madinaty', 'الهرم، الجيزة': 'Haram, Giza', 'السعودية': 'Saudi Arabia' };
+  const STATUS = { 'منفّذ وتسليم مفتاح': 'Completed · turnkey handover',
+    'منفّذ': 'Built', 'منفّذ وتسليم': 'Built · handover', 'كونسبت': 'Concept',
+    'كونسبت وتوزيع': 'Concept layout', 'لوحات تنفيذية': 'Execution drawings' };
   const LABELS = {
     ar: { type: 'النوع', place: 'المكان', year: 'السنة', status: 'الحالة', client: 'العميل', tools: 'الأدوات' },
     en: { type: 'Type', place: 'Location', year: 'Year', status: 'Status', client: 'Client', tools: 'Tools' }
@@ -228,8 +235,9 @@ body.en-mode .tb > span { line-height: 1.25; }
 
   function renderProjects() {
     if (!DATA) return;
-    const all = DATA.projects, feat = all.slice();
+    const all = DATA.projects;
     const photos = p => { const m = p.media || {}; return [].concat(m.after || [], m.renders || [], m.drawings || []); };
+    const feat = all.filter(p => photos(p).length);   // a page per project that has images; every project still appears in the archive table
     document.getElementById('projects').outerHTML = feat.map((p, i) => {
       const ph = photos(p);
       const A = LABELS.ar, E = LABELS.en;
