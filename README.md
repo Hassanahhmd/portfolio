@@ -1,5 +1,24 @@
 # حسن لاشين · ملف أعمال في مشاهد مرسومة
 
+## How to fill a project (اقرا ده قبل ما تضيف بيانات مشروع)
+
+Every project line on the site comes from `data/projects.json`, and every one of those lines is hidden while it is empty. Nothing on the site invents a number, a duration, a client result or a problem.
+
+`data/projects-todo.csv` is the template for the 39 projects. It has one row per project id and these columns:
+
+| column | line on the site |
+| --- | --- |
+| `built` | `yes` shows the built badge, `no` shows the design badge |
+| `area_m2` | Area, shown as `… m²` |
+| `duration_months` | Duration, shown as `… months` |
+| `problem_ar` / `problem_en` | "The brief" |
+| `decision_ar` / `decision_en` | "Design decisions" (one line) |
+| `result_ar` / `result_en` | "Result" |
+
+How to fill it: write the value in the Arabic column and, if you want the English version of the site to say it too, in the English column. Leave a cell empty if you do not have that fact; an empty cell means the line does not appear at all. When a row is filled, copy its values into the matching project in `data/projects.json` under the same key names (`area_m2`, `duration_months`, `problem_ar`, `problem_en`, `decision_ar`, `decision_en`, `result_ar`, `result_en`, `built`), and the card and the project window pick them up with no other change.
+
+طريقة الاستخدام: اكتب المعلومة في العمود العربي، ولو عايز النسخة الإنجليزية تقولها كمان اكتبها في العمود الإنجليزي. سيب الخانة فاضية لو مش عندك المعلومة، والخانة الفاضية معناها إن السطر مش هيظهر خالص. لما تخلص صف، انقل قيمه للمشروع بتاعه في `data/projects.json` بنفس أسماء الأعمدة.
+
 A static portfolio in plain HTML, CSS and JavaScript. No build step, no libraries, no tracking.
 Six full-screen painted scenes, one per part of the site, with clickable spots placed on the real objects in each painting:
 
