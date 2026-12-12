@@ -592,8 +592,22 @@ function watchShots() {
   const items = $$('#projects .shot, #projects .gcard');
   if (calm || !('IntersectionObserver' in window)) { items.forEach(n => n.classList.add('seen')); return; }
   shotIO?.disconnect();
-  shotIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); shotIO.unobserve(e.target); } }), { root: $('#projects'), threshold: 0.12 });
+  shotIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); shotIO.unobserve(e.target); } }), { root: $('#projects'), threshold: 0.12, rootMargin: '0px 0px 10% 0px' });
   items.forEach(n => shotIO.observe(n));
+  revealInView();                                    // safety net: anything already on screen shows even if the observer stays quiet
+  if (!revealInView.bound) {
+    revealInView.bound = 1;
+    const pj = $('#projects');
+    pj.addEventListener('scroll', () => { if (!revealInView.raf) revealInView.raf = requestAnimationFrame(() => { revealInView.raf = 0; revealInView(); }); }, { passive: true });
+  }
+}
+function revealInView() {
+  const pj = $('#projects'); if (!pj) return;
+  const box = pj.getBoundingClientRect();
+  $$('#projects .shot:not(.seen), #projects .gcard:not(.seen)').forEach(n => {
+    const r = n.getBoundingClientRect();
+    if (r.top < box.bottom + 80 && r.bottom > box.top - 80) n.classList.add('seen');
+  });
 }
 function stackJob() {
   const pj = $('#projects');
