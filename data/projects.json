@@ -1538,17 +1538,17 @@
    "sketch": null
   },
   {
-   "id": "manawat-villa",
+   "id": "villa-giza",
    "number": "035",
    "featured": false,
    "code": "V.I.L.L.A",
-   "title_ar": "فيلا سكنية — المنوات، الجيزة",
-   "title_en": "Residential Villa, Al Manawat, Giza",
+   "title_ar": "فيلا سكنية — الجيزة",
+   "title_en": "Residential Villa, Giza",
    "category": "architectural",
    "type": "معماري",
    "type_en": "Architecture",
-   "place": "المنوات، الجيزة",
-   "place_en": "Al Manawat, Giza",
+   "place": "الجيزة",
+   "place_en": "Giza",
    "year": "2024",
    "area_m2": null,
    "duration": null,
@@ -1570,9 +1570,9 @@
     "before": [],
     "drawings": [],
     "renders": [
-     "a/manawat-villa/2.webp",
-     "a/manawat-villa/1.webp",
-     "a/manawat-villa/3.webp"
+     "a/villa-giza/2.webp",
+     "a/villa-giza/1.webp",
+     "a/villa-giza/3.webp"
     ],
     "after": [],
     "video": null
@@ -1585,7 +1585,7 @@
     "Working Drawings"
    ],
    "code_note": null,
-   "source": "Drive: Manawat Villa folder (Final Exterior renders, 26 typical/dublex drawings, electrical set) + the four published execution sheets",
+   "source": "Drive: villa drawings and Final Exterior renders (26 typical/dublex sheets, electrical set) + the four published execution sheets",
    "sketch": null
   },
   {
