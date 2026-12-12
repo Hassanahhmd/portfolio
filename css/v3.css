@@ -453,6 +453,7 @@ body.en .cp-panel{transform:translateX(110%)}
   .open-btn{inset-inline:12px;bottom:84px;text-align:center}
   .sheetc{min-height:auto}
   .chead,.cgrid,.cgrid.three{grid-template-columns:1fr;padding:16px;gap:16px}
+  .card{position:relative;top:auto!important;margin-bottom:4vh}
   .shot{min-height:200px;cursor:pointer}
   .tab{padding:0 16px;font-size:.78rem}
   .rail{display:none}
