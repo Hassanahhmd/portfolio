@@ -1428,9 +1428,10 @@
     "before": [],
     "drawings": [],
     "renders": [
-     "a/retail-mivida/1.webp",
+     "a/retail-mivida/0.webp",
      "a/retail-mivida/2.webp",
-     "a/retail-mivida/3.webp"
+     "a/retail-mivida/3.webp",
+     "a/retail-mivida/1.webp"
     ],
     "after": [],
     "video": null
@@ -1480,6 +1481,7 @@
     "before": [],
     "drawings": [],
     "renders": [
+     "a/qabbani-factories/2.webp",
      "a/qabbani-factories/1.webp"
     ],
     "after": [],
@@ -1494,7 +1496,9 @@
    "code_note": null,
    "source": "CV, Selected Projects (Two Industrial Factories, October — Qabbani Company)",
    "sketch": null,
-   "print_lead": "a/qabbani-factories/print-lead.webp"
+   "print_lead": "a/qabbani-factories/print-lead.webp",
+   "caption_ar": "تصور صناعي عام — لم يصل رسم أو صورة للمبنى، فالتصور يوضح نوع المبنى فقط.",
+   "caption_en": "Concept industrial visualisation: no drawing or photograph of the building was supplied, so this shows only the building type."
   },
   {
    "id": "arabia-aluminium",
@@ -1581,9 +1585,9 @@
     "before": [],
     "drawings": [],
     "renders": [
-     "a/villa-giza/2.webp",
      "a/villa-giza/1.webp",
-     "a/villa-giza/3.webp"
+     "a/villa-giza/3.webp",
+     "a/villa-giza/2.webp"
     ],
     "after": [],
     "video": null
@@ -1632,6 +1636,7 @@
     "before": [],
     "drawings": [],
     "renders": [
+     "a/cafe-zed/3.webp",
      "a/cafe-zed/1.webp",
      "a/cafe-zed/2.webp"
     ],
@@ -1646,7 +1651,10 @@
    ],
    "code_note": null,
    "source": "Published execution sheets D-07/D-08 (Café — West Cairo, Zed Park)",
-   "sketch": null
+   "sketch": null,
+   "print_lead": "a/cafe-zed/print-lead.webp",
+   "caption_ar": "تصور داخلي مستخرج من لوحة الأثاث والتوزيع — نفس المسقط ونفس التوزيع.",
+   "caption_en": "Interior visualisation derived from the furniture and layout sheet: same plan, same layout."
   },
   {
    "id": "madinaty-apartment",
@@ -1781,11 +1789,11 @@
     "before": [],
     "drawings": [],
     "renders": [
+     "a/saudi-detox-center/5.webp",
      "a/saudi-detox-center/1.webp",
      "a/saudi-detox-center/2.webp",
      "a/saudi-detox-center/3.webp",
-     "a/saudi-detox-center/4.webp",
-     "a/saudi-detox-center/5.webp"
+     "a/saudi-detox-center/4.webp"
     ],
     "after": [],
     "video": null
