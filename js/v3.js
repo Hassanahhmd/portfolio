@@ -14,7 +14,9 @@ const SCENES = ['home', 'works', 'about', 'journey', 'beyond', 'contact'];
 const IMG_RATIO = 2560 / 1440;
 // where each painting stays centred when the screen crops it (phones pan from here)
 const FOCAL = { home: 0.78, works: 0.72, about: 0.66, journey: 0.3, beyond: 0.5, contact: 0.66 };
-const HAND = { x: 65.8, y: 64.5 };      // Hassan's pen hand: the home camera starts here
+const FACE = { x: 74.5, y: 43 };        // Hassan's face in the home painting: the camera zooms around it
+const TIGHT = { x: 0.66, y: 0.42 };     // where the face sits on screen at the tightest framing
+const TIGHT_S = 2.2;                    // the tightest zoom on a desktop
 const SHEET_C = { x: 69.1, y: 45.6 };   // centre of the blank sheet on the drawing board
 const HOTSPOTS = {
   home: [
@@ -222,7 +224,17 @@ function layout(scene) {
     const out = l < -10 || l > g.W + 10 || t2 < 0 || t2 > g.H;
     n.classList.toggle('off', out && !n.dataset.w);
   });
-  if (scene === 'home') { const h = phone() ? { x: 69, y: 45 } : { x: 67, y: 48 }; const [hx, hy] = toPx(g, h.x, h.y); $('#home-cam').style.transformOrigin = `${hx}px ${hy}px`; }
+  if (scene === 'home') {
+    if (phone()) { const [hx, hy] = toPx(g, 69, 45); $('#home-cam').style.transformOrigin = `${hx}px ${hy}px`; }
+    else {
+      /* the zoom pivots around his face, and the pivot is chosen so that at the tightest zoom the face
+         lands on TIGHT, whatever the screen shape. Pulling back then settles it where the painting has it. */
+      const [fx, fy] = toPx(g, FACE.x, FACE.y);
+      const ox = (TIGHT_S * fx - g.W * TIGHT.x) / (TIGHT_S - 1);
+      const oy = (TIGHT_S * fy - g.H * TIGHT.y) / (TIGHT_S - 1);
+      $('#home-cam').style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+    }
+  }
   if (scene === 'works') { const [sx, sy] = toPx(g, SHEET_C.x, SHEET_C.y); $('#works-cam').style.transformOrigin = `${sx}px ${sy}px`; }
   if (scene === 'journey') drawTrail(g);
 }
@@ -303,7 +315,7 @@ function camJob(now) {
     if (c.dur > 0) { const k = Math.min(1, (now - c.t0) / c.dur); c.s = c.from + (c.to - c.from) * c.ease(k); if (k < 1) moving = true; else c.dur = 0; }
     else c.s = c.to;
     let sc = c.s;
-    if (id === 'home') sc *= (phone() ? (1.18 - 0.15 * easeOut(homeP)) : (2.2 - 1.17 * easeOut(homeP))) / 1.03;
+    if (id === 'home') sc *= (phone() ? (1.18 - 0.15 * easeOut(homeP)) : (TIGHT_S - (TIGHT_S - 1.03) * easeOut(homeP))) / 1.03;
     el.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${sc.toFixed(4)})`;
   });
   return moving;
@@ -473,8 +485,9 @@ function setHash(h) { if (location.hash !== '#' + h) history.replaceState(null, 
 function step(dir) {
   if (busy) return;
   if (current === 'home') {
-    if (dir > 0 && homeTarget < 1) { homeTarget = Math.min(1, homeTarget + 0.34); Tick.add(camJob); return; }
-    if (dir < 0 && homeTarget > 0 && !calm) { homeTarget = Math.max(0, homeTarget - 0.34); Tick.add(camJob); return; }
+    /* one gesture covers the whole range: tight frame to full room, or back */
+    if (dir > 0 && homeTarget < 1) { homeTarget = 1; Tick.add(camJob); return; }
+    if (dir < 0 && homeTarget > 0 && !calm) { homeTarget = 0; Tick.add(camJob); return; }
     if (dir > 0) go('works');
     return;
   }
@@ -484,7 +497,7 @@ function step(dir) {
 }
 
 /* wheel, keys, swipe */
-let wheelAcc = 0, wheelLock = 0;
+let wheelAcc = 0, wheelLock = 0, homeLastWheel = 0;
 function scrollableInside(el, dy) {
   for (; el && el !== document.body; el = el.parentElement) {
     if (el.scrollHeight > el.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) {
@@ -498,9 +511,13 @@ addEventListener('wheel', e => {
   if (overlayOpen()) return;
   if (scrollableInside(e.target, e.deltaY)) return;
   if (current === 'home' && !calm) {
-    homeTarget = Math.min(1, Math.max(0, homeTarget + e.deltaY / 900)); Tick.add(camJob);
-    if (homeTarget >= 1 && e.deltaY > 0 && homeP > 0.98) { wheelAcc += e.deltaY; if (wheelAcc > 260 && Date.now() > wheelLock) { wheelAcc = 0; wheelLock = Date.now() + 1200; go('works'); } }
-    else wheelAcc = 0;
+    /* one gesture is the whole move: no piling up small steps. A fresh gesture (not the tail of the
+       previous one) after the camera has landed is what carries on to the work scene. */
+    const now = Date.now(), fresh = now - homeLastWheel > 320; homeLastWheel = now;
+    if (homeTarget < 1) { if (e.deltaY > 0) { homeTarget = 1; Tick.add(camJob); } return; }
+    if (homeP < 0.98) return;
+    if (e.deltaY < 0) { homeTarget = 0; Tick.add(camJob); return; }
+    if (fresh && e.deltaY > 0 && now > wheelLock) { wheelLock = now + 1200; go('works'); }
     return;
   }
   wheelAcc += e.deltaY;
