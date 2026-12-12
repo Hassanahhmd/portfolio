@@ -14,6 +14,8 @@ const SCENES = ['home', 'works', 'about', 'journey', 'beyond', 'contact'];
 const IMG_RATIO = 2560 / 1440;
 // where each painting stays centred when the screen crops it (phones pan from here)
 const FOCAL = { home: 0.78, works: 0.72, about: 0.66, journey: 0.3, beyond: 0.5, contact: 0.66 };
+// R2-2: on a phone the painting is cropped hard, so each scene keeps the slice that holds its objects.
+const FOCAL_P = { home: 0.78, works: 0.72, about: 0.59, journey: 0.0, beyond: 0.53, contact: 1.0 };
 const FACE = { x: 74.5, y: 43 };        // Hassan's face in the home painting: the camera zooms around it
 const TIGHT = { x: 0.66, y: 0.42 };     // where the face sits on screen at the tightest framing (desktop)
 const TIGHT_P = { x: 0.60, y: 0.40 };   // same, on a phone
@@ -178,6 +180,7 @@ function splitName() {
   n.closest('.brand').setAttribute('aria-label', txt);
   const parts = EN ? [...txt] : txt.split(/(\s+)/).filter(Boolean);   // Arabic letters join, so Arabic moves word by word
   n.innerHTML = parts.map((ch, i) => `<span class="l" aria-hidden="true" style="--i:${i * (EN ? 1 : 3)}">${/^\s+$/.test(ch) ? '&nbsp;' : esc(ch)}</span>`).join('');
+  n.setAttribute('aria-hidden', 'true');   // R2-7: read the name once from the link, never letter by letter
 }
 
 /* ---------- language ---------- */
@@ -213,68 +216,54 @@ function applyLang() {
   splitGiant();
   buildSpots(); buildFlags(); buildRing(); buildNav(); buildHeroCards(); if ($('#stack').children.length) buildProjects(); buildPrints(); buildRail();
   $('#where').textContent = nameOf(document.body.classList.contains('pj-open') ? 'work' : current);
+  syncCompassName();
   if (activeStop !== null) renderStop(activeStop);
   Sound.set(Sound.on);
   Hint.cur = ''; Hint.scene();
 }
 
 /* ---------- painting geometry: map % of the painting to pixels, as object-fit: cover shows it ---------- */
-let framedScene = null;
-const pan = {}; SCENES.forEach(k => (pan[k] = FOCAL[k]));
+const pan = {}; SCENES.forEach(k => (pan[k] = null));   // null = the scene's own focal point, see panOf()
+const panOf = scene => pan[scene] ?? (phone() ? (FOCAL_P[scene] ?? FOCAL[scene]) : FOCAL[scene]);
 function geo(scene) {
+  /* R2-2: every painting covers the whole viewport, at every screen shape. No framed, letterboxed mode:
+     the scene is the screen, so nothing is ever shown inside a dark border and no object sits outside the paint. */
   const el = sceneEl(scene), W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
-  if (scene === framedScene && !phone()) {
-    const top = $('.top').offsetHeight + (phone() ? 60 : 10);
-    const bottom = phone() ? 88 : 28;
-    const room = Math.max(100, H - top - bottom);
-    const dw = Math.min(W, room * IMG_RATIO), dh = dw / IMG_RATIO;
-    return { W, H, dw, dh, ox:(W-dw)/2, oy:top+(room-dh)/2, fx:.5, fy:.5, framed:true };
-  }
   let dw, dh; if (W / H > IMG_RATIO) { dw = W; dh = W / IMG_RATIO; } else { dh = H; dw = H * IMG_RATIO; }
-  const fx = W / H > IMG_RATIO ? 0.5 : pan[scene];
+  const fx = W / H > IMG_RATIO ? 0.5 : panOf(scene);
   const fy = W / H > IMG_RATIO ? 0.5 : 0.5;
-  return { W, H, dw, dh, ox: (W - dw) * fx, oy: (H - dh) * fy, fx, fy, framed: scene === framedScene };
+  return { W, H, dw, dh, ox: (W - dw) * fx, oy: (H - dh) * fy, fx, fy };
 }
 const toPx = (g, x, y) => [g.ox + (x / 100) * g.dw, g.oy + (y / 100) * g.dh];
 function layout(scene) {
   const el = sceneEl(scene); if (!el) return;
   const g = geo(scene);
   const bg = $('.bg', el);
-  el.classList.toggle('framed', !!g.framed);
-  if (bg) {
-    bg.style.objectPosition = `${g.fx * 100}% ${g.fy * 100}%`;
-    [bg.style.left,bg.style.top,bg.style.width,bg.style.height] = (g.framed && !phone()) ? [g.ox,g.oy,g.dw,g.dh].map(v => v+'px') : ['', '', '', ''];
-  }
+  if (bg) bg.style.objectPosition = `${g.fx * 100}% ${g.fy * 100}%`;
   $$('[data-x]', el).forEach(n => {
     if ('deskOnly' in n.dataset && phone()) { n.style.left = n.style.top = n.style.width = n.style.height = ''; n.classList.remove('off'); return; }
     let [l, t2] = toPx(g, +n.dataset.x, +n.dataset.y);
-    if (g.framed && phone() && n.classList.contains('flag')) {
-      const i = [...n.parentNode.children].indexOf(n);
-      l = 28 + i * (g.W - 56) / (STOPS.length - 1);
-      t2 = Math.round(g.H * .68);
-    }
     n.style.left = l.toFixed(1) + 'px'; n.style.top = t2.toFixed(1) + 'px';
     if (n.dataset.w) { n.style.width = (+n.dataset.w / 100 * g.dw).toFixed(1) + 'px'; n.style.height = (+n.dataset.h / 100 * g.dh).toFixed(1) + 'px'; }
-    if (g.framed && n.classList.contains('print')) {
-      const i = [...n.parentNode.children].indexOf(n);
-      if (phone()) { l = 39 + i % 3 * (g.W - 78) / 2; t2 = g.H - 166 + Math.floor(i / 3) * 61; }
-      else { l = g.W * (.20 + i * .12); t2 = g.oy + g.dh - 36; }
-      n.style.left = l+'px'; n.style.top = t2+'px';
-    }
-    if (g.framed && phone() && n.matches('#spots-beyond .spot')) { const i = [...n.parentNode.children].indexOf(n); l = 42 + i % 4 * (g.W - 84) / 3; t2 = Math.round(g.H * .47) + Math.floor(i / 4) * 60; n.style.left = l+'px'; n.style.top = t2+'px'; }
     const out = l < -10 || l > g.W + 10 || t2 < 0 || t2 > g.H;
     n.classList.toggle('off', out && !n.dataset.w);
   });
+  /* the zoom pivot has to sit inside the screen, or scaling about it pulls one edge of the painting
+     inwards and leaves a dark band (R2-2). Kept inside, the painting always covers. */
+  const pivot = (id, ox, oy) => {
+    if (!camEl[id] || !CAM[id]) return;
+    const px = Math.min(Math.max(ox, 0), g.W), py = Math.min(Math.max(oy, 0), g.H);
+    camEl[id].style.transformOrigin = `${px.toFixed(1)}px ${py.toFixed(1)}px`;
+    CAM[id].ox = px; CAM[id].oy = py;
+  };
   if (scene === 'home') {
     /* the zoom pivots around his face, and the pivot is chosen so that at the tightest zoom the face
        lands on TIGHT, whatever the screen shape. Pulling back then settles it where the painting has it. */
     const p = phone(), T = p ? TIGHT_P : TIGHT, S = p ? TIGHT_S_P : TIGHT_S;
     const [fx, fy] = toPx(g, FACE.x, FACE.y);
-    const ox = (S * fx - g.W * T.x) / (S - 1);
-    const oy = (S * fy - g.H * T.y) / (S - 1);
-    $('#home-cam').style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+    pivot('home', (S * fx - g.W * T.x) / (S - 1), (S * fy - g.H * T.y) / (S - 1));
   }
-  if (scene === 'works') { const [sx, sy] = toPx(g, SHEET_C.x, SHEET_C.y); $('#works-cam').style.transformOrigin = `${sx}px ${sy}px`; }
+  if (scene === 'works') { const [sx, sy] = toPx(g, SHEET_C.x, SHEET_C.y); pivot('works', sx, sy); }
   if (scene === 'journey') drawTrail(g);
 }
 const layoutAll = () => SCENES.forEach(layout);
@@ -288,7 +277,7 @@ addEventListener('resize', () => { clearTimeout(layoutAll.t); layoutAll.t = setT
   const reset = () => { sx = sy = null; axis = null; moved = false; };
   addEventListener('touchstart', e => {
     if (!phone() || overlayOpen() || e.touches.length > 1 || e.target.closest('.print,.paper,.page,.board,button,a,input,.pano')) { reset(); return; }
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY; start = pan[current]; axis = null; moved = false;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; start = panOf(current); axis = null; moved = false;
   }, { passive: true });
   addEventListener('touchmove', e => {
     if (sx == null) return;
@@ -359,15 +348,20 @@ function camJob(now) {
     if (Math.abs(homeTarget - homeP) < 0.0008) homeP = homeTarget; else moving = true;
     homeUI();
   }
-  const tx = (-lx * 22).toFixed(2), ty = (-ly * 14).toFixed(2);
   activeCams.forEach(id => {
     const c = CAM[id], el = camEl[id]; if (!el) return;
     if (c.dur > 0) { const k = Math.min(1, (now - c.t0) / c.dur); c.s = c.from + (c.to - c.from) * c.ease(k); if (k < 1) moving = true; else c.dur = 0; }
     else c.s = c.to;
     let sc = c.s;
-    if (id === framedScene) { el.style.transform = 'none'; return; }
     if (id === 'home') { const s = phone() ? TIGHT_S_P : TIGHT_S; sc *= (s - (s - 1.03) * easeOut(homeP)) / 1.03; }
-    el.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${Math.min(1.15, sc).toFixed(4)})`;
+    sc = Math.min(1.15, sc);
+    /* the drift follows the pointer only as far as the zoom leaves room, so the painting never
+       slides off its own edge (R2-2) */
+    const W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
+    const ox = c.ox ?? W / 2, oy = c.oy ?? H / 2;
+    const tx = Math.min(ox * (sc - 1), Math.max(-(W - ox) * (sc - 1), -lx * 22));
+    const ty = Math.min(oy * (sc - 1), Math.max(-(H - oy) * (sc - 1), -ly * 14));
+    el.style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
   });
   return moving;
 }
@@ -380,7 +374,8 @@ function makeSpot(box, h, onClick) {
   if (h.href) { b.href = h.href; if (/^https?:/.test(h.href)) { b.target = '_blank'; b.rel = 'noopener'; } } else b.type = 'button';
   b.className = 'spot'; b.dataset.x = h.x; b.dataset.y = h.y; b.style.setProperty('--i', box.children.length);
 
-  b.innerHTML = `<span class="dot"></span><span class="lab">${esc(t(h.ar, h.en))}</span>`;
+  b.setAttribute('aria-label', t(h.ar, h.en));   // R2-7: the name is there from the first load
+  b.innerHTML = `<span class="dot"></span><span class="lab" aria-hidden="true">${esc(t(h.ar, h.en))}</span>`;
   if (onClick) b.addEventListener('click', onClick);
   box.appendChild(b);
   return b;
@@ -406,6 +401,7 @@ function buildSpots() {
   const bx = $('#spots-beyond'); bx.innerHTML = '';
   ordered(HOTSPOTS.beyond).forEach((h, i) => makeSpot(bx, h, e => { Sound.blip(300 + i * 90, 0.15, 'triangle'); live(t(h.ar, h.en)); e.currentTarget.classList.toggle('pin'); }));
   $$('#spots-beyond .spot').forEach(n => n.classList.add('mat'));
+  bx.classList.add('labels');   // R2-7: the materials name themselves without waiting for a tap
   const cx = $('#spots-contact'); cx.innerHTML = '';
   ordered(HOTSPOTS.contact).forEach(h => makeSpot(cx, { ...h, href: h.to === 'wa' ? $('.quick-wa').href : $('.contact-email').href }));
   const bl = $('#bulbs'); bl.innerHTML = BULBS.map(([x, y], i) => `<span class="bulb" data-x="${x}" data-y="${y}" style="animation-delay:${(i * 0.37) % 3.6}s"></span>`).join('');
@@ -487,15 +483,14 @@ function ensureScene(id) {
 async function go(id, opts = {}) {
   if (id === 'work') return openProjects();
   if (!SCENES.includes(id)) id = 'home';
+  if (!opts.keepWindows) closeWindows();
   ensureScene(id);
   if ($('#projects').classList.contains('on')) closeProjects(true);
-  if (opts.framed) { framedScene = id; if (phone()) pan[id] = ({works:.72,about:.59,journey:.28,beyond:.53,contact:.98})[id] ?? FOCAL[id]; }
   if (id === current) { layout(id); if (!opts.noHash) setHash(id); return; }
   if (busy) return;
   busy = true;
   await Promise.race([ensureScene(id), new Promise(resolve => setTimeout(resolve, 65))]);
   const prev = current, from = sceneEl(prev), to = sceneEl(id);
-  if (!opts.framed) framedScene = null;
   const instant = calm || opts.instant;
   const pt = opts.pt || { x: innerWidth / 2, y: innerHeight * 0.55 };
   from.classList.add('title-off');
@@ -515,6 +510,7 @@ async function go(id, opts = {}) {
     Sound.whoosh();
 
     camEl[prev].style.transformOrigin = `${pt.x.toFixed(0)}px ${pt.y.toFixed(0)}px`;
+    CAM[prev].ox = pt.x; CAM[prev].oy = pt.y;
     zoom(prev, 1.08, 600, easeInOut);
     zoom(id, 1.03, 600, easeOut, 1.08);
     from.classList.add('leaving'); to.classList.add('entering');
@@ -531,7 +527,7 @@ async function go(id, opts = {}) {
   }
   Dust.move();
 
-  $('#where').textContent = nameOf(id); pageTitle(id);
+  $('#where').textContent = nameOf(id); pageTitle(id); syncCompassName();
   $$('.cp-nav a').forEach(a => a.setAttribute('aria-current', String(a.dataset.to === id)));
   $$('[data-rail]').forEach(a => a.setAttribute('aria-current', String(a.dataset.rail === id)));
   if (!opts.noHash) setHash(id);
@@ -590,6 +586,14 @@ addEventListener('keydown', e => {
   if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
 });
 const overlayOpen = () => ['#compass', '#file', '#lb', '#projects', '#tour'].some(s => $(s).classList.contains('on'));
+/* R2-3: changing scene closes whatever was open over the old one. The tour drives its own scene changes,
+   so it is left alone while it is the one moving. */
+function closeWindows() {
+  if ($('#file').classList.contains('on')) closeFile();
+  if ($('#lb').classList.contains('on')) closeLb();
+  if ($('#compass').classList.contains('on')) closeCompass();
+  if ($('#tour').classList.contains('on') && !Tour.driving) Tour.stop();
+}
 
 /* ---------- works: dive into the bright sheet ---------- */
 function dive() {
@@ -608,6 +612,7 @@ let projectTrigger = null;
 function openProjects() {
   const p = $('#projects');
   if (p.classList.contains('on')) return;
+  closeWindows();
   projectTrigger = document.activeElement;
   $('#world').inert = true; $('#rail').inert = true;
   p.inert = false; p.hidden = false;
@@ -616,7 +621,7 @@ function openProjects() {
   document.body.classList.add('pj-open');
   p.scrollTop = 0;
   setHash('work');
-  $('#where').textContent = nameOf('work'); pageTitle('work');
+  $('#where').textContent = nameOf('work'); pageTitle('work'); syncCompassName();
   requestAnimationFrame(() => $('.pj-h', p).focus({ preventScroll: true }));
   setTimeout(() => { if (p.classList.contains('on')) $('#world').classList.add('asleep'); }, 700);   // nothing behind an opaque page needs to draw
   Tick.add(stackJob);
@@ -630,22 +635,28 @@ function closeProjects(silent) {
   sceneEl(current).classList.remove('title-off');
   setTimeout(() => { if (!p.classList.contains('on')) p.hidden = true; }, 650);
   Hint.scene();
-  if (!silent) { setHash(current); $('#where').textContent = nameOf(current); pageTitle(current); const target = projectTrigger; (target?.getClientRects().length && target !== document.body ? target : current === 'home' ? $('.quick-work') : $('.compass-btn')).focus(); }
+  if (!silent) { setHash(current); $('#where').textContent = nameOf(current); pageTitle(current); syncCompassName(); const target = projectTrigger; (target?.getClientRects().length && target !== document.body ? target : current === 'home' ? $('.quick-work') : $('.compass-btn')).focus(); }
 }
 
 /* ---------- projects: folder cards that stack while you scroll ---------- */
 const PROJECT_STAGES = {
   design:['تصميم','Design'], 'design+execution':['تصميم وتنفيذ','Design and fit-out'], execution:['تنفيذ','Fit-out']
 };
+/* R2-9: every line of a project story comes from the project's own data and is left out when the data is
+   empty. The columns are the ones in data/projects-todo.csv, so filling that file fills these lines.
+   Nothing here is ever filled in by the site itself. */
 function story(p) {
   const stage = PROJECT_STAGES[p.stage];
   const badge = p.built === true ? t('منفّذ','Built') : (p.stage === 'design' || p.built === false) ? t('تصميم','Design') : '';
   const duration = typeof p.duration === 'object' && p.duration ? p.duration[EN ? 'en' : 'ar'] : p.duration;
-  const facts = [[t('المساحة','Area'),p.area_m2 ? `${p.area_m2} ${t('م²','m²')}` : null], [t('المدة','Duration'),duration], [t('السنة','Year'),p.year], [t('المرحلة','Stage'),stage && t(...stage)]].filter(([,value]) => value);
+  const months = p.duration_months ? `${p.duration_months} ${t('شهر','months')}` : null;
+  const facts = [[t('المساحة','Area'),p.area_m2 ? `${p.area_m2} ${t('م²','m²')}` : null], [t('المدة','Duration'),months || duration], [t('السنة','Year'),p.year], [t('المرحلة','Stage'),stage && t(...stage)]].filter(([,value]) => value);
   const problem = p[EN ? 'problem_en' : 'problem_ar'];
-  const decisions = (Array.isArray(p.decisions) ? p.decisions : []).slice(0,3).map(d => typeof d === 'string' ? d : d?.[EN ? 'en' : 'ar']).filter(Boolean);
-  if (!(badge || facts.length || problem || decisions.length)) return '';
-  return `<section class="case-story">${badge ? `<strong class="case-badge">${esc(badge)}</strong>` : ''}${facts.length ? `<dl class="case-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}${problem ? `<h4>${t('التحدي','The brief')}</h4><p>${esc(problem)}</p>` : ''}${decisions.length ? `<h4>${t('قرارات التصميم','Design decisions')}</h4><ul>${decisions.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}</section>`;
+  const result = p[EN ? 'result_en' : 'result_ar'];
+  const one = p[EN ? 'decision_en' : 'decision_ar'];
+  const decisions = [one, ...(Array.isArray(p.decisions) ? p.decisions : []).map(d => typeof d === 'string' ? d : d?.[EN ? 'en' : 'ar'])].filter(Boolean).slice(0,3);
+  if (!(badge || facts.length || problem || decisions.length || result)) return '';
+  return `<section class="case-story">${badge ? `<strong class="case-badge">${esc(badge)}</strong>` : ''}${facts.length ? `<dl class="case-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}${problem ? `<h4>${t('التحدي','The brief')}</h4><p>${esc(problem)}</p>` : ''}${decisions.length ? `<h4>${t('قرارات التصميم','Design decisions')}</h4><ul>${decisions.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}${result ? `<h4>${t('النتيجة','Result')}</h4><p>${esc(result)}</p>` : ''}</section>`;
 }
 function mediaPanels(p, renders) {
   const title = p[EN ? 'title_en' : 'title_ar'];
@@ -832,6 +843,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pano-stage')?.c
 
 /* ---------- project file + lightbox ---------- */
 let lastFocus = null;
+/* the window's own history entry is dropped without moving, so closing by hand never rewinds the scene */
+function dropWindowHistory() { try { if (history.state && history.state.hlFile) history.replaceState(null, '', location.href); } catch (e) {} }
 function openFile(id) {
   destroyPano();
   const p = projects.find(x => x.id === id); if (!p) return;
@@ -848,7 +861,7 @@ function openFile(id) {
       <p class="cmp-cap"><span>${esc(t('قلم', 'Pencil'))}</span><span>${esc(t('رندر', 'Render'))}</span></p>
       <p class="cmp-hint">${esc(t('اسحب الخط: المشروع من الرسمة للرندر.', 'Drag the line: the project from drawing to render.'))}</p>
     </div>` : ''}
-    ${mediaPanels(p, `<div class="file-gal${p.wide ? ' has-plates' : ''}">${p.media.renders.map((src, i) => { const caps = (EN ? p.captions_en : p.captions_ar) || []; const plate = (p.wide || []).indexOf(i) > -1; return `<button type="button"${plate ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(caps[i] || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src)} src="${esc(src)}" alt="${esc(caps[i] || (EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}">${caps[i] ? `<span class="gal-cap">${esc(caps[i])}</span>` : ''}</button>`; }).join('')}</div>`)}
+    ${mediaPanels(p, `<div class="file-gal${p.wide ? ' has-plates' : ''}">${p.media.renders.map((src, i) => { const caps = (EN ? p.captions_en : p.captions_ar) || []; const plate = (p.wide || []).indexOf(i) > -1; return `<button type="button"${plate ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(caps[i] || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src)} src="${esc(src)}" alt="${caps[i] ? '' : esc((EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}">${caps[i] ? `<span class="gal-cap">${esc(caps[i])}</span>` : ''}</button>`; }).join('')}</div>`)}
     ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" style="opacity:.72;font-size:.85em;margin:.5em 0 0">${esc(EN ? p.caption_en : p.caption_ar)}</p>` : ''}
     ${[p.client && `${t('العميل','Client')}: ${p.client}`, EN ? p.place_en : p.place, EN ? p.status_en : p.status, (p.tools || []).join(' · ')].some(Boolean) ? `<p class="plain">${[p.client && `${t('العميل','Client')}: ${p.client}`, EN ? p.place_en : p.place, EN ? p.status_en : p.status, (p.tools || []).join(' · ')].filter(Boolean).map(esc).join(' · ')}</p>` : ''}`;
   if (p.pano && p.pano.length) requestAnimationFrame(() => initPano(p.pano));
@@ -858,11 +871,12 @@ function openFile(id) {
     const set = () => box.style.setProperty('--p', cmpR.value + '%');
     cmpR.addEventListener('input', set); set();
   }
-  const f = $('#file'); f.hidden = false; requestAnimationFrame(() => f.classList.add('on'));
+  const f = $('#file'); f.hidden = false; document.body.classList.add('file-open'); requestAnimationFrame(() => f.classList.add('on'));
+  try { history.pushState({ hlFile: id }, '', location.href); } catch (e) {}   // R2-3: Back closes this window
   setTimeout(() => $('.f-x').focus(), 60);
   Sound.blip(520);
 }
-function closeFile() { destroyPano(); const f = $('#file'); f.classList.remove('on'); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
+function closeFile() { destroyPano(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); dropWindowHistory(); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
 let lbFocus = null;
 function openVideo(id, cap) {
   lbFocus = document.activeElement;
@@ -881,14 +895,18 @@ function openLb(src, cap) {
   const im = $('#lb-img'); im.style.display = '';
   [im.width,im.height] = imageSizes[src] || [800,600];
   $('#lb-img').src = src; $('#lb-img').alt = cap; $('#lb-cap').textContent = cap;
-  const l = $('#lb'); l.hidden = false; requestAnimationFrame(() => l.classList.add('on'));
+  const l = $('#lb'); l.hidden = false; document.body.classList.add('lb-open'); requestAnimationFrame(() => l.classList.add('on'));
   setTimeout(() => $('[data-closelb]').focus(), 60);
 }
-function closeLb() { const l = $('#lb'); const v = $('#lb-vid'); if (v) v.innerHTML = ''; l.classList.remove('on'); wakeWorld(); setTimeout(() => (l.hidden = true), 420); lbFocus?.focus?.(); }
+function closeLb() { const l = $('#lb'); const v = $('#lb-vid'); if (v) v.innerHTML = ''; l.classList.remove('on'); document.body.classList.remove('lb-open'); dropWindowHistory(); wakeWorld(); setTimeout(() => (l.hidden = true), 420); lbFocus?.focus?.(); }
 
 /* ---------- compass menu ---------- */
+function syncCompassName() {
+  const id = document.body.classList.contains('pj-open') ? 'work' : current;
+  $('#compass-btn').setAttribute('aria-label', t('افتح البوصلة. إنت دلوقتي في: ', 'Open the menu. You are on: ') + nameOf(id));
+}
 function buildNav() {
-  const items = ['home','works','work','about','journey','beyond','contact'];
+  const items = ['home','works','about','journey','beyond','contact'];   // R2-4: one entry for the work; #work stays an alias
   $('#cp-nav').innerHTML = items.map((id, i) => `<li><a href="#${hashOf(id)}" data-to="${id}" style="--i:${i}" aria-current="${id === current}"><small>0${i + 1}</small>${esc(id === 'work' ? t('كل المشاريع','All projects') : nameOf(id))}</a></li>`).join('');
 }
 let cpFocus = null;
@@ -977,7 +995,7 @@ function buildFlags() {
 function drawTrail(g) {
   let svg = $('#trail');
   if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'trail'; svg.setAttribute('class', 'trail'); svg.setAttribute('aria-hidden', 'true'); svg.innerHTML = '<path/>'; $('#s-journey .cam').appendChild(svg); }
-  const pts = g.framed && phone() ? $$('.flag').map(f => [parseFloat(f.style.left), parseFloat(f.style.top)]) : STOPS.map(st => toPx(g, st.x, st.y));
+  const pts = STOPS.map(st => toPx(g, st.x, st.y));
   let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
   for (let k = 1; k < pts.length; k++) { const [a, b] = pts[k - 1], [c, e] = pts[k]; d += ` Q${((a + c) / 2).toFixed(1)} ${(Math.max(b, e) + 18).toFixed(1)} ${c.toFixed(1)} ${e.toFixed(1)}`; }
   $('path', svg).setAttribute('d', d);
@@ -1207,7 +1225,7 @@ function sheetShow() {
   if (calm || imgs.length < 2) return;
   let k = 0;
   setInterval(() => {
-    if (current !== 'works' || framedScene === 'works' || idleFor() >= 12000) return;
+    if (current !== 'works' || idleFor() >= 12000) return;
     const all = $$('img', box);
     all[k].classList.toggle('on', false); k = (k + 1) % all.length; all[k].classList.toggle('on', true);
   }, 2600);
@@ -1254,6 +1272,13 @@ async function start() {
   $('#projects').addEventListener('scroll', () => Tick.add(stackJob), { passive: true });
   addEventListener('resize', () => { $$('.card').forEach(c => delete c.dataset.st); Tick.add(stackJob); });
   addEventListener('hashchange', () => route());
+addEventListener('popstate', () => {
+  if ($('#file').classList.contains('on')) return closeFile();
+  if ($('#lb').classList.contains('on')) return closeLb();
+  if ($('#compass').classList.contains('on')) return closeCompass();
+  if ($('#tour').classList.contains('on')) return Tour.stop();
+  route();
+});
 
   splitName(); splitGiant();
   buildSpots(); buildFlags(); buildRing(); buildNav(); buildHeroCards(); buildPrints(); buildRail();
@@ -1269,11 +1294,12 @@ async function start() {
 }
 async function route(first) {
   const h = sceneForHash(location.hash.slice(1)) || 'home';
+  if (!first) closeWindows();
   if (h === 'work') {
-    if (first) await go('works', { noHash:true, instant:true, framed:true });
+    if (first) await go('works', { noHash:true, instant:true });
     return openProjects();
   }
-  if (SCENES.includes(h) && (h !== current || $('#projects').classList.contains('on'))) return go(h, { noHash: true, instant: true, framed: h !== 'home' });
+  if (SCENES.includes(h) && (h !== current || $('#projects').classList.contains('on'))) return go(h, { noHash: true, instant: true });
   if ((!h || h === 'home') && $('#projects').classList.contains('on')) closeProjects(true);
 }
 /* ---------- guided tour: a glass bubble in the header that plays like a short video ---------- */
@@ -1356,7 +1382,7 @@ const Tour = {
       el.dataset.ar = pair[0]; el.dataset.en = pair[1]; el.textContent = EN ? pair[1] : pair[0];
     });
     this.hole.classList.remove('on');
-    if (s.run) { await s.run(); await nap(calm ? 80 : 980); }
+    if (s.run) { this.driving = true; try { await s.run(); } finally { this.driving = false; } await nap(calm ? 80 : 980); }
     this.place();
     live(EN ? s.t[1] : s.t[0]);
     Sound.blip(540 + this.i * 34, .1);
