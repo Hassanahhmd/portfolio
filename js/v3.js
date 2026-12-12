@@ -231,17 +231,33 @@ addEventListener('resize', () => { clearTimeout(layoutAll.t); layoutAll.t = setT
 
 /* phones: drag sideways to look around the painting */
 (() => {
-  let sx = null, start = 0, moved = false;
-  addEventListener('touchstart', e => { if (!phone() || overlayOpen() || e.target.closest('.print,.paper,.page,.board,button,a,input')) return; sx = e.touches[0].clientX; start = pan[current]; moved = false; }, { passive: true });
+  /* A swipe is only a pan once it is clearly sideways. A mostly-vertical swipe is left completely alone
+     so the page keeps its own vertical step: no jump, no capture, nothing to fight. */
+  let sx = null, sy = null, start = 0, axis = null, moved = false;
+  const reset = () => { sx = sy = null; axis = null; moved = false; };
+  addEventListener('touchstart', e => {
+    if (!phone() || overlayOpen() || e.touches.length > 1 || e.target.closest('.print,.paper,.page,.board,button,a,input,.pano')) { reset(); return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; start = pan[current]; axis = null; moved = false;
+  }, { passive: true });
   addEventListener('touchmove', e => {
     if (sx == null) return;
+    if (e.touches.length > 1) { reset(); return; }
+    const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (axis === null) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;             // dead zone: undecided
+      axis = Math.abs(dx) > Math.abs(dy) * 1.4 ? 'x' : 'y';
+      if (axis === 'y') { reset(); return; }                          // vertical: hands off
+    }
+    if (axis !== 'x') return;
     const g = geo(current), span = g.dw - g.W; if (span <= 0) return;
-    const dx = e.touches[0].clientX - sx; if (Math.abs(dx) > 8) moved = true;
-    pan[current] = Math.min(1, Math.max(0, start - dx / span));
+    const eff = dx - Math.sign(dx) * 10;                              // no jump when the pan starts
+    moved = true;
+    pan[current] = Math.min(1, Math.max(0, start - eff / span));
     layout(current);
-    if (moved) $('#pan-cue')?.classList.remove('show');
+    $('#pan-cue')?.classList.remove('show');
   }, { passive: true });
-  addEventListener('touchend', () => { sx = null; }, { passive: true });
+  addEventListener('touchend', reset, { passive: true });
+  addEventListener('touchcancel', reset, { passive: true });
 })();
 
 /* ---------- one animation clock: it runs only while something moves, and sleeps otherwise ---------- */
@@ -891,16 +907,22 @@ function buildPrints() {
     el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
     el.innerHTML = `<img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async"><a class="tt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(t('شوفه على تيك توك', 'Watch on TikTok'))}</a>`;
     const open = () => window.open(p.url, '_blank', 'noopener');
-    let sx, sy, ox, oy, moved = false;
+    let sx, sy, ox, oy, moved = false, axis = null;
     el.addEventListener('pointerdown', e => {
       if (e.target.closest('.tt')) return;
-      sx = e.clientX; sy = e.clientY; ox = parseFloat(el.style.left) || 0; oy = parseFloat(el.style.top) || 0; moved = false;
+      sx = e.clientX; sy = e.clientY; ox = parseFloat(el.style.left) || 0; oy = parseFloat(el.style.top) || 0; moved = false; axis = null;
       el.setPointerCapture?.(e.pointerId); el.classList.add('grab');
       el.style.zIndex = String(++buildPrints.z);
     });
     el.addEventListener('pointermove', e => {
       if (!el.classList.contains('grab')) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (axis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (axis === 'y' && e.pointerType !== 'mouse') {           // a vertical swipe belongs to the page
+        el.classList.remove('grab'); el.releasePointerCapture?.(e.pointerId);
+        el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
+        return;
+      }
       if (Math.hypot(dx, dy) > 6) moved = true;
       el.style.left = ox + dx + 'px'; el.style.top = oy + dy + 'px';
       el.style.transform = `translate(-50%,-50%) rotate(${rot + dx * 0.04}deg) scale(1.05)`;
