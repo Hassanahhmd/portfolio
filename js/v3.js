@@ -501,6 +501,7 @@ addEventListener('touchend', e => {
 }, { passive: true });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    if ($('#tour').classList.contains('on')) return Tour.stop();
     if ($('#lb').classList.contains('on')) return closeLb();
     if ($('#file').classList.contains('on')) return closeFile();
     if ($('#compass').classList.contains('on')) return closeCompass();
@@ -510,7 +511,7 @@ addEventListener('keydown', e => {
   if (['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && document.activeElement === document.body)) { e.preventDefault(); step(1); }
   if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
 });
-const overlayOpen = () => ['#compass', '#file', '#lb', '#projects'].some(s => $(s).classList.contains('on'));
+const overlayOpen = () => ['#compass', '#file', '#lb', '#projects', '#tour'].some(s => $(s).classList.contains('on'));
 
 /* ---------- works: dive into the bright sheet ---------- */
 function dive() {
@@ -1021,5 +1022,170 @@ async function route(first) {
   if (SCENES.includes(h) && h !== current) return go(h, { noHash: true, instant: !!first });
   if ((!h || h === 'home') && $('#projects').classList.contains('on')) closeProjects(true);
 }
+/* ---------- guided tour: a glass bubble in the header that plays like a short video ---------- */
+const nap = ms => new Promise(r => setTimeout(r, ms));
+const Tour = {
+  i: 0, on: false, playing: true, t: 0, dur: 7800, tick: 0, n: 0, opened: false,
+  init() {
+    this.el = $('#tour'); this.hole = $('#tr-hole'); this.card = $('#tr-card'); this.btn = $('#tour-btn');
+    this.k = $('#tr-k'); this.ttl = $('#tour-t'); this.body = $('#tr-body'); this.prog = $('#tr-prog'); this.playBtn = $('[data-tr="play"]');
+    try { if (localStorage.getItem('hl-tour') === 'done') this.btn.dataset.seen = '1'; } catch (e) {}
+    this.btn.addEventListener('click', () => this.start());
+    this.el.addEventListener('click', e => {
+      const b = e.target.closest('[data-tr]'); if (!b) return;
+      const a = b.dataset.tr;
+      if (a === 'close') this.stop();
+      else if (a === 'next') this.go(1);
+      else if (a === 'back') this.go(-1);
+      else if (a === 'play') this.play(!this.playing);
+    });
+    this.steps = [
+      { k: ['جولة', 'Tour'], t: ['جولة سريعة في الموقع', 'A quick tour of the site'],
+        b: ['الموقع ده مرسوم بالإيد، وكل مشهد فيه حاجة. هخدك في جولة زي فيديو قصير، وتقدر توقف وتكمّل في أي وقت.',
+            'This whole site is drawn by hand, and every scene holds something. I will walk you through it like a short video, and you can pause or leave any time.'],
+        run: async () => { if ($('#projects').classList.contains('on')) closeProjects(true); if (current !== 'home') await go('home', { instant: true }); } },
+      { k: ['١ · المشاهد', '1 · Scenes'], t: ['ست مشاهد', 'Six scenes'],
+        b: ['الشريط اللي على الجنب بيوريك المشاهد الستة. دوس على أي نقطة تنط للمشهد على طول، والزراير اللي تحت بتوصلك بالسيرة والخامات.',
+            'The rail on the side lists the six scenes. Tap a dot to jump straight to one, and the links at the bottom reach the CV and the materials.'],
+        sel: '#rail' },
+      { k: ['٢ · الشغل', '2 · Work'], t: ['لوحة الرسم', 'The drawing board'],
+        b: ['الشغل كله معلّق على لوحة الرسم. دوس على الورقة المنوّرة، أو على الزرار، تدخل ملف المشاريع.',
+            'The work is pinned to the drawing board. Tap the bright sheet, or the button, to open the project folder.'],
+        sel: '#open-board', run: async () => { if (current !== 'works') await go('works'); } },
+      { k: ['٣ · المشاريع', '3 · Projects'], t: ['كروت المشاريع', 'Project cards'],
+        b: ['كل كارت مشروع: أحسن صورة، والفكرة، والعميل. اسحب لتحت والكروت بتتراكم فوق بعض زي ملفات على المكتب.',
+            'Every card is a project: its best image, the idea and the client. Scroll and the cards stack over each other like files on a desk.'],
+        sel: '#stack .card', run: async () => { if (!$('#projects').classList.contains('on')) openProjects(); } },
+      { k: ['٤ · الأرشيف', '4 · Archive'], t: ['كل المشاريع', 'Every project'],
+        b: ['وتحت الكروت، كل المشاريع مرتبة بالرقم، وتقدر تفلترها بالنوع: معماري، داخلي، تجاري، صناعي.',
+            'Below the cards, every project in order, and you can filter by type: architecture, interior, commercial, industrial.'],
+        sel: '#filters', run: async () => { $('#all-btn')?.click(); } },
+      { k: ['٥ · الملف', '5 · The file'], t: ['ملف المشروع', 'A project file'],
+        b: ['دوس على أي مشروع يفتح ملف كامل: الرندرات، لوحة الأثاث، اللوحات التنفيذية، وبيانات المشروع في الآخر.',
+            'Open any project for its full file: the renders, the layout board, the execution plates, and the project details at the end.'],
+        sel: '#grid .gcard', run: async () => { const g = $('#grid .gcard'), box = $('#projects'); if (g && box) box.scrollTo({ top: box.scrollTop + g.getBoundingClientRect().top - box.getBoundingClientRect().top - 110, behavior: calm ? 'auto' : 'smooth' }); } },
+      { k: ['٦ · اللغة', '6 · Language'], t: ['عربي وإنجليزي', 'Arabic and English'],
+        b: ['الموقع كله بلغتين. الزرار ده بيقلب اللغة في أي مكان، ومن غير ما تسيب الصفحة.',
+            'The whole site runs in two languages. This button flips it anywhere, without losing your place.'],
+        sel: '#lang', run: async () => { if ($('#projects').classList.contains('on')) { closeProjects(true); await nap(800); } } },
+      { k: ['٧ · البوصلة', '7 · Compass'], t: ['البوصلة', 'The compass'],
+        b: ['البوصلة فيها كل حاجة بسرعة: المشاهد، السوشيال، والسيرة. وهي كمان بتقولك إنت واقف فين.',
+            'The compass has everything at speed: the scenes, the socials and the CV. It also tells you where you are.'],
+        sel: '#compass-btn' },
+      { k: ['٨ · السطح', '8 · Contact'], t: ['كلمني', 'Talk to me'],
+        b: ['وفي الآخر، السطح. إيميل وواتساب ولينكدإن وبهانس، والسيرة الذاتية PDF كامل بكل المشاريع واللوحات.',
+            'And at the end, the rooftop. Email, WhatsApp, LinkedIn and Behance, and the full CV as a PDF with every project and plate.'],
+        sel: '.contact .links', run: async () => { if (current !== 'contact') await go('contact'); } },
+      { k: ['خلصنا', 'Done'], t: ['دي كانت الجولة', 'That was the tour'],
+        b: ['تقدر تعيد الجولة من الزرار اللي فوق في أي وقت. وأي حاجة تحب تشوفها تاني، أنا موجود.',
+            'You can run the tour again from the button up top any time. And if you want to see anything again, I am here.'],
+        sel: null },
+    ];
+  },
+  async start() {
+    if (this.on) return;
+    this.on = true; this.i = 0; this.opened = false;
+    this.btn.setAttribute('aria-expanded', 'true');
+    this.el.hidden = false;
+    requestAnimationFrame(() => this.el.classList.add('on'));
+    this.play(true, true);
+    clearInterval(this.tick); this.tick = setInterval(() => this.tick100(), 100);
+    await this.show(0);
+    setTimeout(() => this.playBtn.focus(), 120);
+    Sound.blip(620, .16);
+  },
+  async show(i) {
+    this.i = Math.max(0, Math.min(this.steps.length - 1, i));
+    const s = this.steps[this.i];
+    this.t = 0; this.n = 0; this.prog.style.width = '0%';
+    [[this.k, s.k], [this.ttl, s.t], [this.body, s.b]].forEach(([el, pair]) => {
+      el.dataset.ar = pair[0]; el.dataset.en = pair[1]; el.textContent = EN ? pair[1] : pair[0];
+    });
+    this.hole.classList.remove('on');
+    if (s.run) { await s.run(); await nap(calm ? 80 : 980); }
+    this.place();
+    live(EN ? s.t[1] : s.t[0]);
+    Sound.blip(540 + this.i * 34, .1);
+  },
+  go(dir) {
+    const i = this.i + dir;
+    if (i >= this.steps.length) return this.stop();
+    this.show(Math.max(0, i));
+  },
+  tick100() {
+    if (!this.playing || !this.on) return;
+    this.t += 100;
+    this.prog.style.width = Math.min(100, (this.t / this.dur) * 100) + '%';
+    if (++this.n % 3 === 0) this.place();
+    if (this.t >= this.dur) this.go(1);
+  },
+  play(on, silent) {
+    this.playing = on;
+    this.playBtn.innerHTML = on
+      ? '<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>';
+    const ar = on ? 'وقّف الجولة' : 'كمّل الجولة', en = on ? 'Pause the tour' : 'Play the tour';
+    this.playBtn.setAttribute('aria-label', EN ? en : ar);
+    this.playBtn.dataset.arAria = ar; this.playBtn.dataset.enAria = en; this.playBtn.dataset.enAria = en;
+    if (!silent) Sound.blip(on ? 700 : 520, .1);
+  },
+  place() {
+    if (!this.on) return;
+    const s = this.steps[this.i], el = s.sel ? $(s.sel) : null;
+    const pad = 10, mob = phone();
+    const ch = this.card.offsetHeight, cw = this.card.offsetWidth;
+    let box = null;
+    if (el) {
+      const b = el.getBoundingClientRect();
+      if (b.width > 4 && b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth) {
+        let top = Math.max(b.top, 6), bot = Math.min(b.bottom, innerHeight - 6);
+        let left = Math.max(b.left, 6), right = Math.min(b.right, innerWidth - 6);
+        if (bot - top > innerHeight * 0.58) bot = top + innerHeight * 0.58;
+        if (right - left > innerWidth * 0.94) right = left + innerWidth * 0.94;
+        box = { top, bottom: bot, left, right };
+      }
+    }
+    let x = (innerWidth - cw) / 2, y = (innerHeight - ch) / 2;
+    if (box && !mob) {
+      y = box.bottom + pad + 12;
+      if (y + ch > innerHeight - 12) {
+        const above = box.top - pad - 12 - ch;
+        if (above >= 12) y = above;
+        else {
+          const room = innerHeight - 12 - ch - pad - 12 - box.top;
+          if (room > 140) { box.bottom = box.top + room; y = box.bottom + pad + 12; }
+          else y = Math.max(12, innerHeight - ch - 12);
+        }
+      }
+      x = Math.min(Math.max(12, (box.left + box.right) / 2 - cw / 2), innerWidth - cw - 12);
+    }
+    if (box) {
+      this.hole.style.left = (box.left - pad) + 'px';
+      this.hole.style.top = (box.top - pad) + 'px';
+      this.hole.style.width = (box.right - box.left + pad * 2) + 'px';
+      this.hole.style.height = (box.bottom - box.top + pad * 2) + 'px';
+      this.hole.classList.add('on');
+    } else this.hole.classList.remove('on');
+    this.el.classList.toggle('nohole', !box);
+    if (mob) { this.card.style.left = ''; this.card.style.top = ''; return; }
+    this.card.style.left = Math.round(x) + 'px';
+    this.card.style.top = Math.round(y) + 'px';
+  },
+  stop() {
+    if (!this.on) return;
+    this.on = false; this.playing = false;
+    clearInterval(this.tick); this.tick = 0;
+    this.el.classList.remove('on'); this.hole.classList.remove('on');
+    this.btn.setAttribute('aria-expanded', 'false');
+    this.btn.dataset.seen = '1';
+    try { localStorage.setItem('hl-tour', 'done'); } catch (e) {}
+    setTimeout(() => { if (!this.on) this.el.hidden = true; }, 480);
+    if ($('#projects').classList.contains('on')) closeProjects();
+    this.btn.focus?.();
+    Sound.blip(440, .12);
+  },
+};
+Tour.init();
+
 start();
 })();

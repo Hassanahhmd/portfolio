@@ -7,7 +7,7 @@
 <meta name="description" content="حسن لاشين، معماري ومصمم داخلي في القاهرة. بورتفوليو مرسوم بالإيد بتتحرك فيه من مشهد لمشهد.">
 <meta property="og:image" content="og.jpg">
 <link rel="preload" href="f/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="f/fonts.css">
-<link rel="stylesheet" href="css/v3.css?v=30">
+<link rel="stylesheet" href="css/v3.css?v=31">
 </head>
 <body>
 <a class="skip" href="#spots" data-en="Skip to the scene">روح للمشهد على طول</a>
@@ -25,6 +25,9 @@
   </a>
   <div class="hint" id="hint" role="status" aria-live="polite"><span class="hint-orb" aria-hidden="true"><i></i></span><span class="hint-t" id="hint-t"></span></div>
   <div class="top-end">
+    <button class="tour-btn" id="tour-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="جولة في الموقع" data-en-aria="Take a tour of the site">
+      <span class="tb-orb" aria-hidden="true"><i></i></span>
+    </button>
     <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
     <button class="compass-btn" id="compass-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="needle" d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg>
@@ -145,6 +148,23 @@
 <div class="bubble" id="bubble" aria-hidden="true"><span data-en="View">شوف</span></div>
 <div class="cur" id="cur" aria-hidden="true"></div>
 
+<!-- guided tour: the glass bubble in the header plays it -->
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-labelledby="tour-t" hidden>
+  <div class="tr-shade" aria-hidden="true"><div class="tr-hole" id="tr-hole"></div></div>
+  <div class="tr-card" id="tr-card" role="document">
+    <p class="tr-k" id="tr-k"></p>
+    <h2 class="tr-t" id="tour-t"></h2>
+    <p class="tr-b" id="tr-body"></p>
+    <div class="tr-prog" aria-hidden="true"><i id="tr-prog"></i></div>
+    <div class="tr-ctl">
+      <button type="button" class="tr-bt" data-tr="back" aria-label="الخطوة اللي فاتت" data-en-aria="Previous step"><svg viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+      <button type="button" class="tr-bt tr-play" data-tr="play" aria-label="وقّف الجولة" data-en-aria="Pause the tour"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+      <button type="button" class="tr-bt" data-tr="next" aria-label="الخطوة اللي جاية" data-en-aria="Next step"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <button type="button" class="tr-x" data-tr="close" aria-label="اقفل الجولة" data-en-aria="Close the tour"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</div>
+
 <!-- compass menu -->
 <div class="compass" id="compass" role="dialog" aria-modal="true" aria-label="البوصلة" data-en-aria="Compass" hidden>
   <div class="cp-backdrop" data-close></div>
@@ -183,6 +203,6 @@
 <p class="cue" id="pan-cue"><span data-en="Drag sideways to look around">اسحب يمين وشمال تشوف المشهد كله</span></p>
 <div class="sr" id="live" aria-live="polite"></div>
 <noscript><p class="nojs">الموقع ده محتاج JavaScript. ممكن تكلمني على Hassan.A.Lasheen@gmail.com</p></noscript>
-<script src="js/v3.js?v=30"></script>
+<script src="js/v3.js?v=31"></script>
 </body>
 </html>

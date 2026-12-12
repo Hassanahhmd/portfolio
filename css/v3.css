@@ -515,3 +515,54 @@ body.en .hint{padding:7px 8px 7px 20px;flex-direction:row-reverse}
 }
 @media (prefers-reduced-motion:reduce){.hint-orb,.hint-orb i{animation:none}}
 @media (prefers-reduced-motion:reduce) and (min-width:761px){.hint,.hint.hot{transform:translate(-50%,-50%)}}
+
+/* ---------- the guided tour: a glass bubble in the header ---------- */
+.tour-btn{position:relative;flex:none;width:42px;height:42px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.tour-btn::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #fff6;opacity:0;transform:scale(.9);transition:opacity .4s,transform .5s var(--spring)}
+.tour-btn:hover::before{opacity:1;transform:scale(1)}
+.tour-btn:not([data-seen])::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #fff9;animation:tourPulse 3.6s ease-out infinite;pointer-events:none}
+.tb-orb{position:relative;display:block;width:42px;height:42px;border-radius:50%;overflow:hidden;border:1px solid #ffffff4d;
+  background:radial-gradient(circle at 32% 26%,#ffffffeb 0 5%,#ffffff66 17%,transparent 44%),radial-gradient(circle at 70% 80%,#d2601a73 0 10%,transparent 46%),radial-gradient(circle at 50% 50%,#ffffff2e 0 56%,#1d1a16a6 100%);
+  box-shadow:inset 0 1px 1px #ffffffa6,inset 0 -7px 14px #1d1a1659,inset 7px 0 16px #ffffff26,0 6px 18px #1d1a1647;
+  backdrop-filter:blur(7px) saturate(1.35);-webkit-backdrop-filter:blur(7px) saturate(1.35);animation:tourFloat 5.6s ease-in-out infinite}
+.tb-orb::before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0 58%,#ffffff8c 72%,#ffffffe6 80%,transparent 90%);animation:tourSheen 7.5s linear infinite;mix-blend-mode:screen;opacity:.9}
+.tb-orb i{position:absolute;inset:0;margin:auto;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-inline-start:8.5px solid #fff;filter:drop-shadow(0 1px 2px #1d1a1699)}
+.tour-btn[data-seen] .tb-orb{animation:none}
+.tour-btn:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+.tour{position:fixed;inset:0;z-index:78;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.tour.on{opacity:1;visibility:visible}
+.tr-shade{position:fixed;inset:0;pointer-events:none}
+.tr-hole{position:absolute;border-radius:16px;opacity:0;transition:left .55s var(--spring),top .55s var(--spring),width .55s var(--spring),height .55s var(--spring),opacity .3s;
+  box-shadow:0 0 0 9999px #1d1a16ad,0 0 0 1.5px #d2601ad9,0 0 34px 6px #d2601a3d}
+.tr-hole.on{opacity:1}
+.tour.nohole .tr-shade{background:#1d1a1647}
+html[dir="rtl"] [data-tr="next"] svg,html[dir="rtl"] [data-tr="back"] svg{transform:scaleX(-1)}
+.tr-card{position:fixed;z-index:2;width:min(430px,calc(100vw - 28px));padding:17px 18px 13px;border-radius:18px;background:var(--paper);color:var(--ink);
+  box-shadow:0 28px 64px -20px #1d1a16c4,0 0 0 1px #1d1a161a;pointer-events:auto;transition:left .5s var(--spring),top .5s var(--spring)}
+.tr-k{margin:0 0 5px;font-family:var(--mono);font-size:.66rem;letter-spacing:.17em;text-transform:uppercase;color:var(--terra)}
+.tr-t{margin:0 0 7px;font:800 1.18rem/1.3 var(--disp);letter-spacing:-.01em}
+.tr-b{margin:0 0 12px;font-size:.88rem;line-height:1.8;color:#4c463a}
+.tr-prog{height:3px;border-radius:3px;background:#1d1a161f;overflow:hidden}
+.tr-prog i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--terra),var(--olive))}
+.tr-ctl{display:flex;align-items:center;gap:7px;margin-top:11px}
+.tr-bt,.tr-x{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #1d1a1626;background:#fff7;color:var(--ink);cursor:pointer;transition:background .25s,transform .3s var(--spring),color .25s}
+.tr-bt:hover,.tr-x:hover{background:#fff;transform:translateY(-1px)}
+.tr-bt svg,.tr-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tr-play{background:var(--ink);color:var(--paper);border-color:transparent}
+.tr-play:hover{background:#2f2a23;color:var(--paper)}
+.tr-x{margin-inline-start:auto;border-color:transparent;background:none}
+@media (max-width:760px){
+  .tour-btn{width:38px;height:38px}
+  .tb-orb{width:38px;height:38px}
+  .tr-card{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));top:auto;width:auto;padding:14px 15px 11px}
+  .tr-t{font-size:1.05rem}
+  .tr-b{font-size:.84rem;line-height:1.7}
+}
+@media (prefers-reduced-motion:reduce){
+  .tb-orb,.tb-orb::before,.tour-btn::after{animation:none}
+  .tr-hole,.tr-card{transition:opacity .2s}
+}
+@keyframes tourFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes tourSheen{to{transform:rotate(360deg)}}
+@keyframes tourPulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.28);opacity:0}100%{opacity:0}}
