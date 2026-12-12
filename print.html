@@ -39,11 +39,13 @@ dt { color: var(--olive); }
 dd { margin: 0; }
 .log li { margin-bottom: 2mm; font-size: 10.5pt; }
 .log b { font-family: 'IBM Plex Mono', monospace; font-weight: 400; color: var(--orange); margin-inline-end: 2mm; }
-.proj-img { width: 100%; height: 140mm; object-fit: cover; border: .4mm solid var(--ink); display: block; margin-bottom: 4mm; background: var(--grey); }
+.sheet:has(.thumbs) .proj-img { height: 100mm; }
+.proj-img { width: 100%; height: 126mm; object-fit: cover; border: .4mm solid var(--ink); display: block; margin-bottom: 4mm; background: var(--grey); }
 .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-bottom: 4mm; }
-.thumbs img { width: 100%; height: 22mm; object-fit: cover; border: .3mm solid var(--ink); }
+.thumbs img { width: 100%; height: 18mm; object-fit: cover; border: .3mm solid var(--ink); }
 .en { font-family: 'IBM Plex Mono', monospace; font-size: 9pt; color: var(--blue); margin-bottom: 3mm; }
 table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.sheet:has(#arch) th, .sheet:has(#arch) td { padding: .7mm 1.5mm; font-size: 9pt; }
 th, td { text-align: start; border-bottom: .3mm solid var(--grey); padding: 2mm 1.5mm; vertical-align: top; }
 th { border-bottom: .4mm solid var(--ink); font-weight: 700; }
 .contact li { font-size: 12pt; margin-bottom: 3mm; list-style: none; }
@@ -175,7 +177,7 @@ body.en-mode .tb > span { line-height: 1.25; }
 
   function renderProjects() {
     if (!DATA) return;
-    const all = DATA.projects, feat = all.filter(p => p.featured).slice(0, 8);
+    const all = DATA.projects, feat = all.slice();
     const photos = p => { const m = p.media || {}; return [].concat(m.after || [], m.renders || [], m.drawings || []); };
     document.getElementById('projects').outerHTML = feat.map((p, i) => {
       const ph = photos(p);
@@ -198,6 +200,8 @@ body.en-mode .tb > span { line-height: 1.25; }
         <footer class="tb"><span class="no">${String(i + 2).padStart(2, '0')}</span><span data-en="${esc(p.title_en)}">${esc(p.title_ar)}</span><span class="mono">${esc(p.number)}</span><span class="mono">A4</span></footer>
       </section>`;
     }).join('');
+    const cs = document.querySelector('.sheet.contact .no');
+    if (cs) cs.textContent = String(document.querySelectorAll('.sheet').length).padStart(2, '0');
     document.getElementById('arch').innerHTML = all.map(p => `<tr><td class="mono">${esc(p.number)}</td><td data-en="${esc(p.title_en)}">${esc(p.title_ar)}</td><td data-en="${esc(p.type_en || p.type)}">${esc(p.type)}</td><td class="mono">${esc((p.tools || []).join(', '))}</td></tr>`).join('');
   }
 
