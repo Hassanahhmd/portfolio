@@ -625,15 +625,105 @@ function stackJob() {
   return false;
 }
 
+/* ---------- 360 panorama viewer (project 038) ---------- */
+let panoViewer = null;
+function panoHTML(p) {
+  return `<div class="pano">
+    <div class="pano-stage" id="pano-stage">
+      <div class="pano-view" id="pano-view" role="img" aria-label="${esc(t('منظر بانورامي ٣٦٠ للمشروع', '360 panorama of the project'))}"></div>
+      <p class="pano-load">${esc(t('بيحمّل الجولة…', 'Loading the tour…'))}</p>
+      <div class="pano-ui">
+        <p class="pano-hint">${esc(t('اسحب تلف حوالين المكان', 'Drag to look around'))}</p>
+        <button type="button" class="pano-fs" id="pano-fs" aria-pressed="false" aria-label="${esc(t('ملء الشاشة', 'Fullscreen'))}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <span>${esc(t('ملء الشاشة', 'Fullscreen'))}</span>
+        </button>
+      </div>
+    </div>
+    <div class="pano-strip" role="tablist" aria-label="${esc(t('مشاهد الجولة', 'Tour views'))}">
+      ${p.pano.map((s, i) => `<button type="button" class="pano-th${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" data-pano-i="${i}"><img src="${esc(s.preview || s.src)}" alt="" loading="lazy" decoding="async"><span>${esc(t(s.ar, s.en))}</span></button>`).join('')}
+    </div>
+  </div>`;
+}
+function syncFsBtn(on) {
+  const b = $('#pano-fs'); if (!b) return;
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const sp = b.querySelector('span'); if (sp) sp.textContent = on ? t('اقفل الشاشة الكاملة', 'Exit fullscreen') : t('ملء الشاشة', 'Fullscreen');
+}
+function panoFullscreen() {
+  const stage = $('#pano-stage'); if (!stage) return;
+  const on = document.fullscreenElement === stage || stage.classList.contains('pano-fs');
+  if (on) {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    stage.classList.remove('pano-fs'); syncFsBtn(false);
+    setTimeout(() => panoViewer?.resize(), 140);
+    return;
+  }
+  const req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  const fallback = () => { stage.classList.add('pano-fs'); syncFsBtn(true); setTimeout(() => panoViewer?.resize(), 140); };
+  if (req) {
+    try { const r = req.call(stage); if (r && r.then) r.then(() => { syncFsBtn(true); setTimeout(() => panoViewer?.resize(), 160); }, fallback); else { syncFsBtn(true); setTimeout(() => panoViewer?.resize(), 160); } }
+    catch (e) { fallback(); }
+  } else fallback();
+}
+function loadPanoLib() {
+  if (window.pannellum) return Promise.resolve();
+  if (loadPanoLib.p) return loadPanoLib.p;
+  loadPanoLib.p = new Promise((res, rej) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/pannellum.css';
+    document.head.appendChild(css);
+    const sc = document.createElement('script'); sc.src = 'js/pannellum.js';
+    sc.onload = () => res(); sc.onerror = () => rej(new Error('pannellum failed'));
+    document.head.appendChild(sc);
+  });
+  return loadPanoLib.p;
+}
+function initPano(list) {
+  destroyPano();
+  const el = $('#pano-view'); if (!el) return;
+  loadPanoLib().then(() => {
+    if (!document.body.contains(el) || !window.pannellum) return;
+    buildPano(el, list);
+  }).catch(() => { const l = $('.pano-load'); if (l) l.textContent = t('مش قادر يحمّل الجولة دلوقتي.', "Couldn't load the tour right now."); });
+}
+function buildPano(el, list) {
+  const scenes = {};
+  list.forEach((s, i) => { scenes['v' + i] = { type: 'equirectangular', panorama: s.src, preview: s.preview || undefined, hfov: 105, autoRotate: -0.7, autoRotateInactivityDelay: 4000 }; });
+  panoViewer = window.pannellum.viewer(el, {
+    'default': { firstScene: 'v0', sceneFadeDuration: 700, autoLoad: true },
+    scenes,
+    showControls: false, showFullscreenCtrl: false, showZoomCtrl: false,
+    mouseZoom: true, draggable: true, keyboardZoom: false,
+    backgroundColor: [18, 16, 13], friction: 0.18
+  });
+  panoViewer.on('load', () => { const l = $('.pano-load'); if (l) l.remove(); });
+  $('#pano-fs')?.addEventListener('click', panoFullscreen);
+  $$('.pano-th').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.panoI;
+    $$('.pano-th').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    panoViewer?.loadScene('v' + i);
+  }));
+}
+function destroyPano() {
+  const stage = $('#pano-stage');
+  if (stage) stage.classList.remove('pano-fs');
+  if (document.fullscreenElement && document.fullscreenElement.id === 'pano-stage') document.exitFullscreen?.();
+  if (panoViewer) { try { panoViewer.destroy(); } catch (e) {} panoViewer = null; }
+}
+addEventListener('fullscreenchange', () => { if (!panoViewer) return; syncFsBtn(document.fullscreenElement && document.fullscreenElement.id === 'pano-stage'); setTimeout(() => panoViewer?.resize(), 120); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pano-stage')?.classList.contains('pano-fs')) { $('#pano-stage').classList.remove('pano-fs'); syncFsBtn(false); setTimeout(() => panoViewer?.resize(), 140); } });
+
 /* ---------- project file + lightbox ---------- */
 let lastFocus = null;
 function openFile(id) {
+  destroyPano();
   const p = projects.find(x => x.id === id); if (!p) return;
   lastFocus = document.activeElement;
   const title = EN ? p.title_en : p.title_ar, cat = CAT[p.category] || ['', ''];
   $('#file-body').innerHTML = `<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
     <h3 id="file-t">${esc(title)}</h3>
     <p>${esc(EN ? p.idea_en || p.summary_en : p.idea_ar || p.summary_ar)}</p>
+    ${p.pano && p.pano.length ? panoHTML(p) : ''}
     ${p.sketch ? `<div class="cmp" dir="ltr">
       <div class="cmp-imgs"><img class="cmp-a" src="${esc(p.sketch)}" alt="${esc(t('رسمة قلم للمشروع: ', 'Pencil drawing of ') + title)}"><img class="cmp-b" src="${esc(p.media.renders[0])}" alt="${esc(t('رندر المشروع: ', 'Render of ') + title)}"><span class="cmp-handle" aria-hidden="true"><i></i></span></div>
       <input class="cmp-r" type="range" min="0" max="100" value="52" step="0.5" aria-label="${esc(t('اسحب: من الرسمة للرندر', 'Drag: drawing or render'))}">
@@ -643,6 +733,7 @@ function openFile(id) {
     <div class="file-gal${p.wide ? ' has-plates' : ''}">${p.media.renders.map((src, i) => { const caps = (EN ? p.captions_en : p.captions_ar) || []; const plate = (p.wide || []).indexOf(i) > -1; return `<button type="button"${plate ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(caps[i] || title)}"><img src="${esc(src)}" alt="${esc(caps[i] || (EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}">${caps[i] ? `<span class="gal-cap">${esc(caps[i])}</span>` : ''}</button>`; }).join('')}</div>
     ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" style="opacity:.72;font-size:.85em;margin:.5em 0 0">${esc(EN ? p.caption_en : p.caption_ar)}</p>` : ''}
     <p class="plain">${esc(t('العميل', 'Client'))}: ${esc(p.client)}${p.place ? ' · ' + esc(p.place) : ''}${p.status ? ' · ' + esc(p.status) : ''} · ${esc((p.tools || []).join(' · '))}</p>`;
+  if (p.pano && p.pano.length) requestAnimationFrame(() => initPano(p.pano));
   const cmpR = $('#file .cmp-r');
   if (cmpR) {
     const box = $('#file .cmp-imgs');
@@ -653,7 +744,7 @@ function openFile(id) {
   setTimeout(() => $('.f-x').focus(), 60);
   Sound.blip(520);
 }
-function closeFile() { const f = $('#file'); f.classList.remove('on'); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
+function closeFile() { destroyPano(); const f = $('#file'); f.classList.remove('on'); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
 let lbFocus = null;
 function openVideo(id, cap) {
   lbFocus = document.activeElement;

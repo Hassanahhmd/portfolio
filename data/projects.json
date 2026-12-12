@@ -1733,6 +1733,11 @@
   },
   {
    "id": "haram-apartment",
+   "pano": [
+    {"src": "a/haram-apartment/pano/1-reception.webp", "preview": "a/haram-apartment/pano/1-reception-preview.webp", "ar": "الريسبشن", "en": "Reception"},
+    {"src": "a/haram-apartment/pano/2-living.webp", "preview": "a/haram-apartment/pano/2-living-preview.webp", "ar": "المعيشة", "en": "Living room"},
+    {"src": "a/haram-apartment/pano/3-boys.webp", "preview": "a/haram-apartment/pano/3-boys-preview.webp", "ar": "غرفة الأولاد", "en": "Boys room"}
+   ],
    "number": "038",
    "featured": false,
    "code": "H.A.R.A.M",

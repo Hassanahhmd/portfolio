@@ -566,3 +566,32 @@ html[dir="rtl"] [data-tr="next"] svg,html[dir="rtl"] [data-tr="back"] svg{transf
 @keyframes tourFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
 @keyframes tourSheen{to{transform:rotate(360deg)}}
 @keyframes tourPulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.28);opacity:0}100%{opacity:0}}
+
+/* ---------- 360 panorama viewer (project file) ---------- */
+.pano{margin:16px 0 18px}
+.pano-stage{position:relative;border-radius:14px;overflow:hidden;background:#12100d;box-shadow:0 18px 40px -18px #0009}
+.pano-view{width:100%;aspect-ratio:2/1;background:#12100d;touch-action:none;cursor:grab}
+.pano-view:active{cursor:grabbing}
+.pano-ui{position:absolute;inset:auto 10px 10px auto;display:flex;align-items:center;gap:8px;z-index:2;pointer-events:none}
+.pano-ui>*{pointer-events:auto}
+.pano-hint{margin:0;padding:6px 12px;border-radius:99px;background:#1d1a1678;color:var(--paper);font-size:.78rem;backdrop-filter:blur(6px)}
+.pano-fs{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:99px;border:1px solid #fff6;background:#1d1a16a8;color:var(--white);font:600 .85rem var(--ar);backdrop-filter:blur(8px);transition:background .3s,transform .3s var(--spring)}
+.pano-fs:hover{background:var(--terra);transform:translateY(-1px)}
+.pano-fs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pano-strip{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pano-th{display:flex;flex-direction:column;gap:5px;padding:0;border:0;background:none;width:104px;opacity:.6;transition:opacity .25s,transform .25s var(--spring)}
+.pano-th img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:8px;box-shadow:0 0 0 2px #0000;transition:box-shadow .25s}
+.pano-th span{font-size:.72rem;line-height:1.4;color:var(--ink2);text-align:start}
+.pano-th:hover{opacity:.92;transform:translateY(-2px)}
+.pano-th.on{opacity:1}
+.pano-th.on img{box-shadow:0 0 0 2px var(--terra)}
+.pano-stage:fullscreen,.pano-stage.pano-fs{position:fixed;inset:0;z-index:85;border-radius:0;background:#000}
+.pano-stage:fullscreen .pano-view,.pano-stage.pano-fs .pano-view{height:100vh;height:100dvh;aspect-ratio:auto}
+.pano-stage:fullscreen .pano-ui,.pano-stage.pano-fs .pano-ui{inset:auto 18px 18px auto}
+@media (max-width:600px){
+  .pano-view{aspect-ratio:4/3}
+  .pano-th{width:86px}
+  .pano-hint{display:none}
+}
+.pano-load{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:#f4ecdcb0;font-size:.9rem;letter-spacing:.02em;animation:panoPulse 1.6s ease-in-out infinite}
+@keyframes panoPulse{50%{opacity:.45}}
