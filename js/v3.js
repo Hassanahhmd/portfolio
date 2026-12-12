@@ -15,8 +15,10 @@ const IMG_RATIO = 2560 / 1440;
 // where each painting stays centred when the screen crops it (phones pan from here)
 const FOCAL = { home: 0.78, works: 0.72, about: 0.66, journey: 0.3, beyond: 0.5, contact: 0.66 };
 const FACE = { x: 74.5, y: 43 };        // Hassan's face in the home painting: the camera zooms around it
-const TIGHT = { x: 0.66, y: 0.42 };     // where the face sits on screen at the tightest framing
+const TIGHT = { x: 0.66, y: 0.42 };     // where the face sits on screen at the tightest framing (desktop)
+const TIGHT_P = { x: 0.60, y: 0.40 };   // same, on a phone
 const TIGHT_S = 2.2;                    // the tightest zoom on a desktop
+const TIGHT_S_P = 1.3;                  // the tightest zoom on a phone
 const SHEET_C = { x: 69.1, y: 45.6 };   // centre of the blank sheet on the drawing board
 const HOTSPOTS = {
   home: [
@@ -225,15 +227,13 @@ function layout(scene) {
     n.classList.toggle('off', out && !n.dataset.w);
   });
   if (scene === 'home') {
-    if (phone()) { const [hx, hy] = toPx(g, 69, 45); $('#home-cam').style.transformOrigin = `${hx}px ${hy}px`; }
-    else {
-      /* the zoom pivots around his face, and the pivot is chosen so that at the tightest zoom the face
-         lands on TIGHT, whatever the screen shape. Pulling back then settles it where the painting has it. */
-      const [fx, fy] = toPx(g, FACE.x, FACE.y);
-      const ox = (TIGHT_S * fx - g.W * TIGHT.x) / (TIGHT_S - 1);
-      const oy = (TIGHT_S * fy - g.H * TIGHT.y) / (TIGHT_S - 1);
-      $('#home-cam').style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
-    }
+    /* the zoom pivots around his face, and the pivot is chosen so that at the tightest zoom the face
+       lands on TIGHT, whatever the screen shape. Pulling back then settles it where the painting has it. */
+    const p = phone(), T = p ? TIGHT_P : TIGHT, S = p ? TIGHT_S_P : TIGHT_S;
+    const [fx, fy] = toPx(g, FACE.x, FACE.y);
+    const ox = (S * fx - g.W * T.x) / (S - 1);
+    const oy = (S * fy - g.H * T.y) / (S - 1);
+    $('#home-cam').style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
   }
   if (scene === 'works') { const [sx, sy] = toPx(g, SHEET_C.x, SHEET_C.y); $('#works-cam').style.transformOrigin = `${sx}px ${sy}px`; }
   if (scene === 'journey') drawTrail(g);
@@ -315,7 +315,7 @@ function camJob(now) {
     if (c.dur > 0) { const k = Math.min(1, (now - c.t0) / c.dur); c.s = c.from + (c.to - c.from) * c.ease(k); if (k < 1) moving = true; else c.dur = 0; }
     else c.s = c.to;
     let sc = c.s;
-    if (id === 'home') sc *= (phone() ? (1.18 - 0.15 * easeOut(homeP)) : (TIGHT_S - (TIGHT_S - 1.03) * easeOut(homeP))) / 1.03;
+    if (id === 'home') { const s = phone() ? TIGHT_S_P : TIGHT_S; sc *= (s - (s - 1.03) * easeOut(homeP)) / 1.03; }
     el.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${sc.toFixed(4)})`;
   });
   return moving;
@@ -337,6 +337,20 @@ function makeSpot(box, h, onClick) {
 function buildSpots() {
   const box = $('#spots'); box.innerHTML = '';
   HOTSPOTS.home.forEach(h => makeSpot(box, h, e => { Sound.blip(880); if (h.to === 'sound') return Sound.set(!Sound.on); go(h.to, { pt: centre(e.currentTarget.querySelector('.dot')) }); }));
+  /* phones crop the painting to a narrow slice, so most of the room's dots sit outside the frame.
+     The same six options are laid out as a menu instead, and it arrives with the wide frame. */
+  const opts = $('#home-opts');
+  if (opts) {
+    opts.innerHTML = '';
+    HOTSPOTS.home.forEach(h => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+      const short = h.ar.split(':').pop().trim(), shortEn = h.en.split(':').pop().trim();
+      b.setAttribute('aria-label', h.ar);
+      b.innerHTML = `<i></i><span>${esc(t(short, shortEn))}</span>`;
+      b.addEventListener('click', () => { Sound.blip(880); if (h.to === 'sound') return Sound.set(!Sound.on); go(h.to); });
+      opts.appendChild(b);
+    });
+  }
   const bx = $('#spots-beyond'); bx.innerHTML = '';
   HOTSPOTS.beyond.forEach((h, i) => makeSpot(bx, h, e => { Sound.blip(300 + i * 90, 0.15, 'triangle'); live(t(h.ar, h.en)); e.currentTarget.classList.toggle('pin'); }));
   $$('#spots-beyond .spot').forEach(n => n.classList.add('mat'));
@@ -356,6 +370,7 @@ function homeUI() {
   homeKey = key;
   if (!Hint.hover) Hint.scene();
   $('#spots').classList.toggle('on', done);
+  $('#home-opts').classList.toggle('on', done && current === 'home');
   $('#home-cue').classList.toggle('show', !done && current === 'home');
   $('#spot-cue').classList.toggle('show', done && current === 'home');
 }
