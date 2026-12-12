@@ -13,7 +13,7 @@ Six full-screen painted scenes, one per part of the site, with clickable spots p
 `print.html` is the A4 version (used as the CV link).
 
 ### Motion and speed (v4)
-- Only the scene on screen is rendered; the others are `hidden`, and their paintings load just before they are needed (`data-src`, then the neighbours while the browser is idle).
+- Only the scene on screen is rendered; the others are `hidden`, and their paintings load just before they are needed (on explicit navigation).
 - One animation clock (`Tick`) runs only while something is moving: camera lean, scene zoom, cursor, dust. When nothing moves it stops completely.
 - Moving between scenes opens the next painting as a growing circle from the spot you clicked, while the camera flies into that spot.
 - A rail of six dots on the right jumps to any scene. Project cards are folder sheets with a tab, renders open like a curtain as you scroll.
@@ -54,4 +54,5 @@ f/                  self-hosted fonts
 - Respects reduced motion: no zoom, no parallax, no dust, no dive.
 - The room sound is made in the browser (WebAudio); there are no audio files.
 - To move a spot, edit its `x`/`y` (percent of the painting) in `js/v3.js`.
-- This repository is private and GitHub Pages is off.
+- This repository and its GitHub Pages site are public. Only the web-ready drawing sheets belong here. Keep DXF and source PNG files in private storage, never in this repository or the Pages artifact.
+- Removing tracked source files from the current site does not remove them from earlier commits, forks, caches or copies; treat formerly public files as already disclosed.

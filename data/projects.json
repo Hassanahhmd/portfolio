@@ -1,4 +1,11 @@
 {
+ "_todo": [
+  "For the first eight featured projects, confirm area (m²), duration, stage and whether built.",
+  "For those projects, add the problem in one Arabic and English line and up to three decisions with ar/en text.",
+  "Add approved site photos or working drawings for built projects, with Arabic and English captions; do not add source CAD files.",
+  "Provide two or three real client testimonials only if each is approved for publication.",
+  "Confirm the actual reply time before publishing a response-time claim."
+ ],
  "_how_to_add": "Add one object to projects, put its photos in a/<id>/ (1.webp is the cover). Empty fields stay hidden. Every entry in numbers needs a source. captions_ar/captions_en: one line per render, in render order. wide: indexes (from 0) of renders that are plates and run the full width.",
  "projects": [
   {
@@ -26,10 +33,10 @@
     "تنفيذ",
     "تنسيق MEP"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "استلمت المحل على الهيكل: تقسيم الفراغ، تفاصيل الجبس والأقواس، تجليدات الخشب والحجر، وتنسيق الكهرباء والتكييف والصرف مع الورش لحد التسليم.",
    "idea_en": "Taken from the shell: the layout, the gypsum and arch details, the wood and stone cladding, and the electrical, HVAC and drainage coordination with the trades through to handover.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -78,7 +85,11 @@
    "code_note": null,
    "source": "CV, Selected Projects (Retail Store, Mivida) + project folder (site video 11/2025, shopfront section, MEP sheet, presentation and detail drawings)",
    "sketch": null,
-   "print_lead": "a/retail-mivida/print-lead.webp"
+   "print_lead": "a/retail-mivida/print-lead.webp",
+   "stage": "design+execution",
+   "built": true,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "facade",
@@ -102,10 +113,10 @@
     "معماري",
     "مخططات تنفيذية"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "تصميم معماري لواجهة مبنى سكني فاخر من 6 طوابق بالطراز النيوكلاسيكي الملكي، يتضمن مصعداً بانورامياً زجاجياً مدمجاً، شرفات بأعمدة كلاسيكية وتيجان مذهبة، وتكسيات حجرية متينة.",
    "idea_en": "Architectural facade design for a 6-story royal neoclassical residential building featuring an integrated panoramic glass elevator shaft, classical colonnades, and gold-leaf corbels.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -125,7 +136,11 @@
    ],
    "code_note": null,
    "source": "Architecture1 site, projects data (Dec 2026)",
-   "sketch": "a/facade/sketch.webp"
+   "sketch": "a/facade/sketch.webp",
+   "stage": "design",
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "store",
@@ -148,10 +163,10 @@
    "tags": [
     "تجاري"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "تصميم وتنفيذ متجر مجوهرات وألماس راقي بواجهات عرض زجاجية مضيئة، كاونترات رخامية فاخرة وتجاليد خشبية دافئة مع إضاءة سبوت متخصصة CRI 95+ لإبراز بريق الذهب والأحجار الكريمة.",
    "idea_en": "High-end luxury jewelry & diamond showroom featuring bespoke illuminated display vitrines, bookmatched marble consultation counters, and calibrated CRI 95+ accent lighting.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -174,7 +189,11 @@
    ],
    "code_note": null,
    "source": "Architecture1 site, projects data (Dec 2026)",
-   "sketch": "a/store/sketch.webp"
+   "sketch": "a/store/sketch.webp",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "double-height-reception",
@@ -197,10 +216,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "تصميم داخلي فخم بارتفاع مزدوج لفيلا سكنية، تكسيات رخامية متصلة وثريات معمارية عملاقة مع توزيع إضاءة مدروس لإبراز فخامة الفراغ.",
    "idea_en": "Palatial double-height interior space with continuous bookmatched marble, statement chandeliers, and layered illumination.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -217,7 +236,11 @@
     "Photoshop"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "master-bedroom-proposal",
@@ -240,10 +263,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "جناح نوم رئيسي يجمع بين الفخامة والسكينة، جدار خلفي من الرخام الأبيض متصل العروق مع إضاءات دافئة مخفية، ثريا زجاجية كريستالية، وكراسي مخملية زمردية.",
    "idea_en": "Luxury master bedroom suite proposal featuring a bookmatched marble accent wall, warm architectural cove lighting, a statement sculptural chandelier, and emerald velvet lounge chairs.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -260,7 +283,11 @@
     "Photoshop"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": "design",
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "neoclassical-apartment",
@@ -284,10 +311,10 @@
     "تصميم داخلي",
     "تنفيذ"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح، إشراف موقعي دقيق وتنسيق كافة البنود المعمارية والكهربائية بصفر مخالفات.",
    "idea_en": "Turnkey fit-out from bare shell to final handover with on-site engineering supervision and refined neoclassical detailing.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -307,7 +334,11 @@
    "source": "Architecture1 site, projects data (Dec 2026)",
    "place_en": "Hyde Park, Mountain View",
    "status_en": "Built, turnkey handover",
-   "sketch": "a/neoclassical-apartment/sketch.webp"
+   "sketch": "a/neoclassical-apartment/sketch.webp",
+   "stage": "design+execution",
+   "built": true,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "dressing",
@@ -330,10 +361,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "تصميم دريسنج روم مفتوح بتوزيع هندسي مدروس، خزائن بيضاء كلاسيكية بإضاءات LED خطية مدمجة، ركن تسريحة بمرآة مضيئة متموجة، ومنطقة جلوس استرخاء مخملية.",
    "idea_en": "Custom walk-in dressing suite with tailored modular joinery, integrated concealed LED channel lighting, organic wavy illuminated vanity mirror, and plush lounge seating.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -351,7 +382,11 @@
     "Photoshop"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "majles",
@@ -374,10 +409,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "تصميم مجلس عربي بطابع مودرن راقي يجمع بين الأصالة وفخامة الخامات والخطوط المعمارية الهادئة مع لمسات ذهبية أنيقة.",
    "idea_en": "Sophisticated contemporary majles blending cultural hospitality with refined materials and minimalist architectural lines.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -393,7 +428,11 @@
     "Photoshop"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "roof-design",
@@ -416,10 +455,10 @@
    "tags": [
     "معماري"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "تنسيق موقع خارجي وبرجولات خشبية ومناطق شواء مع مراعاة العزل المائي والحراري للأسطح وتصريف مياه الأمطار.",
    "idea_en": "Rooftop terrace featuring wooden pergolas, fire pit, and BBQ zone with strict waterproofing & thermal insulation engineering.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -435,7 +474,11 @@
     "AutoCAD"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "luxe-villa",
@@ -458,10 +501,10 @@
    "tags": [
     "معماري"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "دراسة كتل معمارية ودمج المساحات الخضراء والمسابح مع الكتل السكنية لتحقيق أقصى درجات الخصوصية والجمال الهندسي.",
    "idea_en": "Massing study and seamless integration of landscape and pool areas with residential volumes for ultimate privacy and aesthetic balance.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -478,7 +521,11 @@
     "Photoshop"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "villa-entrance",
@@ -501,10 +548,10 @@
    "tags": [
     "معماري"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "تصميم مدخل رئيسي لفيلا خاصة بكتل معمارية متدرجة، مسارات مائية وإضاءات أرضية مخفية توجه حركة الزوار نحو الباب الرئيسي.",
    "idea_en": "Monumental private villa entrance featuring terraced volumes, water features, and recessed ground lighting guiding visitors toward the grand foyer.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -521,7 +568,11 @@
     "D5 Render"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "reception-american",
@@ -544,10 +595,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "مفهوم المساحات المفتوحة (Open Concept) يدمج منطقة الاستقبال مع مطبخ أمريكي عصري بركن إفطار رخامي متناسق.",
    "idea_en": "Open-concept living space seamlessly bridging the formal reception with a contemporary American open kitchen and breakfast bar.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -564,7 +615,11 @@
     "Lumion"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "kitchen-design",
@@ -587,10 +642,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "مطبخ مودرن مدمج بتشطيبات مات وأجهزة بيلت-إن وتوزيع ميكانيكي وكهربائي دقيق لتسهيل الحركة والعمل.",
    "idea_en": "Modern integrated kitchen featuring matte cabinetry, flush built-in appliances, and precision ergonomic work triangle.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -606,7 +661,11 @@
     "3ds Max"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "modern-kitchen-360",
@@ -629,10 +688,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "استغلال هندسي دقيق للمساحات، جزيرة مطبخ رخامية مدمجة مع أحدث أنظمة التخزين والإضاءة الذكية والتهوية المخفية.",
    "idea_en": "Ergonomic kitchen design featuring a monolithic marble island, concealed storage systems, and smart task lighting.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -648,7 +707,11 @@
     "Lumion"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "panoramic-bedroom",
@@ -671,10 +734,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "إطلالة بانورامية كاملة مع دراسة وافية للإضاءة الطبيعية والستائر الكهربائية وتوزيع الأثاث بما يحقق أقصى راحة للضيوف.",
    "idea_en": "Panoramic guest bedroom with sweeping glazed views, motorized solar shading integration, and acoustic comfort zoning.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -690,7 +753,11 @@
     "Lumion"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "bathroom",
@@ -713,10 +780,10 @@
    "tags": [
     "تصميم داخلي"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "حمام ماستر بتكسيات رخامية متصلة، كابينة شاور زجاج سيكوريت مع أطقم وخلاطات دفن جروهي الألمانية وحوض رخامي معلق.",
    "idea_en": "Luxury master bathroom with floor-to-ceiling porcelain slabs, frameless glass shower enclosure, Grohe concealed brassware, and floating vanity.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -732,7 +799,11 @@
     "D5 Render"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "boss-desk",
@@ -755,10 +826,10 @@
    "tags": [
     "تجاري"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "بيئة عمل تنفيذية راقية بتكسيات خشبية داكنة وجلسة اجتماعات مدمجة تعكس هوية الشركة وقوتها الإدارية.",
    "idea_en": "High-end corporate executive suite featuring rich wood paneling, acoustic integration, and executive meeting zone.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -775,7 +846,11 @@
     "D5 Render"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)"
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -783,7 +858,7 @@
    "client": "Private Client",
    "code": "KITCHEN.",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "kitchen-2026",
@@ -803,7 +878,7 @@
    "number": "018",
    "numbers": [],
    "place": "Sheikh Zayed, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -823,7 +898,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2026
+   "year": 2026,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -831,7 +910,7 @@
    "client": "Private Client",
    "code": "B.E.D.R.O.O.M.",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "bedroom-villa",
@@ -851,7 +930,7 @@
    "number": "019",
    "numbers": [],
    "place": "Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -870,7 +949,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2025
+   "year": 2025,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -878,7 +961,7 @@
    "client": "Private Client",
    "code": "R.E.C.E.P.T.I.O.N.",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "reception-sheikh-zayed",
@@ -896,7 +979,7 @@
    "number": "020",
    "numbers": [],
    "place": "Sheikh Zayed, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -915,7 +998,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2024
+   "year": 2024,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -923,7 +1010,7 @@
    "client": "Private Client",
    "code": "K.I.T.C.H.E.N",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "kitchen-mokattam",
@@ -943,7 +1030,7 @@
    "number": "021",
    "numbers": [],
    "place": "Mokattam, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -963,7 +1050,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -971,7 +1062,7 @@
    "client": "Private Client",
    "code": "B.E.D.R.O.O.M",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "bedroom-mokattam",
@@ -991,7 +1082,7 @@
    "number": "022",
    "numbers": [],
    "place": "Mokattam, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1010,7 +1101,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1018,7 +1113,7 @@
    "client": "Private Client",
    "code": "K.I.T.C.H.E.N",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "kitchen-mokattam-2",
@@ -1038,7 +1133,7 @@
    "number": "023",
    "numbers": [],
    "place": "Mokattam, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1057,7 +1152,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1065,7 +1164,7 @@
    "client": "Private Client",
    "code": "GUEST-SUITE",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "guest-suite",
@@ -1083,7 +1182,7 @@
    "number": "024",
    "numbers": [],
    "place": "Mokattam, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1102,7 +1201,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1110,7 +1213,7 @@
    "client": "Private Client",
    "code": "NEW MASTER ROOM",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "master-room-new",
@@ -1130,7 +1233,7 @@
    "number": "025",
    "numbers": [],
    "place": "Mokattam, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1149,7 +1252,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1157,7 +1264,7 @@
    "client": "Private Client",
    "code": "360 BATHROOM",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "bathroom-360",
@@ -1175,7 +1282,7 @@
    "number": "026",
    "numbers": [],
    "place": "Dokki, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1195,7 +1302,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1203,7 +1314,7 @@
    "client": "Private Client",
    "code": "MASTER BEDROOM",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "master-bedroom-cairo",
@@ -1223,7 +1334,7 @@
    "number": "027",
    "numbers": [],
    "place": "Cairo, Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1242,7 +1353,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1250,7 +1365,7 @@
    "client": "Private Client",
    "code": "KITCHEN SUGGESTION",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "kitchen-suggestion",
@@ -1268,7 +1383,7 @@
    "number": "028",
    "numbers": [],
    "place": "Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1288,7 +1403,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1296,7 +1415,7 @@
    "client": "Private Client",
    "code": "MODERN KITCHEN",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "modern-kitchen-2023",
@@ -1316,7 +1435,7 @@
    "number": "029",
    "numbers": [],
    "place": "Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1335,7 +1454,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1343,7 +1466,7 @@
    "client": "Private Client",
    "code": "MASTER BEDROOM",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "master-bedroom-2",
@@ -1361,7 +1484,7 @@
    "number": "030",
    "numbers": [],
    "place": "Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1380,7 +1503,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1388,7 +1515,7 @@
    "client": "Private Client",
    "code": "BOY'S BEDROOM",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "boys-bedroom",
@@ -1407,7 +1534,7 @@
    "number": "031",
    "numbers": [],
    "place": "Dokki, Cairo",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1426,7 +1553,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "area_m2": null,
@@ -1434,7 +1565,7 @@
    "client": "Private Client",
    "code": "KIDS ROOM",
    "code_note": null,
-   "decisions": [],
+   "decisions": null,
    "duration": null,
    "featured": false,
    "id": "kids-room",
@@ -1453,7 +1584,7 @@
    "number": "032",
    "numbers": [],
    "place": "Egypt",
-   "problem_ar": "",
+   "problem_ar": null,
    "sketch": null,
    "source": "Behance gallery, Dec 2026",
    "status": null,
@@ -1472,7 +1603,11 @@
    ],
    "type": "داخلي",
    "type_en": "Interior",
-   "year": 2023
+   "year": 2023,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "qabbani-factories",
@@ -1499,10 +1634,10 @@
     "تنفيذ",
     "مقاولات"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "الشغل هنا تنفيذ مش تصميم: إنشاء المبنيين، الأعمال الكهروميكانيكية والتشطيبات، ومتابعة الموقع لحد التسليم النهائي.",
    "idea_en": "Execution rather than design: constructing both buildings, the MEP works and the finishes, and running the site through to final handover.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -1524,7 +1659,11 @@
    "sketch": null,
    "print_lead": "a/qabbani-factories/print-lead.webp",
    "caption_ar": "تصور صناعي عام — لم يصل رسم أو صورة للمبنى، فالتصور يوضح نوع المبنى فقط.",
-   "caption_en": "Concept industrial visualisation: no drawing or photograph of the building was supplied, so this shows only the building type."
+   "caption_en": "Concept industrial visualisation: no drawing or photograph of the building was supplied, so this shows only the building type.",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "arabia-aluminium",
@@ -1551,10 +1690,10 @@
     "تنفيذ",
     "مقاولات"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "نفس نموذج الشغل الصناعي: إنشاء وتشطيب كامل ومتابعة على الموقع لحد التسليم.",
    "idea_en": "The same industrial model: construction, full finishing and site supervision through to handover.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -1576,7 +1715,11 @@
    "sketch": null,
    "print_lead": "a/arabia-aluminium/print-lead.webp",
    "caption_ar": "تصور معماري للمبنى — نفس المبنى بنفس النسب، والتغيير في التشطيب والموقع فقط.",
-   "caption_en": "Architectural visualisation of the building: same building and proportions, only the finish and the site completed."
+   "caption_en": "Architectural visualisation of the building: same building and proportions, only the finish and the site completed.",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "villa-giza",
@@ -1603,10 +1746,10 @@
     "لوحات تنفيذية",
     "واجهات"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "الشغل هنا تنفيذي بالكامل: شبكة محاور وقياسات ومناسيب، تفاصيل الواجهة، ولوحات الكهرباء للأرضي والبدروم — نفس اللوحات اللي في قسم اللوحات التنفيذية.",
    "idea_en": "Fully executional work: a structural grid with dimensions and levels, the facade details, and the electrical sheets for the ground floor and basement — the same sheets shown in the execution drawings section.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -1627,7 +1770,11 @@
    ],
    "code_note": null,
    "source": "Drive: villa drawings and Final Exterior renders (26 typical/dublex sheets, electrical set) + the four published execution sheets",
-   "sketch": null
+   "sketch": null,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "cafe-zed",
@@ -1654,10 +1801,10 @@
     "توزيع فراغات",
     "أثاث ومعدات"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "اللوحتين اللي في قسم اللوحات التنفيذية (D-07 و D-08) هما نفس الشغل: لوحة الأثاث والمعدات ولوحة الحركة المرقّمة.",
    "idea_en": "The two sheets in the execution drawings section (D-07 and D-08) are this same job: the furniture and equipment plan and the numbered circulation plan.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -1680,7 +1827,11 @@
    "sketch": null,
    "print_lead": "a/cafe-zed/print-lead.webp",
    "caption_ar": "تصور داخلي مستخرج من لوحة الأثاث والتوزيع — نفس المسقط ونفس التوزيع.",
-   "caption_en": "Interior visualisation derived from the furniture and layout sheet: same plan, same layout."
+   "caption_en": "Interior visualisation derived from the furniture and layout sheet: same plan, same layout.",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "madinaty-apartment",
@@ -1707,10 +1858,10 @@
     "مطبخ",
     "خامات"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "بدأت بتوزيع الفراغات، وبعدها تفاصيل كل غرفة: خشب دافئ مع بيج، إضاءة مخفية، ونجارة مخصوصة على المقاس.",
    "idea_en": "It started with the space planning, then the detail of each room: warm wood against beige, hidden lighting and joinery made to measure.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -1729,14 +1880,33 @@
    ],
    "code_note": null,
    "source": "Drive: Madinaty folder (kitchen renders, living room and bedroom design PDFs)",
-   "sketch": null
+   "sketch": null,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "haram-apartment",
    "pano": [
-    {"src": "a/haram-apartment/pano/1-reception.webp", "preview": "a/haram-apartment/pano/1-reception-preview.webp", "ar": "الريسبشن", "en": "Reception"},
-    {"src": "a/haram-apartment/pano/2-living.webp", "preview": "a/haram-apartment/pano/2-living-preview.webp", "ar": "المعيشة", "en": "Living room"},
-    {"src": "a/haram-apartment/pano/3-boys.webp", "preview": "a/haram-apartment/pano/3-boys-preview.webp", "ar": "غرفة الأولاد", "en": "Boys room"}
+    {
+     "src": "a/haram-apartment/pano/1-reception.webp",
+     "preview": "a/haram-apartment/pano/1-reception-preview.webp",
+     "ar": "الريسبشن",
+     "en": "Reception"
+    },
+    {
+     "src": "a/haram-apartment/pano/2-living.webp",
+     "preview": "a/haram-apartment/pano/2-living-preview.webp",
+     "ar": "المعيشة",
+     "en": "Living room"
+    },
+    {
+     "src": "a/haram-apartment/pano/3-boys.webp",
+     "preview": "a/haram-apartment/pano/3-boys-preview.webp",
+     "ar": "غرفة الأولاد",
+     "en": "Boys room"
+    }
    ],
    "number": "038",
    "featured": false,
@@ -1761,10 +1931,10 @@
     "نيوكلاسيك",
     "نجارة"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "النيوكلاسيك في الريسبشن اتوازن مع خطوط أهدى في المعيشة وغرفة الأولاد، وكل حاجة اترسمت بالتفصيل قبل التنفيذ.",
    "idea_en": "The neoclassical reception is balanced against quieter lines in the living room and the kids room, with every element drawn in detail before execution.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -1785,7 +1955,11 @@
    ],
    "code_note": null,
    "source": "Drive: Haram Apartment folder (Apartment.dwg, model PDF, three 360 renders)",
-   "sketch": null
+   "sketch": null,
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   },
   {
    "id": "saudi-detox-center",
@@ -1812,10 +1986,10 @@
     "الكود السعودي",
     "كونسبت"
    ],
-   "problem_ar": "",
+   "problem_ar": null,
    "idea_ar": "المشروع وقف عند مرحلة الكونسبت، وكل تفاصيله متوافقة مع الكود السعودي.",
    "idea_en": "The project reached concept stage, with all of it designed to the Saudi code.",
-   "decisions": [],
+   "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
@@ -1839,7 +2013,11 @@
    "sketch": null,
    "print_lead": "a/saudi-detox-center/print-lead.webp",
    "caption_ar": "تصور خارجي مستخرج من المسقط المرفق — دور واحد كما في الرسم.",
-   "caption_en": "Exterior visualisation derived from the attached plan: single storey, as drawn."
+   "caption_en": "Exterior visualisation derived from the attached plan: single storey, as drawn.",
+   "stage": null,
+   "built": null,
+   "problem_en": null,
+   "site_media": null
   }
  ]
 }
