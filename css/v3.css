@@ -230,13 +230,11 @@ body.en .page .ln{clip-path:inset(0 100% 0 0)}
 .cgrid.three{grid-template-columns:.8fr 1.35fr .9fr}
 .lead p{margin:0 0 14px;font:700 .95rem/1.75 var(--ar);letter-spacing:.01em;text-transform:uppercase}
 .lead ul{margin:0 0 18px;padding-inline-start:18px;line-height:1.9;opacity:.92}
-.shot{border-radius:16px;overflow:hidden;position:relative;cursor:none;min-height:280px;background:#0002;clip-path:inset(0 0 0 0 round 16px)}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.shot{border-radius:16px;overflow:hidden;position:relative;cursor:none;min-height:280px;background:#0002}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),clip-path 1.1s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0 round 16px)}
 .shot:hover img{transform:scale(1.05)}
-.shot:not(.seen){clip-path:inset(100% 0 0 0 round 16px)}
-.shot:not(.seen) img{transform:scale(1.25)}
-.shot.seen{transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
-.shot.side.seen{transition-delay:.15s}
+.shot:not(.seen) img{clip-path:inset(100% 0 0 0 round 16px);transform:scale(1.25)}
+.shot.side.seen img{transition-delay:.15s}
 .gcard:not(.seen){opacity:0;transform:translateY(30px)}
 .gcard.seen{transition:opacity .7s var(--ease),transform .7s var(--spring),box-shadow .3s}
 .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
