@@ -455,7 +455,13 @@ body.en .cp-panel{transform:translateX(110%)}
   .chead,.cgrid,.cgrid.three{grid-template-columns:1fr;padding:16px;gap:16px}
   .card{position:relative;top:auto!important;margin-bottom:4vh}
   .shot{min-height:200px;cursor:pointer}
-  .tab{padding:0 16px;font-size:.78rem}
+  .marq{overflow:visible;mask:none;-webkit-mask:none}
+  .marq div{display:flex;animation:none;flex-wrap:wrap;white-space:normal;gap:8px 16px;transform:none;font-size:.82rem;width:100%;justify-content:flex-start}
+  .marq div .dup{display:none}
+  .marq div span::after{content:none;margin:0}
+  .tabs{gap:6px}
+  .tab{padding:0 12px;font-size:.74rem;max-width:52%}
+  .tab.tab2{flex:0 0 auto;max-width:none;padding:0 12px}
   .rail{display:none}
   .me-pola{display:none}
   .me-in{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;float:inline-end;margin:0 0 8px 12px;border:3px solid #fff;box-shadow:0 4px 10px #0003}
