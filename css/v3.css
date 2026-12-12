@@ -69,6 +69,7 @@ a{color:inherit}
 .chip{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:9px 16px;border-radius:99px;background:#fffaf0e6;color:var(--ink);font-weight:500;font-size:.95rem;box-shadow:0 6px 24px #0003}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--olive);animation:pulse 2s infinite}
 @keyframes pulse{50%{transform:scale(.6);opacity:.55}}
+@keyframes pop2{from{transform:scale(.86);opacity:0}}
 .giant{margin:0;color:var(--white);font:800 clamp(2.8rem,6.2vw,7rem)/1.04 var(--disp);letter-spacing:-.01em;text-shadow:0 2px 8px #00000059,0 4px 30px #0005;position:relative;z-index:3}
 .giant>span{display:block}
 .giant .row2{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
@@ -96,6 +97,17 @@ a{color:inherit}
 .play svg{width:16px;height:16px;fill:var(--ink)}
 
 /* cues */
+/* phones: the room's options as a menu, because the portrait crop hides most of the dots */
+.opts{display:none}
+@media (max-width:760px){
+  .opts{position:absolute;z-index:4;left:12px;right:12px;top:calc(var(--top) + 50px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+  .opts.on{opacity:1;pointer-events:auto}
+  .opt{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 6px;border:0;border-radius:99px;background:#fffaf0e6;color:var(--ink);font:700 .74rem var(--ar);box-shadow:0 5px 16px #00000040;white-space:nowrap;overflow:hidden;transition:transform .3s var(--spring),background .3s}
+  .opt:active{transform:scale(.96);background:var(--white)}
+  .opt i{width:7px;height:7px;border-radius:50%;background:var(--terra);flex:none}
+  .opt span{overflow:hidden;text-overflow:ellipsis}
+  .opts.on .opt{animation:pop2 .5s var(--spring) backwards;animation-delay:calc(var(--i,0)*60ms)}
+}
 .cue{position:absolute;z-index:4;bottom:28px;left:50%;transform:translateX(-50%);margin:0;display:flex;gap:8px;align-items:center;color:var(--white);font-weight:500;font-size:.9rem;padding:8px 14px;border-radius:99px;background:#1d1a1680;opacity:0;transition:opacity .5s}
 .cue.show{opacity:1}
 .cue svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;animation:bob 1.6s ease-in-out infinite}
