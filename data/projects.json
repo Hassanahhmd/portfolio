@@ -1396,7 +1396,7 @@
    "year": 2023
   },
   {
-   "id": "baxster-mivida",
+   "id": "retail-mivida",
    "number": "032",
    "featured": false,
    "code": "R.E.T.A.I.L",
@@ -1428,9 +1428,9 @@
     "before": [],
     "drawings": [],
     "renders": [
-     "a/baxster-mivida/1.webp",
-     "a/baxster-mivida/2.webp",
-     "a/baxster-mivida/3.webp"
+     "a/retail-mivida/1.webp",
+     "a/retail-mivida/2.webp",
+     "a/retail-mivida/3.webp"
     ],
     "after": [],
     "video": null
@@ -1443,9 +1443,9 @@
     "Site Supervision"
    ],
    "code_note": null,
-   "source": "CV, Selected Projects (Baxster Retail Store, Mivida) + Drive: Roove Mivida folder (site video 11/2025, shopfront section, MEP sheet)",
+   "source": "CV, Selected Projects (Retail Store, Mivida) + Drive: Roove Mivida folder (site video 11/2025, shopfront section, MEP sheet)",
    "sketch": null,
-   "print_lead": "a/baxster-mivida/print-lead.webp"
+   "print_lead": "a/retail-mivida/print-lead.webp"
   },
   {
    "id": "qabbani-factories",
@@ -1506,8 +1506,8 @@
    "category": "industrial",
    "type": "صناعي",
    "type_en": "Industrial",
-   "place": null,
-   "place_en": null,
+   "place": "العبور",
+   "place_en": "Obour",
    "year": null,
    "area_m2": null,
    "duration": null,
@@ -1529,7 +1529,8 @@
     "before": [],
     "drawings": [],
     "renders": [
-     "a/arabia-aluminium/1.webp"
+     "a/arabia-aluminium/1.webp",
+     "a/arabia-aluminium/2.webp"
     ],
     "after": [],
     "video": null
@@ -1543,7 +1544,9 @@
    "code_note": null,
    "source": "CV, Selected Projects (Industrial Factory — Arabia Aluminium)",
    "sketch": null,
-   "print_lead": "a/arabia-aluminium/print-lead.webp"
+   "print_lead": "a/arabia-aluminium/print-lead.webp",
+   "caption_ar": "تصور معماري للمبنى — نفس المبنى بنفس النسب، والتغيير في التشطيب والموقع فقط.",
+   "caption_en": "Architectural visualisation of the building: same building and proportions, only the finish and the site completed."
   },
   {
    "id": "villa-giza",
@@ -1622,8 +1625,8 @@
     "أثاث ومعدات"
    ],
    "problem_ar": "",
-   "idea_ar": "اللوحتين اللي في قسم اللوحات التنفيذية (D-06 و D-07) هما نفس الشغل: لوحة الأثاث والمعدات ولوحة الحركة المرقّمة.",
-   "idea_en": "The two sheets in the execution drawings section (D-06 and D-07) are this same job: the furniture and equipment plan and the numbered circulation plan.",
+   "idea_ar": "اللوحتين اللي في قسم اللوحات التنفيذية (D-07 و D-08) هما نفس الشغل: لوحة الأثاث والمعدات ولوحة الحركة المرقّمة.",
+   "idea_en": "The two sheets in the execution drawings section (D-07 and D-08) are this same job: the furniture and equipment plan and the numbered circulation plan.",
    "decisions": [],
    "media": {
     "before": [],
@@ -1642,7 +1645,7 @@
     "FF&E"
    ],
    "code_note": null,
-   "source": "Published execution sheets D-06/D-07 (Café — West Cairo, Zed Park)",
+   "source": "Published execution sheets D-07/D-08 (Café — West Cairo, Zed Park)",
    "sketch": null
   },
   {
@@ -1778,7 +1781,11 @@
     "before": [],
     "drawings": [],
     "renders": [
-     "a/saudi-detox-center/1.webp"
+     "a/saudi-detox-center/1.webp",
+     "a/saudi-detox-center/2.webp",
+     "a/saudi-detox-center/3.webp",
+     "a/saudi-detox-center/4.webp",
+     "a/saudi-detox-center/5.webp"
     ],
     "after": [],
     "video": null
@@ -1791,7 +1798,9 @@
    "code_note": null,
    "source": "CV, experience (Saudi detox and rehabilitation centre, concept stage)",
    "sketch": null,
-   "print_lead": "a/saudi-detox-center/print-lead.webp"
+   "print_lead": "a/saudi-detox-center/print-lead.webp",
+   "caption_ar": "تصور خارجي مستخرج من المسقط المرفق — دور واحد كما في الرسم.",
+   "caption_en": "Exterior visualisation derived from the attached plan: single storey, as drawn."
   }
  ]
 }
