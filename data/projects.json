@@ -550,7 +550,8 @@
     "before": [],
     "drawings": [],
     "renders": [
-     "a/roof-design/1.webp"
+     "a/roof-design/1.webp",
+     "a/roof-design/2.webp"
     ],
     "after": [],
     "video": null
@@ -565,13 +566,31 @@
    "stage": "design+execution",
    "built": true,
    "problem_en": null,
-   "site_media": null,
+   "site_media": [
+    {
+     "src": "a/roof-design/site-1.webp",
+     "caption_ar": "الروف بعد التنفيذ: البرجولة الخشبية والبار بشرائح الخشب ورخام أسود، والزرع على الحواف.",
+     "caption_en": "The roof after execution: the timber pergola and the bar counter in wood slats with a black marble top, planting along the edge."
+    },
+    {
+     "src": "a/roof-design/site-2.webp",
+     "caption_ar": "لقطة تانية للبار بعد التنفيذ، والحوض والرفوف خلف الكاونتر.",
+     "caption_en": "Second view of the finished bar, with the sink and shelving behind the counter."
+    },
+    {
+     "src": "a/roof-design/site-3.webp",
+     "caption_ar": "أثناء التنفيذ: تركيب شرائح الخشب ورفوف البار قبل التشطيب النهائي.",
+     "caption_en": "During execution: fitting the wood slats and the bar shelving before the final finish."
+    }
+   ],
    "place_en": "Sheikh Zayed, E-Tapa",
    "captions_ar": [
-    "رندر نهاري للروف: برجولة خشبية بورد زهر، وبار Cafe BAR بشرائح خشب ورخام أسود، وطاولات وزرع على الحواف."
+    "رندر نهاري للروف: برجولة خشبية بورد زهر، وبار Cafe BAR بشرائح خشب ورخام أسود، وطاولات وزرع على الحواف.",
+    "نفس المشهد بالليل، بإضاءة البار المخفية والنيون."
    ],
    "captions_en": [
-    "Day render of the roof: a timber pergola with climbing roses, the Cafe BAR counter in wood slats and black marble, tables and planting along the edges."
+    "Day render of the roof: a timber pergola with climbing roses, the Cafe BAR counter in wood slats and black marble, tables and planting along the edges.",
+    "The same scene at night, with the concealed lighting and the neon."
    ]
   },
   {
@@ -2444,4 +2463,4 @@
    "site_media": null
   }
  ]
-  }
+}
