@@ -1,0 +1,32 @@
+name: roof-import
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images
+        run: |
+          set -e
+          mkdir -p a/roof-design
+          curl -sSL -o a/roof-design/1.webp "https://drive.google.com/uc?export=download&id=1KL1CZWmkducpUv4Xfy5hIo4IPmzZYlUW"
+          curl -sSL -o a/roof-design/2.webp "https://drive.google.com/uc?export=download&id=1ysyv8ybCYpObkH85IIBjHG0ezW26k3rT"
+          curl -sSL -o a/roof-design/site-1.webp "https://drive.google.com/uc?export=download&id=1UDPcfZXMhUvZW_oytoD0r12jCv-NYeqz"
+          curl -sSL -o a/roof-design/site-2.webp "https://drive.google.com/uc?export=download&id=1FUnPguhsRfSlXIfnQLNGyUw3UAjPpxN-"
+          curl -sSL -o a/roof-design/site-3.webp "https://drive.google.com/uc?export=download&id=1CJjGMTONkVIWBg98at3rayeMd9KE_tb1"
+          for f in a/roof-design/1.webp a/roof-design/2.webp a/roof-design/site-1.webp a/roof-design/site-2.webp a/roof-design/site-3.webp; do
+            head -c 4 "$f" | grep -q RIFF || { echo "not a webp: $f"; exit 1; }
+            echo "$f $(wc -c < "$f") bytes"
+          done
+      - name: Commit
+        run: |
+          git config user.name "roof-import"
+          git config user.email "actions@users.noreply.github.com"
+          git add a/roof-design
+          git commit -m "Add project 009 execution photos"
+          git push
