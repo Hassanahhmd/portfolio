@@ -1,0 +1,19 @@
+name: site patch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply patch
+        run: python3 -c "import base64;exec(base64.b64decode('aW1wb3J0IGlvCgpkZWYgcmVwbChwYXRoLCBvbGQsIG5ldywgY291bnQ9MSk6CiAgICBzID0gaW8ub3BlbihwYXRoLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgIGMgPSBzLmNvdW50KG9sZCkKICAgIGlmIGMgIT0gY291bnQ6CiAgICAgICAgcmFpc2UgU3lzdGVtRXhpdCgnTUlTTUFUQ0ggJXM6IGV4cGVjdGVkICVkLCBmb3VuZCAlZCcgJSAocGF0aCwgY291bnQsIGMpKQogICAgaW8ub3BlbihwYXRoLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMucmVwbGFjZShvbGQsIG5ldykpCiAgICBwcmludCgncGF0Y2hlZCcsIHBhdGgpCgpPTEQgPSAnJydhbHQ9IiR7ZXNjKGNhcHRpb24pfSIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGRlY29kaW5nPSJhc3luYyIgbG9hZGluZz0ibGF6eSI+PC9idXR0b24+JycnCk5FVyA9ICcnJ2FsdD0iJHsobVtFTiA/ICdjYXB0aW9uX2VuJyA6ICdjYXB0aW9uX2FyJ10pID8gJycgOiBlc2MoY2FwdGlvbil9IiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZGVjb2Rpbmc9ImFzeW5jIiBsb2FkaW5nPSJsYXp5Ij4keyhtW0VOID8gJ2NhcHRpb25fZW4nIDogJ2NhcHRpb25fYXInXSkgPyBgPHNwYW4gY2xhc3M9ImdhbC1jYXAiPiR7ZXNjKG1bRU4gPyAnY2FwdGlvbl9lbicgOiAnY2FwdGlvbl9hciddKX08L3NwYW4+YCA6ICcnfTwvYnV0dG9uPicnJwpyZXBsKCdqcy92My5qcycsIE9MRCwgTkVXKQoKQ1NTX0FERCA9ICdcbi8qIHNpdGUgcGhvdG9zIHByaW50IHRoZWlyIGNhcHRpb24gdW5kZXIgdGhlIHRpbGUsIHRoZSB3YXkgdGhlIHJlbmRlcnMgZG8gKi9cbi5jYXNlLXNpdGUgLmdhbC1jYXB7ZGlzcGxheTpibG9jaztmb250LXNpemU6Ljc0ZW07bGluZS1oZWlnaHQ6MS42O2NvbG9yOiM2YjY2NTY7cGFkZGluZzo3cHggOHB4IDlweDt0ZXh0LWFsaWduOnN0YXJ0fVxuJwpjc3MgPSBpby5vcGVuKCdjc3MvdjMuY3NzJywgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmlmICcuY2FzZS1zaXRlIC5nYWwtY2FwJyBub3QgaW4gY3NzOgogICAgaW8ub3BlbignY3NzL3YzLmNzcycsICdhJywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUoQ1NTX0FERCkKICAgIHByaW50KCdwYXRjaGVkIGNzcy92My5jc3MnKQoKcmVwbCgnaW5kZXguaHRtbCcsICdjc3MvdjMuY3NzP3Y9cjgnLCAnY3NzL3YzLmNzcz92PXI5JykKcmVwbCgnaW5kZXguaHRtbCcsICdqcy92My5qcz92PXI4JywgJ2pzL3YzLmpzP3Y9cjknKQo=').decode())"
+      - name: commit and push
+        run: |
+          git config user.name "Hassan Lasheen"
+          git config user.email "contact@hassanlasheen.net"
+          git add -A
+          git commit -m "Project 009: site-photo captions under the tiles like the renders (EN + AR); asset version r9"
+          git push
