@@ -29,7 +29,7 @@ Six full-screen painted scenes, one per part of the site, with clickable spots p
 5. **The materials table** (`#beyond`): each material is a spot, plus draggable prints.
 6. **The rooftop** (`#contact`): flickering bulbs, the phone opens WhatsApp, the tea glass opens email, Cairo clock.
 
-`print.html` is the A4 version (used as the CV link).
+`print.html` is the A4 version (the Portfolio link). `Hassan-Lasheen-CV.pdf` is the one-page CV (the CV link).
 
 ### Motion and speed (v4)
 - Only the scene on screen is rendered; the others are `hidden`, and their paintings load just before they are needed (on explicit navigation).
