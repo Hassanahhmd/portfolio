@@ -712,7 +712,7 @@ body.pj-open .quick-work{display:none}
 .case-badge{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:3px 10px}
 .case-facts{display:flex;flex-wrap:wrap;gap:4px 18px}.case-facts div{display:grid}.case-facts dd{margin:0;font-weight:700}
 .case-controls{display:flex;gap:8px;padding:12px}.case-controls button{border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 12px}.case-controls [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.case-site:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;padding:12px}.case-site button{padding:0;border:0}.case-site img{width:100%;height:auto}
+.case-site:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;padding:12px;align-items:start}.case-site button{padding:0;border:0;align-self:start;border-radius:10px;overflow:hidden;cursor:zoom-in}.case-site img{width:100%;height:auto;display:block}
 
 :lang(ar),:lang(ar) *{letter-spacing:0}
 :lang(ar) :is(.tab,.meta dt,.clock,.print .tt,.cp-label,.gcard small,.cmp-cap,.tr-k,.lang,.hero-feature){font-family:var(--ar);letter-spacing:0}
