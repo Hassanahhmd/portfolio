@@ -718,7 +718,6 @@ body.pj-open .quick-work{display:none}
  .contact{inset-inline:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));padding:0;width:auto;max-height:65dvh;overflow:auto;border-radius:20px 20px 0 0}
  .contact-handle{display:grid;place-content:center;justify-items:center;gap:6px;border:0;background:transparent;min-height:61px;width:100%;font:700 1.1rem var(--ar)}
  .contact-handle span{width:42px;height:4px;border-radius:8px;background:var(--olive)}
- .contact[data-collapsed=true] #contact-details{display:none}
  /* R2-8: on a phone the painting is cropped to the tea table and the phone, so his face rides on the top of
     the contact sheet instead of being lost off the frame. */
  .contact-face{display:block;position:absolute;top:7px;inset-inline-start:12px;width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--paper);box-shadow:0 4px 12px #0005}
@@ -886,3 +885,49 @@ body:not(.fonts-ready) .hero{visibility:hidden}
 
 /* 3. the contact sheet portrait is a square head crop now, so it needs no vertical nudge */
 .contact-face{object-position:50% 50%}
+
+/* A small, usable threshold between the portfolio's scenes. */
+.next-cue{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:max-content;min-height:44px;padding:3px 14px;color:var(--white);background:var(--ink);border:1px solid #fffaf075;border-radius:99px;text-decoration:none;font:500 .84rem/1.3 var(--ar);box-shadow:0 2px 10px #1d1a1633;transition:border-color .2s,background .2s}
+.next-cue svg{width:13px;height:13px;fill:none;stroke:var(--sand);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.next-cue:is(:hover,:focus-visible){background:var(--olive3);border-color:var(--sand)}
+.scene>.next-cue{position:absolute;z-index:5;left:50%;bottom:14px;translate:-50% 0}
+:is(#s-works,#s-beyond)>.cue.show{bottom:65px}
+.projects-next{display:grid;justify-items:center;padding:0 16px clamp(28px,7vh,66px);text-align:center}
+.scene.is-on>.next-cue svg,.projects.on .next-cue svg{animation:next-nudge 2.4s ease-in-out 3}
+@keyframes next-nudge{0%,27%,67%,100%{transform:none}47%{transform:translateY(3px)}}
+@media(max-width:760px){
+ .scene>.next-cue{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+ :is(#s-works,#s-beyond)>.cue.show{bottom:calc(112px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 24px);font-size:.78rem;text-align:center}
+ #s-journey .board{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+ #s-about>.next-cue{position:relative;left:auto;bottom:auto;translate:none;display:flex;margin:0 auto calc(66px + env(safe-area-inset-bottom,0px))}
+ #s-about>.about-card{margin-bottom:14px}
+ .projects-next{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.next-cue,.scene.is-on>.next-cue svg,.projects.on .next-cue svg{animation:none;transition:none}}
+@media(min-width:761px){#s-beyond .g2{bottom:clamp(102px,13vh,155px)}}
+@media(max-width:760px){
+ #s-works>.open-btn{bottom:calc(114px + env(safe-area-inset-bottom,0px))}
+ #s-works>.cue.show{display:none}
+ #s-journey .board{top:clamp(148px,24dvh,232px);bottom:auto;max-height:29dvh}
+}
+/* Match the scene-title treatment without putting a dark plate over either painting. */
+.scene:is(#s-journey,#s-beyond) .giant::before,
+.scene:is(#s-journey,#s-beyond) .giant .w::before{content:none}
+.scene:is(#s-journey,#s-beyond) .giant{color:var(--white);text-shadow:0 1px 2px #1d1a16,0 2px 5px #1d1a16b3}
+
+/* Contact: only the grip captures dragging; the details below it can scroll normally. */
+.contact-dock{display:contents}
+@media(max-width:760px){
+ .contact-dock{display:block;position:absolute;z-index:3;inset:var(--top) 0 calc(56px + env(safe-area-inset-bottom,0px));overflow:hidden;pointer-events:none}
+ .contact-dock>.contact{--grip:61px;display:grid;grid-template-rows:var(--grip) minmax(0,1fr);max-height:min(65dvh,100%);bottom:0;overflow:hidden;pointer-events:auto;translate:0 var(--sheet-offset,0px);transition:translate .32s var(--ease),opacity .35s ease}
+ .contact-dock>.contact[data-collapsed=true]{translate:0 var(--sheet-offset,calc(100% - var(--grip) - 3px))}
+ .contact-dock>.contact.is-dragging{transition:none}
+ .contact-handle{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+ .contact.is-dragging .contact-handle{cursor:grabbing}
+ .contact-handle:focus-visible{outline-offset:-4px!important}
+ .contact-face{pointer-events:none;width:52px;height:52px;top:5px}
+ #contact-details{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+ #s-contact.scenic-frame .cam::before{content:"";position:absolute;inset:-22px;background:linear-gradient(180deg,#1d1a1660,#1d1a1678),url(../scenes/07-contact-1280.webp) 72% 50% / cover no-repeat;filter:blur(22px);pointer-events:none}
+ #s-contact.scenic-frame .bg{inset:var(--scenic-top) 0 auto;height:var(--scenic-height);mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 90%,transparent)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.contact-dock>.contact{transition:none}}
