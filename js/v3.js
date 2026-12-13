@@ -62,6 +62,12 @@ const STOPS = [
 const TOOLS = ['AutoCAD 2019', 'Revit 2021', 'SketchUp', '3ds Max 2021', 'Lumion 2022', 'D5 Render 2025'];
 const COLORS = ['#b8562f', '#1f5c5a', '#6f7a3c', '#9a6a26', '#2b2620', '#7d3b22', '#164644', '#55602c'];
 const CAT = { architectural: ['معماري', 'Architecture'], interior: ['داخلي', 'Interior'], retail: ['تجاري', 'Commercial'], industrial: ['صناعي', 'Industrial'] };
+/* the project's fixed fields: one status, one project type, and the disciplines it sits in */
+const STATUS = { built: ['منفّذ', 'Built'], proposed: ['تصميم مقترح', 'Proposed design'], in_progress: ['قيد التنفيذ', 'In progress'], design_supervision: ['تصميم وإشراف تنفيذ', 'Design & site supervision'] };
+const SECTOR = { residential: ['سكني', 'Residential'], commercial: ['تجاري', 'Commercial'], industrial: ['صناعي', 'Industrial'] };
+const DISC = { architecture: ['معماري', 'Architecture'], interior: ['تصميم داخلي', 'Interior design'], fitout: ['تشطيب وإشراف', 'Fit-out and supervision'] };
+const label = pair => (pair ? t(pair[0], pair[1]) : '');
+const statusLabel = p => label(STATUS[p.status_key]);
 
 let projects = [], imageSizes = {};
 function sizeAttrs(src) { const [w,h] = imageSizes[src] || [800,600]; return `width="${w}" height="${h}"`; }
@@ -748,24 +754,20 @@ function closeArc() {
 }
 
 /* ---------- projects: folder cards that stack while you scroll ---------- */
-const PROJECT_STAGES = {
-  design:['تصميم','Design'], 'design+execution':['تصميم وتنفيذ','Design and fit-out'], execution:['تنفيذ','Fit-out']
-};
 /* R2-9: every line of a project story comes from the project's own data and is left out when the data is
    empty. The columns are the ones in data/projects-todo.csv, so filling that file fills these lines.
    Nothing here is ever filled in by the site itself. */
+/* the extra lines inside the open project file: the size and the duration, and the design decisions.
+   Status, year, type and place are on the fact line, and the challenge, scope and outcome are in caseBlock,
+   so none of them is printed twice. */
 function story(p) {
-  const stage = PROJECT_STAGES[p.stage];
-  const badge = p.built === true ? t('منفّذ','Built') : (p.stage === 'design' || p.built === false) ? t('تصميم','Design') : '';
   const duration = typeof p.duration === 'object' && p.duration ? p.duration[EN ? 'en' : 'ar'] : p.duration;
   const months = p.duration_months ? `${p.duration_months} ${t('شهر','months')}` : null;
-  const facts = [[t('المساحة','Area'),p.area_m2 ? `${p.area_m2} ${t('م²','m²')}` : null], [t('المدة','Duration'),months || duration], [t('السنة','Year'),p.year], [t('المرحلة','Stage'),stage && t(...stage)]].filter(([,value]) => value);
-  const problem = p[EN ? 'problem_en' : 'problem_ar'];
-  const result = p[EN ? 'result_en' : 'result_ar'];
+  const facts = [[t('المساحة','Area'),p.area_m2 ? `${p.area_m2} ${t('م²','m²')}` : null], [t('المدة','Duration'),months || duration]].filter(([,value]) => value);
   const one = p[EN ? 'decision_en' : 'decision_ar'];
   const decisions = [one, ...(Array.isArray(p.decisions) ? p.decisions : []).map(d => typeof d === 'string' ? d : d?.[EN ? 'en' : 'ar'])].filter(Boolean).slice(0,3);
-  if (!(badge || facts.length || problem || decisions.length || result)) return '';
-  return `<section class="case-story">${badge ? `<strong class="case-badge">${esc(badge)}</strong>` : ''}${facts.length ? `<dl class="case-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}${problem ? `<h4>${t('التحدي','The brief')}</h4><p>${esc(problem)}</p>` : ''}${decisions.length ? `<h4>${t('قرارات التصميم','Design decisions')}</h4><ul>${decisions.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}${result ? `<h4>${t('النتيجة','Result')}</h4><p>${esc(result)}</p>` : ''}</section>`;
+  if (!(facts.length || decisions.length)) return '';
+  return `<section class="case-story">${facts.length ? `<dl class="case-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}${decisions.length ? `<h4>${t('قرارات التصميم','Design decisions')}</h4><ul>${decisions.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}</section>`;
 }
 function mediaPanels(p, renders) {
   const title = p[EN ? 'title_en' : 'title_ar'];
@@ -785,43 +787,92 @@ function buildHeroCards() {
     return `<button type="button" class="hero-feature" data-open="${esc(p.id)}" aria-label="${esc(t('افتح مشروع ', 'Open project ') + title)}">${src ? `<img src="${esc(src)}" alt="" width="120" height="90" decoding="async" loading="lazy">` : ''}<span>${esc(title)}</span></button>`;
   }).join('');
  }
+/* the card's one fact line: status · year · type · place. A part the data has not got is left out,
+   never shown as an empty slot. */
+function caseLine(p) {
+  const st = statusLabel(p);
+  const bits = [st, p.year, label(SECTOR[p.sector]), p.place && (EN ? p.place_en || p.place : p.place)].filter(Boolean);
+  if (!bits.length) return '';
+  return `<p class="case-line">${bits.map((b, i) => (i === 0 && st ? `<b>${esc(b)}</b>` : esc(b))).join('<i aria-hidden="true">·</i>')}</p>`;
+}
+function caseRole(p) {
+  const role = p[EN ? 'role_en' : 'role_ar'];
+  return role ? `<p class="case-role"><span>${esc(t('الدور', 'Role'))}</span> ${esc(role)}</p>` : '';
+}
+/* the scope block that replaced the all-caps paragraph: the challenge, the scope of work, the outcome.
+   Each line is left out when the project has no data for it. */
+function caseBlock(p) {
+  const problem = p[EN ? 'problem_en' : 'problem_ar'];
+  const scope = p[EN ? 'scope_en' : 'scope_ar'] || p[EN ? 'idea_en' : 'idea_ar'];
+  const outcome = p[EN ? 'outcome_en' : 'outcome_ar'];
+  if (!(problem || scope || outcome)) return '';
+  return `<section class="case-story">${problem ? `<h4>${esc(t('التحدي', 'Challenge'))}</h4><p>${esc(problem)}</p>` : ''}${scope ? `<h4>${esc(t('نطاق العمل', 'My scope'))}</h4><p>${esc(scope)}</p>` : ''}${outcome ? `<h4>${esc(t('النتيجة', 'Outcome'))}</h4><p>${esc(outcome)}</p>` : ''}</section>`;
+}
+/* the archive filters: three groups, and more than one choice can be on at a time.
+   Choices inside a group are OR-ed, the groups are AND-ed, so two groups narrow the list. */
+const MAPS = { discipline: DISC, sector: SECTOR, status: STATUS };
+const FILTER_GROUPS = [
+  { key: 'discipline', label: ['التخصص', 'Discipline'], opts: ['architecture', 'interior', 'fitout'] },
+  { key: 'sector', label: ['نوع المشروع', 'Project type'], opts: ['residential', 'commercial', 'industrial'] },
+  { key: 'status', label: ['الحالة', 'Status'], opts: ['built', 'proposed', 'in_progress', 'design_supervision'] }
+];
+const activeFilters = { discipline: new Set(), sector: new Set(), status: new Set() };
+function filterValues(p) {
+  const fallback = p.category === 'architectural' ? ['architecture'] : p.category === 'industrial' ? ['fitout'] : ['interior'];
+  return {
+    discipline: p.disciplines && p.disciplines.length ? p.disciplines : fallback,
+    sector: p.sector ? [p.sector] : [],
+    status: p.status_key ? [p.status_key] : []
+  };
+}
+function buildFilters() {
+  /* a language switch rebuilds this row, so the choices already on stay on */
+  $('#filters').innerHTML = FILTER_GROUPS.map(g => `<div class="fgroup" role="group" aria-label="${esc(label(g.label))}"><span class="flabel" aria-hidden="true">${esc(label(g.label))}</span>${g.opts.map(o => `<button type="button" data-g="${g.key}" data-v="${o}" aria-pressed="${activeFilters[g.key].has(o)}">${esc(label(MAPS[g.key][o]))}</button>`).join('')}</div>`).join('') +
+    `<button type="button" class="fclear" data-fclear${FILTER_GROUPS.some(g => activeFilters[g.key].size) ? '' : ' hidden'}>${esc(t('مسح المرشحات', 'Clear filters'))}</button>`;
+}
+function applyFilters(announce = true) {
+  $$('#grid .gcard').forEach(c => {
+    const p = projects.find(x => x.id === c.dataset.open); if (!p) return;
+    const v = filterValues(p);
+    const show = FILTER_GROUPS.every(g => !activeFilters[g.key].size || v[g.key].some(x => activeFilters[g.key].has(x)));
+    c.classList.toggle('out', !show);
+  });
+  const any = FILTER_GROUPS.some(g => activeFilters[g.key].size);
+  const clear = $('[data-fclear]'); if (clear) clear.hidden = !any;
+  if (!announce) return;
+  const shown = $$('#grid .gcard:not(.out)').length;
+  live(t(`${shown} مشروع ظاهر`, `${shown} projects shown`));
+}
 function buildProjects() {
   const st = $('#stack'), feat = projects.filter(p => p.featured);
   st.innerHTML = feat.map((p, i) => {
-    const title = EN ? p.title_en : p.title_ar, sum = EN ? p.summary_en : p.summary_ar, idea = EN ? p.idea_en : p.idea_ar;
-    const cat = CAT[p.category] || ['', ''];
+    const title = EN ? p.title_en : p.title_ar, sum = EN ? p.summary_en : p.summary_ar;
+    /* the right-hand column carries the client and the tools; status, year, type and place sit in the
+       single line under the title, so nothing is printed twice */
     const meta = [
-      [t('النوع', 'TYPE'), EN ? cat[1] : cat[0]],
       [t('العميل', 'CLIENT'), p.client],
-      p.place ? [t('المكان', 'PLACE'), EN ? p.place_en || p.place : p.place] : null,
-      p.status ? [t('الحالة', 'STATUS'), EN ? p.status_en || p.status : p.status] : null,
-      [t('الأدوات', 'TOOLS'), (p.tools || []).slice(0, 3).join(' · ')]
+      [t('الأدوات', 'TOOLS'), (p.tools || []).join(' · ')]
     ].filter(x => x && x[1]);
-    const points = (EN ? p.tools || [] : p.tags || []).slice(0, 4);
-    const tags = [...(p.tools || []), ...(EN ? [] : p.tags || [])];
-    const loop = [...tags.map(x => `<span>${esc(x)}</span>`), ...tags.map(x => `<span class="dup">${esc(x)}</span>`), ...tags.map(x => `<span class="dup">${esc(x)}</span>`)].join('');
     const r = p.media.renders || [];
     const shot = (src, k, cls = '') => `<div class="shot ${cls}" data-open="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(t('افتح ملف ', 'Open the file for ') + title)}"><img ${sizeAttrs(src)} src="${esc(src)}" alt="${esc(t('رندر من مشروع ', 'Render from ') + title)}${k ? ' ' + (k + 1) : ''}" loading="lazy" decoding="async"></div>`;
     return `<article class="card" style="--c:${COLORS[i % COLORS.length]};top:calc(var(--top) + 96px + ${i * 16}px)" data-i="${i}">
       <div class="tabs"><span class="tab">${esc(p.number)} · ${esc(title)}</span></div>
       <div class="sheetc">
-        <header class="chead"><div><h3>${esc(title)}</h3>${sum ? `<p class="sub">${esc(sum)}</p>` : ''}${story(p)}</div>
+        <header class="chead"><div><h3>${esc(title)}</h3>${sum ? `<p class="sub">${esc(sum)}</p>` : ''}${caseLine(p)}${caseRole(p)}</div>
           <dl class="meta">${meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></header>
         ${mediaPanels(p, `<div class="cgrid${r[1] ? ' three' : ''}">
-          <div class="lead">${idea && idea !== sum ? `<p>${esc(idea)}</p>` : ''}${points.length ? `<ul>${points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+          <div class="lead">${caseBlock(p)}
             <button class="more" type="button" data-open="${esc(p.id)}">${t('افتح الملف', 'Open the file')} <span aria-hidden="true">↗</span></button></div>
           ${r[0] ? shot(r[0], 0) : ''}${r[1] ? shot(r[1], 1, 'side') : ''}
         </div>`)}
-        <div class="marq" aria-hidden="true"><div>${loop}</div></div>
-        ${tags.length ? `<ul class="sr" aria-label="${t('أدوات ووسوم المشروع','Project tools and tags')}">${[...new Set(tags)].map(tag => `<li>${esc(tag)}</li>`).join('')}</ul>` : ''}
         <span class="dim" aria-hidden="true"></span>
       </div>
     </article>`;
   }).join('');
-  const cats = ['all', ...new Set(projects.map(p => p.category))];
-  $('#filters').innerHTML = cats.map((c, i) => `<button type="button" data-f="${c}" aria-pressed="${i === 0}">${esc(c === 'all' ? t('الكل', 'All') : t(CAT[c][0], CAT[c][1]))}</button>`).join('');
+  buildFilters();
   const cover = p => ['renders','after','drawings','before'].flatMap(k => p.media[k] || [])[0];
-  $('#grid').innerHTML = projects.map(p => `<button type="button" class="gcard" data-open="${esc(p.id)}" data-c="${esc(p.category)}">${cover(p) ? `<img src="${esc(cover(p))}" alt="" width="320" height="240" loading="lazy" decoding="async">` : `<span class="gcard-noimg" aria-hidden="true"><i>${esc(p.code || '')}</i></span>`}<b>${esc(EN ? p.title_en : p.title_ar)}</b><small>${esc(p.number)} · ${esc(t(CAT[p.category][0], CAT[p.category][1]))}</small></button>`).join('');
+  $('#grid').innerHTML = projects.map(p => `<button type="button" class="gcard" data-open="${esc(p.id)}" data-c="${esc(p.category)}">${cover(p) ? `<img src="${esc(cover(p))}" alt="" width="320" height="240" loading="lazy" decoding="async">` : `<span class="gcard-noimg" aria-hidden="true"><i>${esc(p.code || '')}</i></span>`}<b>${esc(EN ? p.title_en : p.title_ar)}</b><small>${esc(p.number)}${statusLabel(p) ? ' · ' + esc(statusLabel(p)) : ''}</small></button>`).join('');
+  applyFilters(false);     // the choices already on keep working after a rebuild
   watchShots();
 }
 // renders open like a curtain the first time they scroll into view
@@ -975,7 +1026,8 @@ function openFile(id) {
   const title = EN ? p.title_en : p.title_ar, cat = CAT[p.category] || ['', ''];
   $('#file-body').innerHTML = `<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
     <h3 id="file-t">${esc(title)}</h3>
-    ${(EN ? p.idea_en || p.summary_en : p.idea_ar || p.summary_ar) ? `<p>${esc(EN ? p.idea_en || p.summary_en : p.idea_ar || p.summary_ar)}</p>` : ''}
+    ${caseLine(p)}${caseRole(p)}
+    ${caseBlock(p)}
     ${story(p)}
     ${p.pano && p.pano.length ? panoHTML(p) : ''}
     ${p.sketch ? `<div class="cmp" dir="ltr">
@@ -986,7 +1038,7 @@ function openFile(id) {
     </div>` : ''}
     ${mediaPanels(p, `<div class="file-gal${p.wide ? ' has-plates' : ''}">${p.media.renders.map((src, i) => { const caps = (EN ? p.captions_en : p.captions_ar) || []; const plate = (p.wide || []).indexOf(i) > -1; return `<button type="button"${plate ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(caps[i] || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src)} src="${esc(src)}" alt="${caps[i] ? '' : esc((EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}">${caps[i] ? `<span class="gal-cap">${esc(caps[i])}</span>` : ''}</button>`; }).join('')}</div>`)}
     ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" style="opacity:.72;font-size:.85em;margin:.5em 0 0">${esc(EN ? p.caption_en : p.caption_ar)}</p>` : ''}
-    ${[p.client && `${t('العميل','Client')}: ${p.client}`, EN ? p.place_en : p.place, EN ? p.status_en : p.status, (p.tools || []).join(' · ')].some(Boolean) ? `<p class="plain">${[p.client && `${t('العميل','Client')}: ${p.client}`, EN ? p.place_en : p.place, EN ? p.status_en : p.status, (p.tools || []).join(' · ')].filter(Boolean).map(esc).join(' · ')}</p>` : ''}`;
+    ${[p.client && `${t('العميل','Client')}: ${p.client}`, (p.tools || []).join(' · ')].some(Boolean) ? `<p class="plain">${[p.client && `${t('العميل','Client')}: ${p.client}`, (p.tools || []).join(' · ')].filter(Boolean).map(esc).join(' · ')}</p>` : ''}`;
   if (p.pano && p.pano.length) requestAnimationFrame(() => initPano(p.pano));
   const cmpR = $('#file .cmp-r');
   if (cmpR) {
@@ -1265,7 +1317,7 @@ const HINT_FOR = [
   ['.print', () => t('اسحب الصورة على الترابيزة، أو دوس تكبّرها', 'Drag the print around, or click to enlarge it')],
   ['.tab2', () => t('انزل لكل المشاريع مرة واحدة', 'Jump to every project')],
   ['.shot, .gcard, .more', () => t('دوس تفتح ملف المشروع كامل', 'Click to open the full project file')],
-  ['[data-f]', () => t('فلتر المشاريع حسب النوع', 'Filter the projects by type')],
+  ['#filters button', () => t('رشّح المشاريع: التخصص والنوع والحالة، وأكتر من مرشح مع بعض', 'Filter the projects by discipline, type and status, more than one at a time')],
   ['.me-pola', () => t('ده أنا، حسن', "That's me, Hassan")],
   ['.brand', () => t('ارجع لأول الموقع', 'Back to the start')],
   ['[data-next]', el => el.getAttribute('aria-label')]
@@ -1386,8 +1438,9 @@ document.addEventListener('click', e => {
   const arcLink = e.target.closest('[data-arc]'); if (arcLink) { e.preventDefault(); return openArc(); }
   const nav = e.target.closest('.cp-nav a, .cp-cta'); if (nav) { e.preventDefault(); closeCompass(); const to = (nav.dataset.to || nav.getAttribute('href').slice(1)); setTimeout(() => go(to), calm ? 0 : 300); return; }
   const ra = e.target.closest('[data-rail]'); if (ra) { e.preventDefault(); return go(ra.dataset.rail, { pt: centre(ra) }); }
-  const f = e.target.closest('[data-f]');
-  if (f) { $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === f))); $$('.gcard').forEach(g => g.classList.toggle('out', f.dataset.f !== 'all' && g.dataset.c !== f.dataset.f)); return; }
+  const fb = e.target.closest('#filters button[data-g]');
+  if (fb) { const set = activeFilters[fb.dataset.g], v = fb.dataset.v; if (set.has(v)) set.delete(v); else set.add(v); fb.setAttribute('aria-pressed', String(set.has(v))); applyFilters(); return; }
+  if (e.target.closest('[data-fclear]')) { FILTER_GROUPS.forEach(g => activeFilters[g.key].clear()); $$('#filters button[data-g]').forEach(b => b.setAttribute('aria-pressed', 'false')); applyFilters(); return; }
   const next = e.target.closest('[data-next]');
   if (next && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
