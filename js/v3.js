@@ -775,7 +775,7 @@ function mediaPanels(p, renders) {
   if (!photos.length) return renders;
   return `<div class="case-media"><div class="case-controls" role="group" aria-label="${t('صور المشروع','Project media')}"><button type="button" data-media="render" aria-pressed="true">${t('الرندر','Renders')}</button><button type="button" data-media="site" aria-pressed="false">${t('الموقع واللوحات','Site and drawings')}</button></div><div data-panel="render">${renders}</div><div class="case-site" data-panel="site" hidden>${photos.map(m => {
     const caption = m[EN ? 'caption_en' : 'caption_ar'] || t('صورة موقع أو لوحة: ','Site photo or drawing: ') + title;
-    return `<button type="button" data-lb="${esc(m.src)}" data-cap="${esc(caption)}"><img src="${esc(m.src)}" alt="${esc(caption)}" width="800" height="600" decoding="async" loading="lazy"></button>`;
+    return `<button type="button" data-lb="${esc(m.src)}" data-cap="${esc(caption)}"><img src="${esc(m.src)}" alt="${(m[EN ? 'caption_en' : 'caption_ar']) ? '' : esc(caption)}" width="800" height="600" decoding="async" loading="lazy">${(m[EN ? 'caption_en' : 'caption_ar']) ? `<span class="gal-cap">${esc(m[EN ? 'caption_en' : 'caption_ar'])}</span>` : ''}</button>`;
   }).join('')}</div></div>`;
 }
 const HERO_COVERS = {"retail-mivida":"a/retail-mivida/featured-thumb.svg","facade":"a/facade/featured-thumb.svg","store":"a/store/featured-thumb.svg"};

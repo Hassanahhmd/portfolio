@@ -988,3 +988,6 @@ body:not(.fonts-ready) .hero{visibility:hidden}
 .file-in{max-height:calc(100dvh - 20px)}
 
 /* Pages deploy trigger 2026-12-13: no style change in this line. */
+
+/* site photos print their caption under the tile, the way the renders do */
+.case-site .gal-cap{display:block;font-size:.74em;line-height:1.6;color:#6b6656;padding:7px 8px 9px;text-align:start}
