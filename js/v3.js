@@ -6,11 +6,12 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const phone = () => innerWidth <= 760;
-let EN = false;
+const contactPortrait = () => phone() && innerWidth / innerHeight <= .75;
+let EN = true;
 const t = (ar, en) => (EN ? en : ar);
 
 /* ---------- scene config. Every x/y is a % of the painting (2560 x 1440), measured on Hassan's Gemini scenes. ---------- */
-const SCENES = ['home', 'works', 'about', 'journey', 'beyond', 'contact'];
+const SCENES = ['home', 'works', 'journey', 'beyond', 'about', 'contact'];
 const IMG_RATIO = 2560 / 1440;
 // where each painting stays centred when the screen crops it (phones pan from here)
 const FOCAL = { home: 0.78, works: 0.72, about: 0.66, journey: 0.3, beyond: 0.5, contact: 0.66 };
@@ -230,6 +231,12 @@ function geo(scene) {
      the scene is the screen, so nothing is ever shown inside a dark border and no object sits outside the paint. */
   const el = sceneEl(scene), W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
   let dw, dh; if (W / H > IMG_RATIO) { dw = W; dh = W / IMG_RATIO; } else { dh = H; dw = H * IMG_RATIO; }
+  if (scene === 'contact' && contactPortrait()) {
+    // A cover crop on a tall phone cannot hold both Hassan and the tray. Wider framing uses the same picture.
+    dw = W / .41; dh = dw / IMG_RATIO;
+    const fx = pan[scene] ?? (dw * .72 - W / 2) / (dw - W);
+    return { W, H, dw, dh, ox: (W - dw) * fx, oy: (H - dh) * .5, fx, fy: .5, scenicFrame: true };
+  }
   const fx = W / H > IMG_RATIO ? 0.5 : panOf(scene);
   const fy = W / H > IMG_RATIO ? 0.5 : 0.5;
   return { W, H, dw, dh, ox: (W - dw) * fx, oy: (H - dh) * fy, fx, fy };
@@ -240,6 +247,11 @@ function layout(scene) {
   const g = geo(scene);
   const bg = $('.bg', el);
   if (bg) bg.style.objectPosition = `${g.fx * 100}% ${g.fy * 100}%`;
+  if (scene === 'contact') {
+    el.classList.toggle('scenic-frame', !!g.scenicFrame);
+    el.style.setProperty('--scenic-height', g.scenicFrame ? `${g.dh}px` : '100%');
+    el.style.setProperty('--scenic-top', g.scenicFrame ? `${g.oy}px` : '0px');
+  }
   $$('[data-x]', el).forEach(n => {
     if ('deskOnly' in n.dataset && phone()) { n.style.left = n.style.top = n.style.width = n.style.height = ''; n.classList.remove('off'); return; }
     let [l, t2] = toPx(g, +n.dataset.x, +n.dataset.y);
@@ -426,10 +438,6 @@ function homeUI() {
   if (!Hint.hover) Hint.scene();
   $('#spots').classList.toggle('on', done);
   $('#home-opts').classList.toggle('on', done && current === 'home');
-  /* R3: the scroll cue is back. It is the first thing the room asks for; once he has come back up from the
-     work, the room asks him to pick something instead. */
-  $('#home-cue').classList.toggle('show', !homeScrolled && current === 'home');
-  $('#spot-cue').classList.toggle('show', homeScrolled && current === 'home');
 }
 
 /* ---------- dust in the light: a few motes drifting through the current scene ---------- */
@@ -492,11 +500,11 @@ function ensureScene(id) {
 async function go(id, opts = {}) {
   if (id === 'work') return openProjects();
   if (!SCENES.includes(id)) id = 'home';
+  if (busy) return;
   if (!opts.keepWindows) closeWindows();
   ensureScene(id);
-  if ($('#projects').classList.contains('on')) closeProjects(true);
+  if (projectsOpen()) closeProjects(true);
   if (id === current) { layout(id); if (!opts.noHash) setHash(id); return; }
-  if (busy) return;
   busy = true;
   await Promise.race([ensureScene(id), new Promise(resolve => setTimeout(resolve, 65))]);
   const prev = current, from = sceneEl(prev), to = sceneEl(id);
@@ -537,6 +545,7 @@ async function go(id, opts = {}) {
     }, 600);
   }
   Dust.move();
+  if (opts.focus || from.contains(document.activeElement)) to.focus({ preventScroll: true });
 
   $('#where').textContent = nameOf(id); pageTitle(id); syncCompassName();
   $$('.cp-nav a').forEach(a => a.setAttribute('aria-current', String(a.dataset.to === id)));
@@ -558,12 +567,20 @@ function step(dir) {
     return;
   }
   if (current === 'works' && dir > 0) return dive();
+  if (current === 'journey' && dir < 0) return openProjects({ fromEnd: true });
   const i = SCENES.indexOf(current) + dir;
   if (i >= 0 && i < SCENES.length) go(SCENES[i]);
 }
 
 /* wheel, keys, swipe */
-let wheelAcc = 0, wheelLock = 0, homeLastWheel = 0;
+let wheelAcc = 0, wheelLock = 0;
+const projectsOpen = () => $('#projects').classList.contains('on');
+const projectBottom = () => {
+  const p = $('#projects');
+  return p.scrollHeight - p.clientHeight - p.scrollTop <= 3;
+};
+const nextJourney = () => go('journey', { focus: true });
+let projectWheelAt = 0, projectWheelReady = false, projectWheelDelta = 0;
 function scrollableInside(el, dy) {
   for (; el && el !== document.body; el = el.parentElement) {
     if (el.scrollHeight > el.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) {
@@ -574,6 +591,17 @@ function scrollableInside(el, dy) {
   return false;
 }
 addEventListener('wheel', e => {
+  if (projectsOpen() && !modalOpen()) {
+    const at = performance.now();
+    if (at - projectWheelAt > 300) { projectWheelReady = projectBottom(); projectWheelDelta = 0; }
+    projectWheelAt = at;
+    if (!projectBottom() || e.deltaY < 0) projectWheelReady = false;
+    if (projectWheelReady && Math.abs(e.deltaX) < e.deltaY) {
+      projectWheelDelta += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+      if (projectWheelDelta >= 80) { projectWheelReady = false; wheelLock = Date.now() + 900; nextJourney(); }
+    }
+    return;
+  }
   if (overlayOpen()) return;
   if (scrollableInside(e.target, e.deltaY)) return;
   if (current === 'home') {
@@ -596,12 +624,23 @@ addEventListener('wheel', e => {
   if (Math.abs(wheelAcc) > 90 && Date.now() > wheelLock) { wheelLock = Date.now() + 1100; step(Math.sign(wheelAcc)); wheelAcc = 0; }
   clearTimeout(scrollableInside.t); scrollableInside.t = setTimeout(() => (wheelAcc = 0), 200);
 }, { passive: true });
-let ty = null;
-addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+let swipe = null;
+addEventListener('touchstart', e => {
+  swipe = e.touches.length === 1 && !e.target.closest('.contact') ? {
+    x: e.touches[0].clientX, y: e.touches[0].clientY,
+    projectEnd: projectsOpen() && projectBottom() && !modalOpen(),
+    scrollTop: e.target.closest('#s-about')?.scrollTop
+  } : null;
+}, { passive: true });
+addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
 addEventListener('touchend', e => {
-  if (ty == null || overlayOpen()) return;
-  const dy = ty - e.changedTouches[0].clientY; ty = null;
-  if (Math.abs(dy) < 50 || scrollableInside(e.target, dy)) return;
+  const start = swipe; swipe = null;
+  if (!start || e.touches.length) return;
+  const touch = e.changedTouches[0], dy = start.y - touch.clientY;
+  if (Math.abs(dy) < 50 || Math.abs(touch.clientX - start.x) > Math.abs(dy)) return;
+  if (projectsOpen() && !modalOpen()) { if (start.projectEnd && dy > 0 && projectBottom()) nextJourney(); return; }
+  if (overlayOpen() || scrollableInside(e.target, dy)) return;
+  if (start.scrollTop != null && Math.abs((e.target.closest('#s-about')?.scrollTop ?? start.scrollTop) - start.scrollTop) > 3) return;
   step(Math.sign(dy));
 }, { passive: true });
 addEventListener('keydown', e => {
@@ -612,11 +651,17 @@ addEventListener('keydown', e => {
     if ($('#compass').classList.contains('on')) return closeCompass();
     if ($('#projects').classList.contains('on')) return closeProjects();
   }
-  if (overlayOpen() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  if (modalOpen() || e.target.closest?.('#s-contact .contact') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  if (projectsOpen()) {
+    if (!e.repeat && projectBottom() && ['ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); nextJourney(); }
+    return;
+  }
+  if (['ArrowDown','PageDown','ArrowUp','PageUp'].includes(e.key) && scrollableInside(e.target, ['ArrowDown','PageDown'].includes(e.key) ? 1 : -1)) return;
   if (['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && document.activeElement === document.body)) { e.preventDefault(); step(1); }
   if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
 });
-const overlayOpen = () => ['#compass', '#file', '#lb', '#projects', '#tour'].some(s => $(s).classList.contains('on'));
+const modalOpen = () => ['#compass', '#file', '#lb', '#tour'].some(s => $(s).classList.contains('on'));
+const overlayOpen = () => projectsOpen() || modalOpen();
 /* R2-3: changing scene closes whatever was open over the old one. The tour drives its own scene changes,
    so it is left alone while it is the one moving. */
 function closeWindows() {
@@ -640,7 +685,7 @@ function dive() {
   }, 600);
 }
 let projectTrigger = null;
-function openProjects() {
+function openProjects({ fromEnd = false } = {}) {
   const p = $('#projects');
   if (p.classList.contains('on')) return;
   closeWindows();
@@ -650,10 +695,11 @@ function openProjects() {
   if (!$('#stack').children.length) buildProjects();
   p.classList.add('on');
   document.body.classList.add('pj-open');
-  p.scrollTop = 0;
+  p.scrollTop = fromEnd ? p.scrollHeight : 0;
+  projectWheelAt = 0; projectWheelReady = false;
   setHash('work');
   $('#where').textContent = nameOf('work'); pageTitle('work'); syncCompassName();
-  requestAnimationFrame(() => $('.pj-h', p).focus({ preventScroll: true }));
+  requestAnimationFrame(() => (fromEnd ? $('.projects-next .next-cue') : $('.pj-h', p)).focus({ preventScroll: true }));
   setTimeout(() => { if (p.classList.contains('on')) $('#world').classList.add('asleep'); }, 700);   // nothing behind an opaque page needs to draw
   Tick.add(stackJob);
   Hint.scene();
@@ -740,7 +786,7 @@ function buildProjects() {
         <span class="dim" aria-hidden="true"></span>
       </div>
     </article>`;
-  }).join('') + `<p style="text-align:center;margin:0"><button class="tab-btn" type="button" id="to-about" style="margin:auto">${t('اللي بعده: أنا مين', 'Next: About')}</button></p>`;
+  }).join('');
   const cats = ['all', ...new Set(projects.map(p => p.category))];
   $('#filters').innerHTML = cats.map((c, i) => `<button type="button" data-f="${c}" aria-pressed="${i === 0}">${esc(c === 'all' ? t('الكل', 'All') : t(CAT[c][0], CAT[c][1]))}</button>`).join('');
   const cover = p => ['renders','after','drawings','before'].flatMap(k => p.media[k] || [])[0];
@@ -938,7 +984,7 @@ function syncCompassName() {
   $('#compass-btn').setAttribute('aria-label', t('افتح البوصلة. إنت دلوقتي في: ', 'Open the menu. You are on: ') + nameOf(id));
 }
 function buildNav() {
-  const items = ['home','works','about','journey','beyond','contact'];   // R2-4: one entry for the work; #work stays an alias
+  const items = SCENES;   // R2-4: one entry for the work; #work stays an alias
   $('#cp-nav').innerHTML = items.map((id, i) => `<li><a href="#${hashOf(id)}" data-to="${id}" style="--i:${i}" aria-current="${id === current}"><small>0${i + 1}</small>${esc(id === 'work' ? t('كل المشاريع','All projects') : nameOf(id))}</a></li>`).join('');
 }
 let cpFocus = null;
@@ -1173,7 +1219,7 @@ const HINT_FOR = [
   ['[data-f]', () => t('فلتر المشاريع حسب النوع', 'Filter the projects by type')],
   ['.me-pola', () => t('ده أنا، حسن', "That's me, Hassan")],
   ['.brand', () => t('ارجع لأول الموقع', 'Back to the start')],
-  ['#to-about', () => t('كمّل على الدفتر', 'Go on to the sketchbook')]
+  ['[data-next]', el => el.getAttribute('aria-label')]
 ];
 const Hint = {
   el: null, txt: null, cur: '', hover: null, back: 0,
@@ -1209,6 +1255,62 @@ const Hint = {
   }
 };
 
+/* ---------- touch/mouse drag for the phone contact sheet ---------- */
+function initContactSheet() {
+  const sheet = $('#s-contact .contact'), handle = $('.contact-handle', sheet), details = $('#contact-details');
+  const isCollapsed = () => sheet.dataset.collapsed === 'true';
+  const setCollapsed = (collapsed, focus = false) => {
+    if (focus && collapsed && details.contains(document.activeElement)) handle.focus();
+    sheet.dataset.collapsed = String(collapsed);
+    handle.setAttribute('aria-expanded', String(!collapsed));
+    details.inert = phone() && collapsed;
+  };
+  const breakpoint = matchMedia('(max-width:760px)');
+  breakpoint.addEventListener('change', () => setCollapsed(isCollapsed()));
+  setCollapsed(isCollapsed());
+  let drag = null, suppressClick = false;
+  handle.addEventListener('pointerdown', e => {
+    if (!phone() || !e.isPrimary || e.button !== 0) return;
+    suppressClick = false;
+    const travel = Math.max(0, sheet.offsetHeight - handle.offsetHeight - sheet.clientTop);
+    const y = sheet.getBoundingClientRect().top - sheet.parentElement.getBoundingClientRect().bottom + sheet.offsetHeight;
+    drag = { id: e.pointerId, y: e.clientY, initial: Math.min(travel, Math.max(0, y)), travel, moved: false };
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return;
+    const dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dy) < 7) return;
+    drag.moved = true;
+    sheet.classList.add('is-dragging');
+    sheet.style.setProperty('--sheet-offset', `${Math.min(drag.travel, Math.max(0, drag.initial + dy))}px`);
+  });
+  const end = (e, cancel = false) => {
+    if (drag?.id !== e.pointerId) return;
+    const d = drag; drag = null;
+    if (d.moved) {
+      suppressClick = true;
+      const dy = e.clientY - d.y;
+      const threshold = Math.max(32, Math.min(72, d.travel * .2));
+      if (!cancel && Math.abs(dy) >= threshold) setCollapsed(dy > 0, true);
+    }
+    sheet.classList.remove('is-dragging');
+    if (d.moved && !calm) void sheet.offsetHeight; // snap from the real drag position
+    sheet.style.removeProperty('--sheet-offset');
+  };
+  handle.addEventListener('pointerup', end);
+  handle.addEventListener('pointercancel', e => end(e, true));
+  handle.addEventListener('lostpointercapture', e => end(e, true));
+  handle.addEventListener('click', e => {
+    if (suppressClick && e.detail) { suppressClick = false; return; }
+    setCollapsed(!isCollapsed(), true);
+  });
+  handle.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault(); setCollapsed(e.key === 'ArrowDown');
+  });
+}
+
 /* ---------- clicks everywhere ---------- */
 document.addEventListener('click', e => {
   if (e.target.closest('[data-closeprojects]')) return closeProjects();
@@ -1217,12 +1319,6 @@ document.addEventListener('click', e => {
     $('#pan-cue').dataset.seen = '1';
     Hint.show(t('اسحب يمين وشمال تشوف المشهد كله','Drag sideways to look around'), false);
     setTimeout(() => Hint.scene(), 4000);
-  }
-  const handle = e.target.closest('.contact-handle');
-  if (handle) {
-    const card = handle.closest('.contact'); const collapsed = card.dataset.collapsed !== 'true';
-    card.dataset.collapsed = String(collapsed); handle.setAttribute('aria-expanded', String(!collapsed));
-    return;
   }
   const media = e.target.closest('[data-media]');
   if (media) {
@@ -1241,7 +1337,11 @@ document.addEventListener('click', e => {
   const ra = e.target.closest('[data-rail]'); if (ra) { e.preventDefault(); return go(ra.dataset.rail, { pt: centre(ra) }); }
   const f = e.target.closest('[data-f]');
   if (f) { $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === f))); $$('.gcard').forEach(g => g.classList.toggle('out', f.dataset.f !== 'all' && g.dataset.c !== f.dataset.f)); return; }
-  if (e.target.closest('#to-about')) return go('about');
+  const next = e.target.closest('[data-next]');
+  if (next && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    return go(sceneForHash(next.dataset.next), { focus: true });
+  }
   if (e.target.closest('#all-btn')) return $('#archive').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
 });
 document.addEventListener('keydown', e => {
@@ -1293,6 +1393,7 @@ async function start() {
   $('#play').addEventListener('click', () => Sound.set(!Sound.on));
   $('#cp-sound').addEventListener('click', () => Sound.set(!Sound.on));
   $('#seek').addEventListener('input', e => { Sound.pos = +e.target.value; Sound.t0 = performance.now() - Sound.pos * 1000; });
+  initContactSheet();
   $('#open-board').addEventListener('click', dive);
   $('#sheet-glow').addEventListener('click', dive);
   $('#shake').addEventListener('click', () => { swingAll(1.4); Sound.jingle(); });
