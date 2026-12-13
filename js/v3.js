@@ -696,6 +696,8 @@ function openProjects({ fromEnd = false } = {}) {
   p.inert = false; p.hidden = false;
   if (!$('#stack').children.length) buildProjects();
   p.classList.add('on');
+  fitCards();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCards);   // the webfonts change the height a little
   document.body.classList.add('pj-open');
   p.scrollTop = fromEnd ? p.scrollHeight : 0;
   projectWheelAt = 0; projectWheelReady = false;
@@ -843,6 +845,20 @@ function revealInView() {
   $$('#projects .shot:not(.seen), #projects .gcard:not(.seen)').forEach(n => {
     const r = n.getBoundingClientRect();
     if (r.top < box.bottom + 80 && r.bottom > box.top - 80) n.classList.add('seen');
+  });
+}
+/* a card taller than the window cannot be pinned without its end staying off screen,
+   so it is left in the flow: it scrolls through in full and the next file comes after it.
+   Cards that do fit keep the folder stack. Called when the work opens and on resize. */
+function fitCards() {
+  const pj = $('#projects'); if (!pj) return;
+  const cards = $$('.card', pj); if (!cards.length) return;
+  if (innerWidth <= 760) { cards.forEach(c => c.classList.remove('flow')); return; }   // on a phone the cards already sit in the flow
+  const vh = innerHeight;
+  const base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 72;
+  cards.forEach((c, i) => {
+    const stickyTop = base + 96 + i * 16;                     // the same offset the card is built with
+    c.classList.toggle('flow', c.offsetHeight > vh - stickyTop - 16);
   });
 }
 function stackJob() {
@@ -1228,7 +1244,7 @@ const SCENE_HINT = {
   home0: ['اسحب لتحت','Scroll down'],
   home: ['دوس على أي حاجة في المرسم','Tap anything in the studio'],
   works: ['دوس على الورقة المنوّرة أو «افتح اللوحة» وادخل جوه الشغل', 'Click the glowing sheet or "Open the board" to dive into the work'],
-  projects: ['انزل لتحت والكروت هتتراص، ودوس على أي صورة تفتح المشروع', 'Scroll and the cards stack; click any image to open the project'],
+  projects: ['انزل وكل مشروع بيفتح كامل ورا التاني، ودوس على أي صورة تفتح الملف', 'Scroll and every project opens in full, then the next file; click any image to open it'],
   about: ['اقرا عني في الدفتر، وهز الحلقة تشوف البرامج اللي بشتغل بيها', 'Read about me in the sketchbook, and shake the ring to see my tools'],
   journey: ['دوس على كل علم برتقاني تشوف السنة دي حصل فيها إيه', 'Click each orange flag to see what happened that year'],
   beyond: ['اسحب الصور على الترابيزة، ودوس على أي خامة تعرف اسمها', 'Drag the prints around, and click a material to see its name'],
@@ -1443,7 +1459,7 @@ async function start() {
     homeTarget = homeP = 1; homeKey = ''; homeUI(); Tick.add(camJob);
   });
   $('#projects').addEventListener('scroll', () => Tick.add(stackJob), { passive: true });
-  addEventListener('resize', () => { $$('.card').forEach(c => delete c.dataset.st); Tick.add(stackJob); });
+  addEventListener('resize', () => { $$('.card').forEach(c => delete c.dataset.st); fitCards(); Tick.add(stackJob); });
   addEventListener('hashchange', () => route());
 addEventListener('popstate', () => {
   if ($('#file').classList.contains('on')) return closeFile();
@@ -1507,7 +1523,7 @@ const Tour = {
         sel: '#open-board', run: async () => { if (current !== 'works') await go('works'); } },
       { k: ['٣ · المشاريع', '3 · Projects'], t: ['كروت المشاريع', 'Project cards'],
         b: ['كل كارت مشروع: أحسن صورة، والفكرة، والعميل. اسحب لتحت والكروت بتتراكم فوق بعض زي ملفات على المكتب.',
-            'Every card is a project: its best image, the idea and the client. Scroll and the cards stack over each other like files on a desk.'],
+            'Every card is a project: its best image, the idea and the client. Scroll and each project opens in full, then the next file comes.'],
         sel: '#stack .card', run: async () => { if (!$('#projects').classList.contains('on')) openProjects(); } },
       { k: ['٤ · الأرشيف', '4 · Archive'], t: ['كل المشاريع', 'Every project'],
         b: ['وزرار «كل المشاريع» اللي فوق بيفتح الأرشيف: كل المشاريع مرتبة بالرقم، وتقدر تفلترها بالنوع: معماري، داخلي، تجاري، صناعي.',
