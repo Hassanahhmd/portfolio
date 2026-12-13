@@ -649,6 +649,7 @@ addEventListener('keydown', e => {
     if ($('#lb').classList.contains('on')) return closeLb();
     if ($('#file').classList.contains('on')) return closeFile();
     if ($('#compass').classList.contains('on')) return closeCompass();
+    if ($('#arc').classList.contains('on')) return closeArc();
     if ($('#projects').classList.contains('on')) return closeProjects();
   }
   if (modalOpen() || e.target.closest?.('#s-contact .contact') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
@@ -660,11 +661,12 @@ addEventListener('keydown', e => {
   if (['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && document.activeElement === document.body)) { e.preventDefault(); step(1); }
   if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
 });
-const modalOpen = () => ['#compass', '#file', '#lb', '#tour'].some(s => $(s).classList.contains('on'));
+const modalOpen = () => ['#compass', '#file', '#lb', '#tour', '#arc'].some(s => $(s).classList.contains('on'));
 const overlayOpen = () => projectsOpen() || modalOpen();
 /* R2-3: changing scene closes whatever was open over the old one. The tour drives its own scene changes,
    so it is left alone while it is the one moving. */
 function closeWindows() {
+  if ($('#arc').classList.contains('on')) closeArc();
   if ($('#file').classList.contains('on')) closeFile();
   if ($('#lb').classList.contains('on')) closeLb();
   if ($('#compass').classList.contains('on')) closeCompass();
@@ -705,6 +707,7 @@ function openProjects({ fromEnd = false } = {}) {
   Hint.scene();
 }
 function closeProjects(silent) {
+  if ($('#arc').classList.contains('on')) closeArc();
   const p = $('#projects');
   p.classList.remove('on'); p.inert = true; document.body.classList.remove('pj-open');
   $('#world').inert = false; $('#rail').inert = false;
@@ -714,6 +717,32 @@ function closeProjects(silent) {
   setTimeout(() => { if (!p.classList.contains('on')) p.hidden = true; }, 650);
   Hint.scene();
   if (!silent) { setHash(current); $('#where').textContent = nameOf(current); pageTitle(current); syncCompassName(); const target = projectTrigger; (target?.getClientRects().length && target !== document.body ? target : current === 'home' ? $('.quick-work') : $('.compass-btn')).focus(); }
+}
+
+/* ---------- the archive: off the work scroll, opened only from the All projects control ---------- */
+const arcOpen = () => $('#arc').classList.contains('on');
+let arcFromWork = false;
+function openArc() {
+  const a = $('#arc');
+  if (a.classList.contains('on')) return;
+  if (!$('#stack').children.length) buildProjects();
+  if ($('#compass').classList.contains('on')) closeCompass();
+  arcFromWork = $('#projects').classList.contains('on');
+  a.hidden = false;
+  if (arcFromWork) { $('#projects').inert = true; $('#all-btn').setAttribute('aria-expanded', 'true'); }
+  requestAnimationFrame(() => a.classList.add('on'));
+  $('#arc-panel').scrollTop = 0;
+  setTimeout(() => { if (a.classList.contains('on')) $('#arch-h').focus({ preventScroll: true }); }, 80);
+}
+function closeArc() {
+  const a = $('#arc');
+  if (!a.classList.contains('on')) return;
+  a.classList.remove('on');
+  $('#all-btn').setAttribute('aria-expanded', 'false');
+  if (arcFromWork) $('#projects').inert = false;
+  setTimeout(() => { if (!a.classList.contains('on')) a.hidden = true; }, 420);
+  const back = arcFromWork ? $('#all-btn') : $('#compass-btn');
+  back?.focus?.();
 }
 
 /* ---------- projects: folder cards that stack while you scroll ---------- */
@@ -985,7 +1014,11 @@ function syncCompassName() {
 }
 function buildNav() {
   const items = SCENES;   // R2-4: one entry for the work; #work stays an alias
-  $('#cp-nav').innerHTML = items.map((id, i) => `<li><a href="#${hashOf(id)}" data-to="${id}" style="--i:${i}" aria-current="${id === current}"><small>0${i + 1}</small>${esc(id === 'work' ? t('كل المشاريع','All projects') : nameOf(id))}</a></li>`).join('');
+  const rows = items.map(id => ({ id }));
+  rows.splice(items.indexOf('works') + 1, 0, { arc: true });   // the archive lives here now, not in the work scroll
+  $('#cp-nav').innerHTML = rows.map((r, i) => r.arc
+    ? `<li class="cp-arc"><a href="#archive" data-arc style="--i:${i}"><small aria-hidden="true">↗</small>${esc(t('أرشيف المشاريع', 'Project archive'))}<span class="cp-count">${projects.length}</span></a></li>`
+    : `<li><a href="#${hashOf(r.id)}" data-to="${r.id}" style="--i:${i}" aria-current="${r.id === current}"><small>0${items.indexOf(r.id) + 1}</small>${esc(nameOf(r.id))}</a></li>`).join('');
 }
 let cpFocus = null;
 function openCompass() {
@@ -1332,7 +1365,9 @@ document.addEventListener('click', e => {
   const lb = e.target.closest('[data-lb]'); if (lb) return openLb(lb.dataset.lb, lb.dataset.cap);
   if (e.target.closest('[data-closelb]') || e.target.id === 'lb') return closeLb();
   if (e.target.closest('[data-closefile]') || e.target.id === 'file') return closeFile();
+  if (e.target.closest('[data-closearc]')) return closeArc();
   if (e.target.closest('[data-close]')) return closeCompass();
+  const arcLink = e.target.closest('[data-arc]'); if (arcLink) { e.preventDefault(); return openArc(); }
   const nav = e.target.closest('.cp-nav a, .cp-cta'); if (nav) { e.preventDefault(); closeCompass(); const to = (nav.dataset.to || nav.getAttribute('href').slice(1)); setTimeout(() => go(to), calm ? 0 : 300); return; }
   const ra = e.target.closest('[data-rail]'); if (ra) { e.preventDefault(); return go(ra.dataset.rail, { pt: centre(ra) }); }
   const f = e.target.closest('[data-f]');
@@ -1342,7 +1377,7 @@ document.addEventListener('click', e => {
     e.preventDefault();
     return go(sceneForHash(next.dataset.next), { focus: true });
   }
-  if (e.target.closest('#all-btn')) return $('#archive').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  if (e.target.closest('#all-btn')) return openArc();
 });
 document.addEventListener('keydown', e => {
   const sh = e.target.closest?.('.shot[data-open]');
@@ -1475,13 +1510,13 @@ const Tour = {
             'Every card is a project: its best image, the idea and the client. Scroll and the cards stack over each other like files on a desk.'],
         sel: '#stack .card', run: async () => { if (!$('#projects').classList.contains('on')) openProjects(); } },
       { k: ['٤ · الأرشيف', '4 · Archive'], t: ['كل المشاريع', 'Every project'],
-        b: ['وتحت الكروت، كل المشاريع مرتبة بالرقم، وتقدر تفلترها بالنوع: معماري، داخلي، تجاري، صناعي.',
-            'Below the cards, every project in order, and you can filter by type: architecture, interior, commercial, industrial.'],
+        b: ['وزرار «كل المشاريع» اللي فوق بيفتح الأرشيف: كل المشاريع مرتبة بالرقم، وتقدر تفلترها بالنوع: معماري، داخلي، تجاري، صناعي.',
+            'The All projects button up top opens the archive: every project in order, and you can filter by type: architecture, interior, commercial, industrial.'],
         sel: '#filters', run: async () => { $('#all-btn')?.click(); } },
       { k: ['٥ · الملف', '5 · The file'], t: ['ملف المشروع', 'A project file'],
         b: ['دوس على أي مشروع يفتح ملف كامل: الرندرات، لوحة الأثاث، اللوحات التنفيذية، وبيانات المشروع في الآخر.',
             'Open any project for its full file: the renders, the layout board, the execution plates, and the project details at the end.'],
-        sel: '#grid .gcard', run: async () => { const g = $('#grid .gcard'), box = $('#projects'); if (g && box) box.scrollTo({ top: box.scrollTop + g.getBoundingClientRect().top - box.getBoundingClientRect().top - 110, behavior: calm ? 'auto' : 'smooth' }); } },
+        sel: '#grid .gcard', run: async () => { const g = $('#grid .gcard'), box = $('#arc-panel'); if (g && box) box.scrollTo({ top: box.scrollTop + g.getBoundingClientRect().top - box.getBoundingClientRect().top - 110, behavior: calm ? 'auto' : 'smooth' }); } },
       { k: ['٦ · اللغة', '6 · Language'], t: ['عربي وإنجليزي', 'Arabic and English'],
         b: ['الموقع كله بلغتين. الزرار ده بيقلب اللغة في أي مكان، ومن غير ما تسيب الصفحة.',
             'The whole site runs in two languages. This button flips it anywhere, without losing your place.'],

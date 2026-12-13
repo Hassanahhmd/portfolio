@@ -165,15 +165,23 @@
 
 <!-- the dive: the projects folder you land in after opening the board -->
 <section class="projects" id="projects" aria-label="Work" data-en-aria="Work" hidden data-ar-aria="الشغل">
-  <div class="pj-top"><h2 class="pj-h" tabindex="-1" data-en="Work" data-ar="الشغل">Work</h2><button type="button" class="pj-close" data-closeprojects data-en="Back" data-ar="رجوع">Back</button><button type="button" class="tab-btn" id="all-btn"><span data-en="All projects" data-ar="كل المشاريع">All projects</span> <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+  <div class="pj-top"><h2 class="pj-h" tabindex="-1" data-en="Work" data-ar="الشغل">Work</h2><button type="button" class="pj-close" data-closeprojects data-en="Back" data-ar="رجوع">Back</button><button type="button" class="tab-btn" id="all-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="arc"><span data-en="All projects" data-ar="كل المشاريع">All projects</span> <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
   <div class="stack" id="stack"></div>
-  <section class="archive" id="archive" aria-labelledby="arch-h">
-    <h3 id="arch-h" class="t2" data-en="Project archive" data-ar="أرشيف المشاريع">Project archive</h3>
-    <div class="filters" id="filters" role="group" aria-label="Filter projects" data-en-aria="Filter projects" data-ar-aria="فلترة المشاريع"></div>
-    <div class="grid" id="grid"></div>
-  </section>
   <div class="projects-next"><a class="next-cue" href="#journey" data-next="journey" aria-label="Scroll down: Journey" data-en-aria="Scroll down: Journey" data-ar-aria="اسحب لتحت: المشوار"><span data-en="Scroll down" data-ar="اسحب لتحت">Scroll down</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></a></div>
 </section>
+
+<!-- the archive: every project in order. It is not part of the work scroll; the All projects control up top opens it -->
+<div class="arc" id="arc" role="dialog" aria-modal="true" aria-labelledby="arch-h" hidden>
+  <div class="arc-shade" data-closearc aria-hidden="true"></div>
+  <div class="arc-panel" id="arc-panel">
+    <div class="arc-top">
+      <h2 class="t2 arc-h" id="arch-h" tabindex="-1" data-en="Project archive" data-ar="أرشيف المشاريع">Project archive</h2>
+      <button type="button" class="arc-x" data-closearc aria-label="Close the archive" data-en-aria="Close the archive" data-ar-aria="اقفل الأرشيف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects" data-en-aria="Filter projects" data-ar-aria="فلترة المشاريع"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
 
 <!-- custom cursor bubble -->
 <div class="bubble" id="bubble" aria-hidden="true"><span data-en="View" data-ar="شوف">View</span></div>
