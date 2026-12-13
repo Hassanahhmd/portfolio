@@ -248,8 +248,8 @@ body.en .page .ln{clip-path:inset(0 100% 0 0)}
 .shot:hover img{transform:scale(1.05)}
 .shot:not(.seen) img{clip-path:inset(100% 0 0 0 round 16px);transform:scale(1.25)}
 .shot.side.seen img{transition-delay:.15s}
-.gcard:not(.seen){opacity:0;transform:translateY(30px)}
-.gcard.seen{transition:opacity .7s var(--ease),transform .7s var(--spring),box-shadow .3s}
+#projects .gcard:not(.seen){opacity:0;transform:translateY(30px)}
+#projects .gcard.seen{transition:opacity .7s var(--ease),transform .7s var(--spring),box-shadow .3s}
 .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0 0 18px;font-size:.85rem}
 .meta dt{font:400 .72rem var(--mono);opacity:.7;letter-spacing:.06em}
@@ -261,7 +261,24 @@ body.en .page .ln{clip-path:inset(0 100% 0 0)}
 @keyframes marq{to{transform:translateX(50%)}}
 body.en .marq div{animation-name:marqL}
 @keyframes marqL{to{transform:translateX(-50%)}}
-.archive{padding:4vh clamp(16px,5vw,80px) 12vh}
+/* the archive sits outside the work scroll: the All projects control opens it over the page */
+.arc{position:fixed;inset:0;z-index:66;visibility:hidden;opacity:0;transition:opacity .35s var(--ease),visibility .35s}
+.arc.on{visibility:visible;opacity:1}
+.arc[hidden]{display:block}
+.arc-shade{position:absolute;inset:0;background:#1d1a1680}
+.arc-panel{position:absolute;inset:0;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 clamp(16px,5vw,80px) calc(48px + env(safe-area-inset-bottom,0px));transform:translateY(24px);transition:transform .45s var(--ease)}
+.arc.on .arc-panel{transform:none}
+.arc-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 0 14px;background:var(--paper)}
+.arc-h{margin:0;font-size:clamp(1.6rem,5vw,2.3rem)}
+.arc-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:transform .4s var(--spring)}
+.arc-x:hover{transform:rotate(90deg)}
+.arc-x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none}
+.arc .filters{margin:0 0 20px}
+@media(min-width:761px){
+ .arc-panel{inset:min(7vh,56px) 0 auto 50%;translate:-50% 0;width:min(1120px,92vw);max-height:86vh;border-radius:22px;box-shadow:0 40px 90px -30px #1d1a16a6;padding:0 clamp(22px,3vw,42px) 6vh}
+ .arc-top{padding:22px 0 18px}
+}
+@media(prefers-reduced-motion:reduce){.arc,.arc-panel,.arc-x{transition:none}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .filters button{height:38px;padding:0 16px;border-radius:99px;border:1.5px solid var(--ink);background:none;font-weight:500}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -329,6 +346,10 @@ body.en .cp-panel{transform:translateX(110%)}
 .compass.on .cp-nav a{opacity:1;transform:none;transition-delay:calc(var(--i)*60ms + .25s)}
 .cp-nav small{font:400 .75rem var(--mono);color:var(--terra)}
 .cp-nav a:hover,.cp-nav a[aria-current=true]{color:var(--terra)}
+/* the archive: one extra line in the compass, a step smaller than the scenes */
+.cp-nav .cp-arc a{font-size:clamp(1.05rem,2vw,1.45rem);color:var(--ink2)}
+.cp-nav .cp-arc a:hover,.cp-nav .cp-arc a:focus-visible{color:var(--terra)}
+.cp-nav .cp-arc a .cp-count{font:400 .72rem var(--mono);color:var(--ink2);opacity:.65;margin-inline-start:2px}
 .cp-social{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:14px 0}
 .cp-social a{font-weight:700;text-decoration:none;border-bottom:1.5px solid}
 .cp-sound{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1d1a1622;padding-top:14px}
