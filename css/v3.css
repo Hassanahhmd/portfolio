@@ -886,6 +886,8 @@ body:not(.fonts-ready) .hero{visibility:hidden}
    where there is room for it and the pointer can use it. */
 @media (max-width:760px){
   .hint{display:none}
+  /* five words in the compass row now (LinkedIn Behance Email Portfolio CV): a 12px gap and .9rem keep them on one line down to 360px */
+  .cp-social{gap:5px 12px;font-size:.9rem}
   :root{--top:64px}                                  /* the header row alone, no bar hanging under it */
   .brand{min-height:44px}                            /* his name is a link home: a 44px tap target */
  .brand-face{width:44px;height:44px}                /* R4: his portrait leads the row and is clearly visible */
