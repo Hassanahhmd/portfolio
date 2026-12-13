@@ -974,3 +974,5 @@ body:not(.fonts-ready) .hero{visibility:hidden}
 .file-gal img{aspect-ratio:auto}
 /* the file sheet uses the whole window height instead of 90vh, so more of it is on screen at once */
 .file-in{max-height:calc(100dvh - 20px)}
+
+/* Pages deploy trigger 2026-12-13: no style change in this line. */
