@@ -235,6 +235,9 @@ function sizeAttrs(src) { const [w,h] = imageSizes[src] || [800,600]; return `wi
   const STATUS = { 'منفّذ وتسليم مفتاح': 'Completed · turnkey handover',
     'منفّذ': 'Built', 'منفّذ وتسليم': 'Built · handover', 'كونسبت': 'Concept',
     'كونسبت وتوزيع': 'Concept layout', 'لوحات تنفيذية': 'Execution drawings' };
+  /* the fixed status field: the same three values in both languages, so the two versions cannot drift */
+  const STATUSK = { ar: { built: 'منفّذ', proposed: 'تصميم مقترح', in_progress: 'قيد التنفيذ', design_supervision: 'تصميم وإشراف تنفيذ' },
+    en: { built: 'Built', proposed: 'Proposed design', in_progress: 'In progress', design_supervision: 'Design & site supervision' } };
   const LABELS = {
     ar: { type: 'النوع', place: 'المكان', year: 'السنة', status: 'الحالة', client: 'العميل', tools: 'الأدوات' },
     en: { type: 'Type', place: 'Location', year: 'Year', status: 'Status', client: 'Client', tools: 'Tools' }
@@ -262,7 +265,7 @@ function sizeAttrs(src) { const [w,h] = imageSizes[src] || [800,600]; return `wi
         [A.type, p.type, p.type_en, E.type],
         [A.place, p.place, PLACE[p.place] || p.place, E.place],
         [A.year, p.year, p.year, E.year],
-        [A.status, p.status, STATUS[p.status] || p.status, E.status],
+        [A.status, p.status_key ? STATUSK.ar[p.status_key] : p.status, p.status_key ? STATUSK.en[p.status_key] : (STATUS[p.status] || p.status), E.status],
         [A.client, p.client, p.client, E.client],
         [A.tools, (p.tools || []).join(' · '), (p.tools || []).join(' · '), E.tools]
       ].filter(r => r[1]);
@@ -273,7 +276,7 @@ function sizeAttrs(src) { const [w,h] = imageSizes[src] || [800,600]; return `wi
         ${(p.print_lead || ph[0]) ? `<img loading="lazy" decoding="async" ${sizeAttrs(p.print_lead || ph[0])} class="proj-img${p.print_lead ? ' contain' : ''}" src="${esc(p.print_lead || ph[0])}" alt="${esc(p.title_ar)}" data-en-alt="${esc(p.title_en)}">` : ''}
         ${ph.length > 1 ? `<div class="thumbs">${ph.slice(1, 5).map(s => `<img loading="lazy" decoding="async" ${sizeAttrs(s)} src="${esc(s)}" alt="">`).join('')}</div>` : ''}
         ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" data-en="${esc(p.caption_en || '')}">${esc(p.caption_ar || p.caption_en)}</p>` : ''}
-        <div class="two"><p data-en="${esc(p.idea_en || p.summary_en || '')}">${esc(p.idea_ar || p.summary_ar)}</p><dl>${rows.map(r => `<dt data-en="${esc(r[3])}">${esc(r[0])}</dt><dd data-en="${esc(r[2] || r[1])}">${esc(r[1])}</dd>`).join('')}</dl></div>
+        <div class="two"><p data-en="${esc(p.scope_en || p.idea_en || p.summary_en || '')}">${esc(p.scope_ar || p.idea_ar || p.summary_ar)}</p><dl>${rows.map(r => `<dt data-en="${esc(r[3])}">${esc(r[0])}</dt><dd data-en="${esc(r[2] || r[1])}">${esc(r[1])}</dd>`).join('')}</dl></div>
         <footer class="tb"><span class="no">${String(i + 2).padStart(2, '0')}</span><span data-en="${esc(p.title_en)}">${esc(p.title_ar)}</span><span class="mono">${esc(p.number)}</span><span class="mono">A4</span></footer>
       </section>`;
     }).join('');
