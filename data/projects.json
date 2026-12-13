@@ -521,25 +521,26 @@
    "category": "architectural",
    "type": "معماري",
    "type_en": "Architecture",
-   "status_key": "proposed",
+   "status_key": "built",
    "sector": "residential",
    "disciplines": [
     "architecture"
    ],
-   "role_ar": "التصميم المعماري وتنسيق الموقع",
-   "role_en": "Architectural and landscape design",
-   "scope_ar": "تصميم الروف: برجولات خشبية، منطقة نار وشواية، مع تفاصيل العزل المائي والحراري وتصريف مياه الأمطار.",
-   "scope_en": "Roof terrace design: wooden pergolas, a fire pit and a BBQ zone, with waterproofing, thermal insulation and rainwater drainage details.",
-   "place": null,
-   "year": null,
+   "role_ar": "التصميم والتنفيذ",
+   "role_en": "Design and execution",
+   "scope_ar": "تصميم وتنفيذ الروف: برجولة خشبية، وبار بشرائح خشب وسطح رخام أسود، ورفوف وزرع، مع تفاصيل العزل المائي وتصريف مياه الأمطار.",
+   "scope_en": "Design and execution of the roof terrace: timber pergola, cafe/bar counter in wood slats with a black marble top, shelving and planting, with waterproofing and rainwater drainage details.",
+   "place": "الشيخ زايد، إي-تابا",
+   "year": "2026",
    "area_m2": null,
    "duration": null,
    "status": null,
    "client": "Private Villa",
-   "summary_ar": "تنسيق موقع خارجي وبرجولات خشبية ومناطق شواء مع مراعاة العزل المائي والحراري للأسطح وتصريف مياه الأمطار.",
-   "summary_en": "Rooftop terrace featuring wooden pergolas.",
+   "summary_ar": "روف خارجي متكامل: برجولة خشبية، وبار بشرائح خشب ورخام أسود، ورفوف وزرع، مع العزل المائي والحراري وتصريف مياه الأمطار.",
+   "summary_en": "A complete outdoor roof terrace: timber pergola, bar counter in wood slats and black marble, shelving and planting, with waterproofing, thermal insulation and rainwater drainage.",
    "tags": [
-    "معماري"
+    "معماري",
+    "تنفيذ"
    ],
    "problem_ar": null,
    "idea_ar": "تنسيق موقع خارجي وبرجولات خشبية ومناطق شواء مع مراعاة العزل المائي والحراري للأسطح وتصريف مياه الأمطار.",
@@ -560,11 +561,18 @@
     "AutoCAD"
    ],
    "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)",
-   "stage": null,
-   "built": null,
+   "source": "Behance project ROOF DESIGN (behance.net/gallery/243825161) - renders and execution photos",
+   "stage": "design+execution",
+   "built": true,
    "problem_en": null,
-   "site_media": null
+   "site_media": null,
+   "place_en": "Sheikh Zayed, E-Tapa",
+   "captions_ar": [
+    "رندر نهاري للروف: برجولة خشبية بورد زهر، وبار Cafe BAR بشرائح خشب ورخام أسود، وطاولات وزرع على الحواف."
+   ],
+   "captions_en": [
+    "Day render of the roof: a timber pergola with climbing roses, the Cafe BAR counter in wood slats and black marble, tables and planting along the edges."
+   ]
   },
   {
    "id": "luxe-villa",
@@ -2436,4 +2444,4 @@
    "site_media": null
   }
  ]
-}
+  }
