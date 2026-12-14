@@ -356,7 +356,6 @@ a.btn{text-decoration:none}
 </div>
 
 <script>
-window.__DEMO__ = true;
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2747,6 +2746,139 @@ const PROJECT = {
 };
 
 ;
+/* Plan bridge — the client page accepts a plan from the survey:
+   ?p=DSL2.<base64 of the survey's plan JSON>
+   Decoded here into the same PROJECT shape the page already renders. */
+const PLAN = (function () {
+  const RATES = { base: 3200, wall: 2400, tall: 5400, top: 1450, splash: 1600,
+    sinkSet: 3400, hob: 4900, hood: 3200, hardware: 3900, accessories: 2600, install: 6800 };
+  const DISCOUNT = 5, DEPOSIT = 50;
+  const FINISH = {
+    w1: { ar: "HPL أبيض ساتان", en: "Satin White HPL", hex: "#F0EAE0" },
+    w2: { ar: "قشرة جوز طبيعي", en: "Natural Walnut Veneer", hex: "#6B4A32" },
+    w3: { ar: "دهان مطفي بيج", en: "Matte Beige Paint", hex: "#D8CDBB" },
+    w4: { ar: "HPL رمادي حجري", en: "Stone Grey HPL", hex: "#8E8B85" }
+  };
+  const KIND = { b: "base", w: "wall", t: "tall" };
+  const SHAPE = { rect: "مستقيم", L: "L", U: "U" };
+
+  function fromBase64(s) {
+    let t = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (t.length % 4) t += "="; // base64url often arrives unpadded
+    const bin = atob(t);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  /* returns { plan } or null */
+  function decode(text) {
+    const m = /DSL2\.([A-Za-z0-9+/=_-]+)/.exec(text || "");
+    if (!m) return null;
+    let o;
+    try { o = JSON.parse(fromBase64(m[1])); } catch (e) { return null; }
+    if (!o || typeof o.A !== "number") return null;
+    return {
+      v: o.v, shape: o.s, A: o.A, B: o.B, legA: o.la, legB: o.lb, h: o.h, t: o.t, finish: o.f,
+      openings: (o.o || []).map(a => ({ wall: a[0], kind: a[1], off: a[2], w: a[3] })),
+      units: (o.u || []).map(a => ({ wall: a[0], x: a[1], w: a[2], kindChar: a[3], doors: a[4], drawers: a[5], app: a[6] }))
+    };
+  }
+
+  /* price exactly as the survey computes it */
+  function priceOf(plan) {
+    const units = (plan.units || []).map(u => ({ wall: u.wall, x: u.x, w: u.w, kind: KIND[u.kindChar] || "base", doors: u.doors || 0, drawers: u.drawers || 0, app: u.app || "" }));
+    const len = a => a.reduce((t, u) => t + u.w, 0) / 1000;
+    const baseM = len(units.filter(u => u.kind === "base"));
+    const wallM = len(units.filter(u => u.kind === "wall"));
+    const tallN = units.filter(u => u.kind === "tall").length;
+    const hasSink = units.some(u => u.app === "sink");
+    const hasHob = units.some(u => u.app === "hob");
+    const hasHood = units.some(u => u.app === "hood");
+    const winW = (plan.openings || []).filter(o => o.kind === "w").reduce((t, o) => t + o.w, 0) / 1000; // openings are mm; splash is base minus windows, in metres
+    const splashM = Math.max(0, baseM - winW);
+    const lines = [];
+    const push = (name, qty, unit, each) => { if (qty > 0) lines.push({ name, qty: +qty.toFixed(2), unit, each }); };
+    push("وحدات سفلية", baseM, "م.ط", RATES.base);
+    push("وحدات علوية", wallM, "م.ط", RATES.wall);
+    push("عمود (ثلاجة/فرن)", tallN, "وحدة", RATES.tall);
+    push("سطح كوارتز كالاكاتا", baseM, "م.ط", RATES.top);
+    push("باكسبلاش", splashM, "م.ط", RATES.splash);
+    if (hasSink) push("حوض ستانلس وخلاط", 1, "طقم", RATES.sinkSet);
+    if (hasHob) push("مسطح بلت إن", 1, "قطعة", RATES.hob);
+    if (hasHood) push("شفاط بلت إن", 1, "قطعة", RATES.hood);
+    push("مفصلات وأدراج بلوم", 1, "طقم", RATES.hardware);
+    push("تنظيم داخلي وأكسسوارات", 1, "طقم", RATES.accessories);
+    push("توريد وتركيب", 1, "مقطوعية", RATES.install);
+    return { lines, units, baseM, wallM };
+  }
+
+  /* map the survey's wall indices onto the four sides the 3D draws */
+  function sideOf(i, n) {
+    if (n === 4) return ["back", "right", "front", "left"][i] || "back";
+    if (n === 6) return { 0: "back", 1: "right", 5: "left" }[i] || null; // L: the notch walls are not drawn
+    return { 0: "back", 1: "right", 3: "left" }[i] || null;               // U
+  }
+
+  function toProject(plan, opts) {
+    const A = plan.A, B = plan.B, D = Math.max(plan.la || 0, plan.lb || 0, 0);
+    const nWalls = plan.shape === "rect" ? 4 : plan.shape === "L" ? 6 : 8;
+    const p = priceOf(plan);
+    const fin = FINISH[plan.finish] || FINISH.w1;
+    const units = p.units.map(u => {
+      const side = sideOf(u.wall, nWalls);
+      if (!side) return null;
+      // the survey measures each wall from its own start corner; mirror the
+      // walls that run the other way so the 3D puts them where the plan does
+      let x = u.x;
+      if (side === "left") x = B - (u.x + u.w);
+      if (side === "front") x = A - (u.x + u.w);
+      return { wall: side, x: x, w: u.w, kind: u.kind, mat: "w1",
+        doors: u.doors || (u.kind === "tall" ? 1 : 2), drawers: u.drawers || 0,
+        app: u.app === "tallcol" ? "fridge+oven" : u.app };
+    }).filter(Boolean);
+
+    const today = new Date();
+    const iso = d => d.toISOString().slice(0, 10);
+    const valid = new Date(today.getTime() + 14 * 864e5);
+    const dims = (A / 1000).toFixed(2) + " × " + (B / 1000).toFixed(2) + " م";
+
+    return {
+      ref: opts.ref,
+      title: "مطبخ " + dims,
+      client: opts.client || "عميل",
+      date: iso(today),
+      validUntil: iso(valid),
+      currency: "ج.م",
+      phone: opts.phone,
+      room: { w: A, d: B, h: (plan.h || 270) * 10 },
+      materials: [
+        { id: "w1", ar: fin.ar, en: fin.en, code: "HPL-" + String(plan.finish || "w1").toUpperCase(), hex: fin.hex, use: "أبواب وأدراج الوحدات" },
+        { id: "st", ar: "كوارتز كالاكاتا", en: "Calacatta Quartz", code: "QTZ-CAL01", hex: "#EDE8DE", use: "سطح العمل" },
+        { id: "gl", ar: "زجاج أسود مطفي", en: "Matte Black Glass", code: "GLS-BK02", hex: "#2C2D2A", use: "الباكسبلاش" },
+        { id: "ss", ar: "ستانلس ستيل 304", en: "Stainless Steel 304", code: "SS-304", hex: "#B7BABE", use: "الحوض والشفاط والمقابض" },
+        { id: "pb", ar: "دهان مطفي بيج", en: "Matte Beige Paint", code: "PNT-BG07", hex: "#D8CDBB", use: "الحوائط" }
+      ],
+      units: units,
+      price: { lines: p.lines, discountPct: DISCOUNT, depositPct: DEPOSIT },
+      terms: [
+        "الأسعار تقديرية من المسح المبدئي وتتأكد بعد المعاينة على الطبيعة.",
+        "تشمل التوريد والتركيب داخل القاهرة.",
+        "مدة التنفيذ من 3 إلى 4 أسابيع من تاريخ التعاقد.",
+        "الأجهزة الكهربائية (الثلاجة والفرن) غير مشمولة في العرض.",
+        "العرض ساري حتى " + arDate(iso(valid)) + "."
+      ],
+      planShape: SHAPE[plan.shape] || plan.shape
+    };
+  }
+
+  const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  function arDate(iso) { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; }
+
+  return { decode, toProject, priceOf };
+})();
+
+;
 /* Client View — link codec and answer token.
    No server anywhere: the project lives in the URL hash, the client's answer
    comes back as a short code the desktop parses. */
@@ -2925,10 +3057,13 @@ const K3D = (function () {
     const dark = "#3A362E";
 
     // wall-local placement -> world box
+    const RW = P.room.w, RD = P.room.d;
     const at = (wall) => (u0, u1, d0, d1, y0, y1, hex, kind) => {
-      const b = wall === "back"
-        ? { x0: u0, x1: u1, z0: d0, z1: d1 }
-        : { x0: d0, x1: d1, z0: u0, z1: u1 };
+      let b;
+      if (wall === "back") b = { x0: u0, x1: u1, z0: d0, z1: d1 };
+      else if (wall === "right") b = { x0: RW - d1, x1: RW - d0, z0: u0, z1: u1 };
+      else if (wall === "front") b = { x0: u0, x1: u1, z0: RD - d1, z1: RD - d0 };
+      else b = { x0: d0, x1: d1, z0: u0, z1: u1 };
       b.y0 = y0; b.y1 = y1; b.hex = hex; b.kind = kind || "solid";
       return b;
     };
@@ -2944,7 +3079,7 @@ const K3D = (function () {
     flats.push({ x0: -60, x1: P.room.w, z0: -80, z1: 0, y0: 0, y1: P.room.h, hex: "#E9E0CE", kind: "wall" });
     flats.push({ x0: -80, x1: 0, z0: 0, z1: P.room.d, y0: 0, y1: P.room.h, hex: "#E4DAC5", kind: "wall" });
 
-    ["back", "left"].forEach(wall => {
+    ["back", "right", "front", "left"].forEach(wall => {
       const units = P.units.filter(u => u.wall === wall);
       const bases = units.filter(u => u.kind === "base");
       if (bases.length) {
@@ -3471,6 +3606,28 @@ const K3D = (function () {
   function boot() {
     if (boot.done) return; boot.done = true;
     const hash = location.hash || "";
+    // a plan handed over from the survey: ?p=DSL2.<base64>
+    const pm = /[?&]p=([A-Za-z0-9+/=_.\-]+)/.exec(location.search) || /[#&]p=([A-Za-z0-9+/=_.\-]+)/.exec(hash);
+    if (pm) {
+      const plan = PLAN.decode(decodeURIComponent(pm[1]));
+      if (!plan) {
+        document.body.innerHTML = "<p style='padding:40px;font-family:sans-serif;text-align:center'>كود الخطة مش سليم.</p>";
+        return;
+      }
+      const q = new URLSearchParams(location.search);
+      const P = PLAN.toProject(plan, {
+        ref: "DSL-" + CV.fnv(pm[1]).slice(0, 6).toUpperCase(),
+        client: q.get("c") || "",
+        phone: PROJECT.phone
+      });
+      qs("#studio").classList.remove("on");
+      qs("#client").classList.add("on");
+      qs("#cvBar").classList.add("on");
+      state.ver = CV.versionOf(pm[1]);
+      document.title = P.title + " — عرض " + P.ref;
+      renderClient(P);
+      return;
+    }
     if (window.__DEMO__ && !/[#&]d=/.test(hash)) {
       PROJECT.client = "عميل تجريبي";
       qs("#studio").classList.remove("on");
