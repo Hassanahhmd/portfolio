@@ -226,6 +226,7 @@ function applyLang() {
   syncCompassName();
   if (activeStop !== null) renderStop(activeStop);
   Sound.set(Sound.on);
+  if (fileId) openFile(fileId, true);   // an open project file redraws in the language just picked
   Hint.cur = ''; Hint.scene();
 }
 
@@ -1017,12 +1018,19 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pano-stage')?.c
 
 /* ---------- project file + lightbox ---------- */
 let lastFocus = null;
+let fileId = null;   // the project file on screen, so a language flip can redraw it in place, not only when reopened
 /* the window's own history entry is dropped without moving, so closing by hand never rewinds the scene */
 function dropWindowHistory() { try { if (history.state && history.state.hlFile) history.replaceState(null, '', location.href); } catch (e) {} }
-function openFile(id) {
+function openFile(id, again) {
   destroyPano();
   const p = projects.find(x => x.id === id); if (!p) return;
-  lastFocus = document.activeElement;
+  fileId = id;
+  /* again: the language flipped under an open file, so redraw it here in the new language and keep
+     the media tab, the compare slider and the scroll position the reader already had. */
+  const keepTab = again ? $('#file [data-media][aria-pressed="true"]')?.dataset.media : null;
+  const keepTop = again ? ($('#file .file-in')?.scrollTop || 0) : 0;
+  const keepCmp = again ? $('#file .cmp-r')?.value : null;
+  if (!again) lastFocus = document.activeElement;
   const title = EN ? p.title_en : p.title_ar, cat = CAT[p.category] || ['', ''];
   $('#file-body').innerHTML = `<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
     <h3 id="file-t">${esc(title)}</h3>
@@ -1046,12 +1054,23 @@ function openFile(id) {
     const set = () => box.style.setProperty('--p', cmpR.value + '%');
     cmpR.addEventListener('input', set); set();
   }
+  if (keepTab && keepTab !== 'render') {
+    const b = $('#file [data-media="' + keepTab + '"]');
+    if (b) {
+      const group = b.closest('.case-media');
+      $$('[data-media]', group).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      $$('[data-panel]', group).forEach(x => { x.hidden = x.dataset.panel !== keepTab; });
+    }
+  }
+  if (keepCmp) { const r = $('#file .cmp-r'); if (r) { r.value = keepCmp; r.dispatchEvent(new Event('input')); } }
+  if (keepTop) requestAnimationFrame(() => { const s = $('#file .file-in'); if (s) s.scrollTop = keepTop; });
   const f = $('#file'); f.hidden = false; document.body.classList.add('file-open'); requestAnimationFrame(() => f.classList.add('on'));
+  if (again) return;   // a redraw of the same window: no second history entry, no refocus, no blip
   try { history.pushState({ hlFile: id }, '', location.href); } catch (e) {}   // R2-3: Back closes this window
   setTimeout(() => $('.f-x').focus(), 60);
   Sound.blip(520);
 }
-function closeFile() { destroyPano(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); dropWindowHistory(); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
+function closeFile() { fileId = null; destroyPano(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); dropWindowHistory(); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
 let lbFocus = null;
 function openVideo(id, cap) {
   lbFocus = document.activeElement;
