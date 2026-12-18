@@ -1005,3 +1005,10 @@ body:not(.fonts-ready) .hero{visibility:hidden}
 }
 /* the helper pill sits just under the header on desktop, so it never overlaps the buttons */
 @media(min-width:761px){.hint,.hint.hot{top:calc(100% + 10px);transform:translateX(-50%);max-width:min(520px,60vw)}.hint.hot{transform:translateX(-50%) scale(1.03)}}
+
+/* phones: a labelled Menu button, and a calmer hero (sound lives in the menu, "See the work" is in the bottom bar) */
+.menu-word{display:none;font:700 .9rem/1 var(--ar)}
+@media(max-width:760px){
+  .menu-word{display:inline}
+  #s-home .hero-sound,#s-home>.next-cue{display:none}
+}
