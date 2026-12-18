@@ -559,7 +559,7 @@ async function go(id, opts = {}) {
   $$('[data-rail]').forEach(a => a.setAttribute('aria-current', String(a.dataset.rail === id)));
   syncMainNav();
   if (!opts.noHash) setHash(id);
-  live(nameOf(id));
+  live(nameOf(id)); panCue(id);
   if (!Hint.hover) Hint.scene();
   if (id === 'about' && !calm) setTimeout(() => swingAll(0.5), 700);
 
@@ -1509,6 +1509,30 @@ async function showFirstPainting(firstScene) {
   if (!calm) await new Promise(resolve => setTimeout(resolve, 80));
   loader.remove(); document.body.classList.remove('loading');
   document.fonts.ready.then(() => document.body.classList.add('fonts-ready'));
+  setTimeout(firstVisitTip, 1400);
+}
+/* first visit only: one short line that says the glowing dots are tappable (and, on a phone, that the scene drags sideways) */
+function firstVisitTip() {
+  const box = $('#tip');
+  try { if (!box || localStorage.getItem('hl-tip') === 'done' || current !== 'home' || overlayOpen()) return; } catch (e) { if (!box) return; }
+  $('#tip-t').textContent = phone()
+    ? t('اختار من الأزرار اللي فوق تتنقل في المرسم، أو اسحب لتحت تشوف الشغل', 'Pick a button at the top to explore the studio, or scroll down for the work')
+    : t('دوس على النقط المنوّرة في الرسمة تكتشف المرسم', 'Click the glowing dots in the painting to explore the studio');
+  box.hidden = false; requestAnimationFrame(() => box.classList.add('on'));
+  const off = () => {
+    box.classList.remove('on'); setTimeout(() => (box.hidden = true), 500);
+    try { localStorage.setItem('hl-tip', 'done'); } catch (e) {}
+    for (const ev of ['pointerdown', 'keydown', 'wheel']) removeEventListener(ev, off);
+  };
+  setTimeout(() => { for (const ev of ['pointerdown', 'keydown', 'wheel']) addEventListener(ev, off, { passive: true }); }, 600);
+  setTimeout(off, 12000);
+}
+/* phones: the first time you enter a scene, say that it drags sideways (the painting is wider than the screen) */
+const panCueSeen = new Set();
+function panCue(id) {
+  const c = $('#pan-cue'); if (!c || !phone() || id === 'home' || panCueSeen.has(id)) return;
+  panCueSeen.add(id); c.classList.add('show');
+  setTimeout(() => c.classList.remove('show'), 4500);
 }
 async function showImageFirst(scene) { if (scene === 'home') await Promise.race([ensureScene(scene),new Promise(resolve => setTimeout(resolve,600))]); }
 async function start() {
