@@ -221,7 +221,7 @@ function applyLang() {
   $('#lang').setAttribute('lang', EN ? 'ar' : 'en');
   pageTitle(document.body.classList.contains('pj-open') ? 'work' : current);
   splitGiant();
-  buildSpots(); buildFlags(); buildRing(); buildNav(); buildHeroCards(); if ($('#stack').children.length) buildProjects(); buildPrints(); buildRail();
+  buildSpots(); buildFlags(); buildRing(); buildNav(); buildHeroCards(); if ($('#stack').children.length) buildProjects(); buildPrints(); buildRail(); buildMainNav();
   $('#where').textContent = nameOf(document.body.classList.contains('pj-open') ? 'work' : current);
   syncCompassName();
   if (activeStop !== null) renderStop(activeStop);
@@ -557,6 +557,7 @@ async function go(id, opts = {}) {
   $('#where').textContent = nameOf(id); pageTitle(id); syncCompassName();
   $$('.cp-nav a').forEach(a => a.setAttribute('aria-current', String(a.dataset.to === id)));
   $$('[data-rail]').forEach(a => a.setAttribute('aria-current', String(a.dataset.rail === id)));
+  syncMainNav();
   if (!opts.noHash) setHash(id);
   live(nameOf(id));
   if (!Hint.hover) Hint.scene();
@@ -709,7 +710,7 @@ function openProjects({ fromEnd = false } = {}) {
   p.scrollTop = fromEnd ? p.scrollHeight : 0;
   projectWheelAt = 0; projectWheelReady = false;
   setHash('work');
-  $('#where').textContent = nameOf('work'); pageTitle('work'); syncCompassName();
+  $('#where').textContent = nameOf('work'); pageTitle('work'); syncCompassName(); syncMainNav();
   requestAnimationFrame(() => (fromEnd ? $('.projects-next .next-cue') : $('.pj-h', p)).focus({ preventScroll: true }));
   setTimeout(() => { if (p.classList.contains('on')) $('#world').classList.add('asleep'); }, 700);   // nothing behind an opaque page needs to draw
   Tick.add(stackJob);
@@ -725,6 +726,7 @@ function closeProjects(silent) {
   sceneEl(current).classList.remove('title-off');
   setTimeout(() => { if (!p.classList.contains('on')) p.hidden = true; }, 650);
   Hint.scene();
+  syncMainNav();
   if (!silent) { setHash(current); $('#where').textContent = nameOf(current); pageTitle(current); syncCompassName(); const target = projectTrigger; (target?.getClientRects().length && target !== document.body ? target : current === 'home' ? $('.quick-work') : $('.compass-btn')).focus(); }
 }
 
@@ -1305,6 +1307,16 @@ function magnetic() {
     el.addEventListener('pointerleave', () => (el.style.translate = ''));
   });
 }
+/* the visible menu in the header: one labelled link per part of the site, so nobody has to find the compass */
+function buildMainNav() {
+  const ids = SCENES.filter(id => id !== 'home').map(id => (id === 'works' ? 'work' : id));
+  $('#main-nav').innerHTML = ids.map(id => `<a href="#${hashOf(id === 'work' ? 'works' : id)}" data-mnav="${id}">${esc(nameOf(id))}</a>`).join('');
+  syncMainNav();
+}
+function syncMainNav() {
+  const id = document.body.classList.contains('pj-open') || current === 'works' ? 'work' : current;
+  $$('[data-mnav]').forEach(a => a.setAttribute('aria-current', String(a.dataset.mnav === id)));
+}
 /* the scene rail: six dots on the side, always one click from anywhere */
 function buildRail() {
   $('#rail').innerHTML = SCENES.map(id => `<a href="#${hashOf(id)}" data-rail="${id}" aria-current="${id === current}"><i></i><span>${esc(nameOf(id))}</span></a>`).join('');
@@ -1456,6 +1468,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeCompass();
   const arcLink = e.target.closest('[data-arc]'); if (arcLink) { e.preventDefault(); return openArc(); }
   const nav = e.target.closest('.cp-nav a, .cp-cta'); if (nav) { e.preventDefault(); closeCompass(); const to = (nav.dataset.to || nav.getAttribute('href').slice(1)); setTimeout(() => go(to), calm ? 0 : 300); return; }
+  const mn = e.target.closest('[data-mnav]'); if (mn) { e.preventDefault(); return go(mn.dataset.mnav, { pt: centre(mn) }); }
   const ra = e.target.closest('[data-rail]'); if (ra) { e.preventDefault(); return go(ra.dataset.rail, { pt: centre(ra) }); }
   const fb = e.target.closest('#filters button[data-g]');
   if (fb) { const set = activeFilters[fb.dataset.g], v = fb.dataset.v; if (set.has(v)) set.delete(v); else set.add(v); fb.setAttribute('aria-pressed', String(set.has(v))); applyFilters(); return; }
@@ -1542,7 +1555,7 @@ addEventListener('popstate', () => {
 });
 
   splitName(); splitGiant();
-  buildSpots(); buildFlags(); buildRing(); buildNav(); buildHeroCards(); buildPrints(); buildRail();
+  buildSpots(); buildFlags(); buildRing(); buildNav(); buildHeroCards(); buildPrints(); buildRail(); buildMainNav();
   clock(); setInterval(() => { if (idleFor() < 12000) clock(); }, 30000);
   markInput();
   cursor(); magnetic(); Dust.init(); Hint.init();
