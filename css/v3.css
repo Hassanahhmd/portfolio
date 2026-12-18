@@ -1012,3 +1012,11 @@ body:not(.fonts-ready) .hero{visibility:hidden}
   .menu-word{display:inline}
   #s-home .hero-sound,#s-home>.next-cue{display:none}
 }
+
+/* narrow laptops: keep the name on one line and give the new menu room */
+.brand-name{white-space:nowrap}
+@media(min-width:1000px) and (max-width:1199px){
+  .main-nav a{padding:0 11px;font-size:.9rem}
+  .top-end>.tour-btn{display:none}
+  .top-end{gap:8px}
+}
