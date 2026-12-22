@@ -33,7 +33,18 @@ const label = pair => (pair ? t(pair[0], pair[1]) : '');
 const statusLabel = p => label(STATUS[p.status_key]);
 
 let projects = [], imageSizes = {};
-function sizeAttrs(src) { const [w,h] = imageSizes[src] || [800,600]; return `width="${w}" height="${h}"`; }
+/* the copies tools/small-pictures.py makes, by folder and width. The browser takes the smallest that fills the space. */
+const COPIES = [['t', 320], ['s', 640], ['m', 1080]];
+/* a phone picture fills the width, yet two pixels to the point look the same as three and weigh half: ask for less */
+const PHONE_SHARE = '54vw';
+function sizeAttrs(src, sizes) {
+  const [w, h] = imageSizes[src] || [800, 600], box = `width="${w}" height="${h}"`;
+  if (!sizes || !imageSizes[src] || !src.endsWith('.webp')) return box;
+  const at = src.lastIndexOf('/') + 1;
+  const offers = COPIES.filter(([dir, px]) => px <= w || (dir === 'm' && w > 640)).map(([dir, px]) => `${src.slice(0, at)}${dir}/${src.slice(at)} ${Math.min(px, w)}w`);
+  if (w > 1080 || w < 640) offers.push(`${src} ${w}w`);
+  return `${box} srcset="${esc(offers.join(', '))}" sizes="${sizes}"`;
+}
 let current = 'home';
 let busy = false;
 
@@ -124,7 +135,7 @@ function layout(scene) {
   const el = sceneEl(scene); if (!el) return;
   const g = geo(scene);
   const bg = $('.bg', el);
-  if (bg) bg.style.objectPosition = `${g.fx * 100}% ${g.fy * 100}%`;
+  if (bg) bg.style.objectPosition = bg.style.backgroundPosition = `${g.fx * 100}% ${g.fy * 100}%`;
   if (scene === 'contact') {
     el.classList.toggle('scenic-frame', !!g.scenicFrame);
     el.style.setProperty('--scenic-height', g.scenicFrame ? `${g.dh}px` : '100%');
@@ -595,7 +606,7 @@ function story(p) {
 /* two pictures of one place under a draggable line: pencil and render, or before and after.
    The range input carries the keyboard and screen readers; pullLine carries the finger and the mouse. */
 function compareHTML(a, b, names, hint, title) {
-  const pic = (src, cls, name) => `<img loading="lazy" decoding="async" ${sizeAttrs(src)} class="${cls}" src="${esc(src)}" alt="${esc(name + ': ' + title)}">`;
+  const pic = (src, cls, name) => `<img loading="lazy" decoding="async" ${sizeAttrs(src, `(max-width:760px) ${PHONE_SHARE}, 440px`)} class="${cls}" src="${esc(src)}" alt="${esc(name + ': ' + title)}">`;
   return `<div class="cmp" dir="ltr">
       <div class="cmp-imgs">${pic(a, 'cmp-a', names[0])}${pic(b, 'cmp-b', names[1])}<span class="cmp-handle" aria-hidden="true"><i></i></span><input class="cmp-r" type="range" min="0" max="100" value="50" step="0.5" aria-label="${esc(t('اسحب للمقارنة: ', 'Drag to compare: ') + names.join(' / ') + ', ' + title)}"></div>
       <p class="cmp-cap"><span>${esc(names[0])}</span><span>${esc(names[1])}</span></p>
@@ -633,7 +644,7 @@ function galleries(p, title) {
     const tiles = list.map((src, k) => {
       const i = n + k, cap = caps[i];
       const alt = cap ? '' : esc((EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title));
-      return `<button type="button"${p.wide?.includes(i) ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(cap || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src)} src="${esc(src)}" alt="${alt}">${cap ? `<span class="gal-cap">${esc(cap)}</span>` : ''}</button>`;
+      return `<button type="button"${p.wide?.includes(i) ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(cap || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src, `(max-width:760px) ${PHONE_SHARE}, ${p.wide?.includes(i) ? 900 : 440}px`)} src="${esc(src)}" alt="${alt}">${cap ? `<span class="gal-cap">${esc(cap)}</span>` : ''}</button>`;
     });
     n += list.length;
     return [key, `${heading(t(ar, en))}<div class="file-gal${list.length > PHOTO_WALL ? ' wall' : p.wide ? ' has-plates' : ''}">${tiles.join('')}</div>`];
@@ -653,15 +664,18 @@ function mediaPanels(p, renders) {
     return `<button type="button" data-lb="${esc(m.src)}" data-cap="${esc(caption)}"><img src="${esc(m.src)}" alt="${(m[EN ? 'caption_en' : 'caption_ar']) ? '' : esc(caption)}" width="800" height="600" decoding="async" loading="lazy">${(m[EN ? 'caption_en' : 'caption_ar']) ? `<span class="gal-cap">${esc(m[EN ? 'caption_en' : 'caption_ar'])}</span>` : ''}</button>`;
   }).join('')}</div></div>`;
 }
-const HERO_COVERS = {"retail-mivida":"a/retail-mivida/featured-render.webp","facade":"a/facade/featured-thumb.svg","store":"a/store/featured-thumb.svg"};
+/* index.html already holds these three cards in English, so they are there before any data. They are only
+   redrawn when the data or the language says something else. */
 function buildHeroCards() {
-  const feat = projects.filter(p => p.featured);
-  $('#hero-features').innerHTML = feat.slice(0, 3).map(p => {
-    const title = EN ? p.title_en : p.title_ar;
-    const src = HERO_COVERS[p.id] || p.media.renders?.[0];
-    return `<button type="button" class="hero-feature" data-open="${esc(p.id)}" aria-label="${esc(t('افتح مشروع ', 'Open project ') + title)}">${src ? `<img src="${esc(src)}" alt="" width="120" height="90" decoding="async" loading="lazy">` : ''}<span>${esc(title)}</span></button>`;
+  const box = $('#hero-features'), feat = projects.filter(p => p.featured).slice(0, 3);
+  const titles = feat.map(p => (EN ? p.title_en : p.title_ar));
+  if (!feat.length || $$('.hero-feature', box).map(b => b.dataset.open + b.textContent.trim()).join() === feat.map((p, i) => p.id + titles[i]).join()) return;
+  box.innerHTML = feat.map((p, i) => {
+    const src = p.media.renders?.[0];
+    return `<button type="button" class="hero-feature" data-open="${esc(p.id)}" aria-label="${esc(t('افتح مشروع ', 'Open project ') + titles[i])}">${src ? `<img ${sizeAttrs(src, HERO_CARD_SIZES)} src="${esc(src)}" alt="" decoding="async" loading="lazy">` : ''}<span>${esc(titles[i])}</span></button>`;
   }).join('');
- }
+}
+const HERO_CARD_SIZES = '(max-width:760px) 30vw, 172px';
 /* the card's one fact line: status · year · type · place. A part the data has not got is left out,
    never shown as an empty slot. */
 function caseLine(p) {
@@ -692,6 +706,7 @@ function shownProjects() {
   return showAll ? [...picked, ...projects.filter(p => !p.featured)] : picked;
 }
 function buildFilters() {
+  if (!projects.length) return;
   const types = Object.keys(SECTOR).filter(k => projects.some(p => p.sector === k));
   $('#pj-filters').innerHTML = ['all', ...types].map(k => `<button type="button" data-sector="${k}" aria-pressed="${k === sector}">${esc(k === 'all' ? t('الكل', 'All') : label(SECTOR[k]))}</button>`).join('');
 }
@@ -701,7 +716,9 @@ const FOLDER_COLORS = ['#853e22', '#1f5c5a', '#55602c', '#7a4f1a', '#2b2620', '#
 const FOLDER_PICTURES = 3;
 const PHOTO_WALL = 9;   // more pictures than this, upright and wide mixed, are packed in columns
 const folderTab = p => `<span class="fd-tab"><span class="fd-no">${esc(p.number)}</span><span class="fd-name" aria-hidden="true">${esc(EN ? p.title_en : p.title_ar)}</span></span>`;
-const folderImg = src => `<img ${sizeAttrs(src)} src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
+const folderImg = (src, sizes, first) => `<img ${sizeAttrs(src, sizes)} src="${esc(src)}" alt="" loading="lazy" decoding="async"${first ? ' fetchpriority="high"' : ''}>`;
+/* how wide a folder's pictures show: one fills the sheet, of two or three the first is the large one */
+const folderSizes = (i, n) => `(max-width:760px) ${PHONE_SHARE}, ${n === 1 ? 58 : i ? 20 : 38}vw`;
 /* the render leads; a built project then shows the finished place behind it */
 function folderPictures({ renders = [], after = [], drawings = [] }) {
   const list = after.length ? [...renders.slice(0, 1), ...after] : renders.length ? renders : drawings;
@@ -713,13 +730,14 @@ function folderHTML(p, i) {
   const where = [label(SECTOR[p.sector]), p.place && (EN ? p.place_en || p.place : p.place), p.year].filter(Boolean).join(' · ');
   return `<button type="button" class="pj-card fd${i % 3 ? '' : ' fd-first'}" data-open="${esc(p.id)}" style="--i:${i};--c:${FOLDER_COLORS[i % FOLDER_COLORS.length]};--slot:${i % 3}">${folderTab(p)}<span class="fd-sheet">
     <span class="fd-text"><b>${esc(EN ? p.title_en : p.title_ar)}</b>${status ? `<span class="pj-status">${esc(status)}</span>` : ''}<span class="fd-where" aria-hidden="true">${esc(where)}</span>${text ? `<span class="fd-sum" aria-hidden="true">${esc(text)}</span>` : ''}${role ? `<span class="fd-role" aria-hidden="true">${esc(role)}</span>` : ''}<span class="fd-open">${esc(t('افتح الملف', 'Open the file'))}</span></span>
-    <span class="fd-pics" data-n="${pics.length}">${pics.map(folderImg).join('')}</span></span></button>`;
+    <span class="fd-pics" data-n="${pics.length}">${pics.map((src, k) => folderImg(src, folderSizes(k, pics.length), !i && !k)).join('')}</span></span></button>`;
 }
 function miniFolderHTML(p, i) {
   const src = coverOf(p), status = statusLabel(p);
-  return `<button type="button" class="pj-card fd-mini" data-open="${esc(p.id)}" style="--c:${FOLDER_COLORS[i % FOLDER_COLORS.length]}">${folderTab(p)}<span class="fd-sheet"><span class="pj-pic">${src ? folderImg(src) : ''}${status ? `<span class="pj-status">${esc(status)}</span>` : ''}</span><b>${esc(EN ? p.title_en : p.title_ar)}</b></span></button>`;
+  return `<button type="button" class="pj-card fd-mini" data-open="${esc(p.id)}" style="--c:${FOLDER_COLORS[i % FOLDER_COLORS.length]}">${folderTab(p)}<span class="fd-sheet"><span class="pj-pic">${src ? folderImg(src, `(max-width:760px) ${PHONE_SHARE}, 340px`) : ''}${status ? `<span class="pj-status">${esc(status)}</span>` : ''}</span><b>${esc(EN ? p.title_en : p.title_ar)}</b></span></button>`;
 }
 function buildGrid() {
+  if (!projects.length) return;   // the outline in index.html, or the retry note, stays until there is something to show
   const shown = shownProjects(), big = shown.filter(p => p.featured), small = shown.filter(p => !p.featured);
   $('#pj-grid').innerHTML = `${big.length ? `<div class="fd-stack" style="--n:${big.length}">${big.map(folderHTML).join('')}</div>` : ''}${small.length ? `<div class="fd-more">${small.map(miniFolderHTML).join('')}</div>` : ''}`;
   const more = $('#pj-more');
@@ -850,9 +868,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pano-stage')?.c
 
 /* ---------- project file + lightbox ---------- */
 let lastFocus = null;
+let whenLoaded = null;   // what a press asked for before the projects arrived: it happens by itself once they do
 let fileId = null;   // the project file on screen, so a language flip can redraw it in place, not only when reopened
 function openFile(id, again) {
   destroyPano();
+  if (!projects.length) { whenLoaded = () => openFile(id); return; }
   const p = projects.find(x => x.id === id); if (!p) return;
   fileId = id;
   /* again: the language flipped under an open file, so redraw it here in the new language and keep
@@ -924,6 +944,7 @@ function buildNav() {
 }
 /* the archive: the work page with every project out, at the first one past the featured folders */
 function openArchive() {
+  if (!projects.length) { whenLoaded = openArchive; openProjects(); return; }
   if (sector !== 'all') pickSector('all');
   openProjects();
   showEveryProject();
@@ -1001,6 +1022,7 @@ function buildMainNav() {
 }
 function syncMainNav() {
   const id = document.body.classList.contains('pj-open') ? 'work' : current;
+  document.body.dataset.at = id;
   $('#compass-btn').style.setProperty('--at', `${HEADING[id]}deg`);
   $$('[data-mnav], [data-to]').forEach(a => a.setAttribute('aria-current', String((a.dataset.mnav || a.dataset.to) === id)));
 }
@@ -1086,11 +1108,64 @@ document.addEventListener('click', e => {
 // Release the first painting without waiting for optional project content or fonts.
 async function showFirstPainting(firstScene) {
   const loader = $('#loader');
-  if (!loader) { document.fonts.ready.then(() => document.body.classList.add('fonts-ready')); return; }
+  if (!loader) return showTitle();
   await Promise.race([ensureScene(firstScene), new Promise(resolve => setTimeout(resolve, 160))]);
   if (calm || seenOpening()) { loader.remove(); document.body.classList.remove('loading'); }
   else openSheet(loader);
-  document.fonts.ready.then(() => document.body.classList.add('fonts-ready'));
+  showTitle();
+}
+/* The title waits for its own letters so it does not change shape in front of the visitor, but never long:
+   on a weak connection it shows in the phone's own letters first. */
+const LETTERS_MS = 700;
+async function showTitle() {
+  await Promise.race([document.fonts.load('800 1em Almarai', 'Aa'), new Promise(resolve => setTimeout(resolve, LETTERS_MS))]).catch(() => {});
+  document.body.classList.add('fonts-ready');
+}
+/* The studio sound has a button in the header, a row in the menu and the radio in the painting: one state for the three. */
+function initSound() {
+  const switches = $$('[data-sound]');
+  if (!window.StudioSound) { switches.forEach(b => { b.hidden = true; }); return; }   // its file did not arrive: nothing to switch
+  switches.forEach(b => b.addEventListener('click', () => {
+    const on = StudioSound.set(!StudioSound.isOn());
+    switches.forEach(each => each.setAttribute('aria-pressed', String(on)));
+  }));
+}
+/* A weak connection drops requests, so each file is asked for three times before giving up. */
+const DATA_TRIES = 3, RETRY_MS = 1500;
+async function loadJSON(url) {
+  for (let tries = 1; ; tries++) {
+    try {
+      const answer = await fetch(url);
+      if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
+      return await answer.json();
+    } catch (error) {
+      if (tries >= DATA_TRIES) throw error;
+      await new Promise(resolve => setTimeout(resolve, tries * RETRY_MS));
+    }
+  }
+}
+async function loadProjects() {
+  try {
+    const [list, sizes] = await Promise.all([loadJSON('data/projects.json'), loadJSON('data/image-sizes.json').catch(() => ({}))]);
+    projects = list.projects || []; imageSizes = sizes;
+  } catch (error) {
+    whenLoaded = null;
+    $('#pj-grid').innerHTML = `<p class="pj-lost" role="alert">${esc(t('المشاريع محمّلتش، النت ضعيف.', 'The projects did not load. The connection is weak.'))}<button type="button" class="pj-more" id="pj-retry">${esc(t('جرّب تاني', 'Try again'))}</button></p>`;
+    $('#pj-retry').addEventListener('click', e => { e.currentTarget.disabled = true; loadProjects(); });
+    return;
+  }
+  buildNav(); buildHeroCards(); buildFilters(); buildGrid();
+  const waiting = whenLoaded;
+  whenLoaded = null;
+  waiting?.();
+}
+/* a picture's place glows until the picture is there (v3.css). load and error do not bubble, so one listener
+   on the way down covers every picture on the page, now and later. */
+function markPictures() {
+  const arrived = e => { if (e.target.tagName === 'IMG') e.target.dataset.here = ''; };
+  document.addEventListener('load', arrived, true);
+  document.addEventListener('error', arrived, true);
+  $$('img').forEach(img => { if (img.complete && img.currentSrc) img.dataset.here = ''; });
 }
 /* once per visit: a pen line down the sheet, then the paper parts and the studio is behind it.
    The scene is already live underneath, so nobody waits for this. */
@@ -1106,19 +1181,16 @@ function openSheet(loader) {
   setTimeout(() => loader.remove(), OPENING_MS);
   setTimeout(() => document.body.classList.remove('opening'), SETTLE_MS);
 }
-async function showImageFirst(scene) { if (scene === 'home') await Promise.race([ensureScene(scene),new Promise(resolve => setTimeout(resolve,600))]); }
 async function start() {
   const firstHash = sceneForHash(location.hash.slice(1));
   const firstScene = SCENES.includes(firstHash) ? firstHash : 'home';
+  markPictures();
   showFirstPainting(firstScene);
-  await showImageFirst(firstScene);
-  await Promise.all([
-    fetch('data/projects.json').then(r => r.json()).then(d => { projects = d.projects || []; }).catch(() => {}),
-    fetch('data/image-sizes.json').then(r => r.json()).then(d => { imageSizes = d; }).catch(() => {})
-  ]);
+  /* let the page paint once before the rest of the setup. A tab opened behind another never paints, so there is a limit */
+  await new Promise(resolve => { requestAnimationFrame(() => setTimeout(resolve)); setTimeout(resolve, 250); });
   SCENES.forEach(k => (camEl[k] = $('.cam', sceneEl(k))));
   $('#compass-btn').addEventListener('click', openCompass);
-  $('#cp-sound').addEventListener('click', e => e.currentTarget.setAttribute('aria-pressed', String(StudioSound.set(!StudioSound.isOn()))));
+  initSound();
   const flipLanguage = () => { EN = !EN; applyLang(); };
   $('#lang').addEventListener('click', flipLanguage);
   initContactSheet();
@@ -1153,7 +1225,8 @@ addEventListener('popstate', () => {
 });
 
   splitName(); splitGiant();
-  buildBulbs(); buildNav(); buildHeroCards(); buildFilters(); buildGrid(); buildMainNav();
+  buildBulbs(); buildNav(); buildMainNav();
+  loadProjects();   // everything above and below works without waiting for it
   markInput();
   magnetic(); tiltCards(); Dust.init();
   $$('.page > *').forEach((n, i) => { n.classList.add('ln'); n.style.setProperty('--i', i); });

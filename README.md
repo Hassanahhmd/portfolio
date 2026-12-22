@@ -53,7 +53,8 @@ Then open http://localhost:8000 (the projects are read from `data/projects.json`
 
 1. Make a folder `a/<id>/` with `.webp` images (about 1600 px wide, under 200 KB each).
 2. Add one entry to `data/projects.json`. Fill only what is true; leave the rest `null`, `""` or `[]` and the site hides it.
-3. `"featured": true` puts it on the first view of the work (nine fill three rows; the first three are on the home page).
+3. Run `python tools/small-pictures.py` (needs Pillow). It writes the picture sizes and the small copies that phones download.
+4. `"featured": true` puts it on the first view of the work (nine fill three rows; the first three are on the home page, and `index.html` holds a copy of those three cards so they show before the data arrives).
 
 ## Files
 
@@ -62,10 +63,11 @@ index.html          the scenes, the work page and the overlays
 print.html          A4 pages
 css/v3.css          all styles
 js/v3.js            camera, work grid, project files, compass, motion, routes, language
-js/sound.js         the studio sound (Web Audio, no file to download)
+js/sound.js         the studio sound (Web Audio, no file to download): the header button, the radio in the painting, the menu
+tools/              small-pictures.py, the picture copies
 scenes/             the paintings as WebP at 1280, 1920 and 2560 px
 data/projects.json  every project
-a/<id>/             project images
+a/<id>/             project images; t/, s/ and m/ inside hold their 320, 640 and 1080 px copies
 f/                  self-hosted fonts
 ```
 
@@ -73,6 +75,7 @@ f/                  self-hosted fonts
 
 - Opens in English; the header button switches to Arabic and back.
 - On phones the scene pans left and right by dragging, instead of separate phone crops.
+- On a weak connection the page shows outlines that glow until the content arrives, asks for the projects three times, then offers a "Try again" button.
 - Respects reduced motion: no zoom, no parallax, no dust.
 - This repository and its GitHub Pages site are public. Only the web-ready drawing sheets belong here. Keep DXF and source PNG files in private storage, never in this repository or the Pages artifact.
 - Removing tracked source files from the current site does not remove them from earlier commits, forks, caches or copies; treat formerly public files as already disclosed.

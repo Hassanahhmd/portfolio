@@ -12,10 +12,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hassanlasheen.net/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hassan Lasheen","alternateName":["حسن لاشين","Hassan Ahmed"],"jobTitle":"Architect and interior designer","email":"contact@hassanlasheen.net","telephone":"+201096978258","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"areaServed":[{"@type":"City","name":"Cairo"},{"@type":"City","name":"Riyadh"}],"url":"https://hassanlasheen.net/","sameAs":["https://www.linkedin.com/in/hassan-ahmed-architecture","https://www.behance.net/Hassan_ahhmd"]}</script>
-<link rel="preload" href="scenes/01-home-1280.webp" as="image" media="(max-width:760px)" fetchpriority="high">
-<link rel="preload" href="f/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="f/fonts.css">
-<link rel="icon" type="image/webp" href="a/me/hassan.webp">
-<link rel="stylesheet" href="css/v3.css?v=r26">
+<link rel="preload" href="scenes/01-home-1280.webp" as="image" media="(max-width:760px)">
+<link rel="preload" href="data/projects.json" as="fetch" crossorigin>
+<link rel="preload" href="data/image-sizes.json" as="fetch" crossorigin>
+<link rel="preload" href="f/almarai-800-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="f/fonts.css">
+<link rel="icon" type="image/webp" href="a/me/icon.webp">
+<link rel="stylesheet" href="css/v3.css?v=r27">
 </head>
 <body class="loading en">
 <a class="skip" href="#world" data-en="Skip to the scene" data-ar="روح للمشهد على طول">Skip to the scene</a>
@@ -34,6 +36,7 @@
   </a>
   <nav class="main-nav" id="main-nav" aria-label="Main menu" data-en-aria="Main menu" data-ar-aria="القائمة الرئيسية"></nav>
   <div class="top-end">
+    <button type="button" class="snd" data-sound aria-pressed="false" aria-label="Studio sound" data-en-aria="Studio sound" data-ar-aria="صوت المرسم"><span class="snd-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="snd-word" aria-hidden="true" data-en="Sound" data-ar="الصوت">Sound</span></button>
     <button class="lang" id="lang" type="button" lang="ar" aria-label="ع · Switch to Arabic">ع</button>
     <nav class="quick-actions" aria-label="Quick actions" data-en-aria="Quick actions" data-ar-aria="اختصارات">
       <a class="quick-work" href="#work" data-work data-en="See the work" data-ar="شوف الشغل">See the work</a>
@@ -54,6 +57,8 @@
     <div class="cam" id="home-cam">
       <picture><source media="(min-width: 761px)" srcset="scenes/01-home-1672.webp"><img class="bg" src="scenes/01-home-1280.webp" data-scene-1280="scenes/01-home-1280.webp" data-scene-1672="scenes/01-home-1672.webp" decoding="async" width="1672" height="941" alt="Painted scene: Hassan at his drafting table drawing a plan, with an old radio, a notebook and a tray of material samples, a drawing board with a neoclassical facade behind him, a helmet and a theodolite on the shelf, and an open window onto the Nile, the Cairo Tower and minarets." data-en-alt="Painted scene: Hassan at his drafting table drawing a plan, with an old radio, a notebook and a tray of material samples, a drawing board with a neoclassical facade behind him, a helmet and a theodolite on the shelf, and an open window onto the Nile, the Cairo Tower and minarets." fetchpriority="high" data-ar-alt="رسمة: حسن قاعد على ترابيزة الرسم في مرسمه بيرسم مسقط، وجنبه راديو قديم ودفتر وصينية عينات خامات، وورا منه لوحة رسم عليها واجهة نيوكلاسيك، وخوذة وجهاز مساحة على الرف، والشباك المفتوح بيطل على النيل وبرج القاهرة والمآذن."></picture>
       <span class="steam" data-x="38.3" data-y="59.5" aria-hidden="true"><i></i><i></i><i></i></span>
+      <!-- the radio on his table plays the studio sound, like the button in the header -->
+      <button type="button" class="radio" data-sound data-x="48.3" data-y="57.6" data-w="6.4" data-h="8.4" tabindex="-1" aria-pressed="false" aria-label="The radio: studio sound" data-en-aria="The radio: studio sound" data-ar-aria="الراديو: صوت المرسم"><i></i><i></i><i></i></button>
     </div>
     <div class="hero">
       <h1 class="giant hero-title"><span data-en="From the first line to the keys in your hand" data-ar="من أول خط لحد ما تستلم المفتاح">From the first line to the keys in your hand</span></h1>
@@ -62,7 +67,12 @@
         <a class="est" href="#work" data-work><span data-en="See the work" data-ar="شوف الشغل">See the work</span></a>
         <a class="est-alt" href="https://studio.hassanlasheen.net/en/estimator/" data-en-href="https://studio.hassanlasheen.net/en/estimator/"  data-ar-href="https://studio.hassanlasheen.net/ar/estimator/"><span data-en="Work out the cost" data-ar="احسب تكلفة مشروعك">Work out the cost</span><svg class="est-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9"/></svg></a>
       </div>
-      <div class="hero-features" id="hero-features"></div>
+      <!-- the first three featured projects of data/projects.json, ready before the data is. js/v3.js redraws them if they differ -->
+      <div class="hero-features" id="hero-features">
+        <button type="button" class="hero-feature" data-open="retail-mivida" aria-label="Open project Retail Store, Mivida"><img width="1600" height="1200" srcset="a/retail-mivida/t/lounge.webp 320w, a/retail-mivida/s/lounge.webp 640w, a/retail-mivida/m/lounge.webp 1080w, a/retail-mivida/lounge.webp 1600w" sizes="(max-width:760px) 30vw, 172px" src="a/retail-mivida/lounge.webp" alt="" decoding="async" loading="lazy"><span>Retail Store, Mivida</span></button>
+        <button type="button" class="hero-feature" data-open="kabbani-facades" aria-label="Open project Kabbani Furniture Showroom Facades"><img width="1600" height="900" srcset="a/kabbani-facades/t/2.webp 320w, a/kabbani-facades/s/2.webp 640w, a/kabbani-facades/m/2.webp 1080w, a/kabbani-facades/2.webp 1600w" sizes="(max-width:760px) 30vw, 172px" src="a/kabbani-facades/2.webp" alt="" decoding="async" loading="lazy"><span>Kabbani Furniture Showroom Facades</span></button>
+        <button type="button" class="hero-feature" data-open="facade" aria-label="Open project Royal Neoclassical Residential Building"><img width="1024" height="963" srcset="a/facade/t/1.webp 320w, a/facade/s/1.webp 640w, a/facade/1.webp 1024w" sizes="(max-width:760px) 30vw, 172px" src="a/facade/1.webp" alt="" decoding="async" loading="lazy"><span>Royal Neoclassical Residential Building</span></button>
+      </div>
     </div>
   </section>
 
@@ -128,7 +138,12 @@
     <h2 class="pj-h" tabindex="-1" data-en="Work" data-ar="الشغل">Work</h2>
     <div class="pj-filters" id="pj-filters" role="group" aria-label="Project type" data-en-aria="Project type" data-ar-aria="نوع المشروع"></div>
   </div>
-  <div class="pj-grid" id="pj-grid"></div>
+  <!-- the outline of the folders, until the projects arrive -->
+  <div class="pj-grid" id="pj-grid"><div class="fd-stack" aria-hidden="true" style="--n:3">
+      <div class="pj-card fd fd-first" style="--i:0;--c:#853e22;--slot:0"><span class="fd-tab"><i class="sk sk-tab"></i></span><span class="fd-sheet"><span class="fd-text"><i class="sk sk-title"></i><i class="sk sk-line"></i><i class="sk sk-line"></i><i class="sk sk-button"></i></span><span class="fd-pics" data-n="1"><i class="sk"></i></span></span></div>
+      <div class="pj-card fd" style="--i:1;--c:#1f5c5a;--slot:1"><span class="fd-tab"><i class="sk sk-tab"></i></span><span class="fd-sheet"><span class="fd-text"><i class="sk sk-title"></i><i class="sk sk-line"></i><i class="sk sk-line"></i><i class="sk sk-button"></i></span><span class="fd-pics" data-n="1"><i class="sk"></i></span></span></div>
+      <div class="pj-card fd" style="--i:2;--c:#55602c;--slot:2"><span class="fd-tab"><i class="sk sk-tab"></i></span><span class="fd-sheet"><span class="fd-text"><i class="sk sk-title"></i><i class="sk sk-line"></i><i class="sk sk-line"></i><i class="sk sk-button"></i></span><span class="fd-pics" data-n="1"><i class="sk"></i></span></span></div>
+  </div></div>
   <div class="pj-end">
     <button type="button" class="pj-more" id="pj-more"></button>
     <a class="pj-wa" href="https://wa.me/201096978258?text=Hi+Hassan%2C+I+have+a+project.+Type%3A+%E2%80%A6+Location%3A+%E2%80%A6+Approximate+area%3A+%E2%80%A6+Approximate+budget%3A+%E2%80%A6+I%27ll+send+photos+or+a+floor+plan." data-en-href="https://wa.me/201096978258?text=Hi+Hassan%2C+I+have+a+project.+Type%3A+%E2%80%A6+Location%3A+%E2%80%A6+Approximate+area%3A+%E2%80%A6+Approximate+budget%3A+%E2%80%A6+I%27ll+send+photos+or+a+floor+plan." target="_blank" rel="noopener" data-en="WhatsApp me" data-ar="كلمني واتساب" data-ar-href="https://wa.me/201096978258?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D9%8A%D8%A7+%D8%A8%D8%B4%D9%85%D9%87%D9%86%D8%AF%D8%B3+%D8%AD%D8%B3%D9%86%D8%8C+%D8%B9%D9%86%D8%AF%D9%8A+%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A+%D8%A7%D9%84%D9%86%D9%88%D8%B9%3A+%E2%80%A6+%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%3A+%E2%80%A6+%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9+%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A+%E2%80%A6+%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A+%E2%80%A6+%D9%88%D9%87%D8%A8%D8%B9%D8%AA+%D8%B5%D9%88%D8%B1%2F%D9%85%D8%AE%D8%B7%D8%B7.">WhatsApp me</a>
@@ -155,7 +170,7 @@
           <li><a href="print.html" target="_blank" rel="noopener" data-en="Portfolio" data-ar="البورتفوليو">Portfolio</a></li>
           <li><a href="Hassan-Lasheen-CV.pdf" target="_blank" rel="noopener" data-en="CV" data-ar="السيرة">CV</a></li>
         </ul>
-        <button type="button" class="cp-sound" id="cp-sound" aria-pressed="false"><span data-en="Studio sound" data-ar="صوت المرسم">Studio sound</span><span class="cp-eq" aria-hidden="true"><b class="is-off" data-en="Off" data-ar="مقفول">Off</b><b class="is-on" data-en="On" data-ar="شغال">On</b><i></i><i></i><i></i><i></i></span></button>
+        <button type="button" class="cp-sound" data-sound aria-pressed="false"><span data-en="Studio sound" data-ar="صوت المرسم">Studio sound</span><span class="cp-eq" aria-hidden="true"><b class="is-off" data-en="Off" data-ar="مقفول">Off</b><b class="is-on" data-en="On" data-ar="شغال">On</b><i></i><i></i><i></i><i></i></span></button>
       </div>
       <a class="cp-cta" href="#contact" data-en="Talk to me" data-ar="كلمني ↖">Talk to me</a>
     </div>
@@ -176,6 +191,6 @@
 <p>Design and fit-out for apartments, villas and shops in Cairo and Riyadh.</p>
 <p><a href="portfolio-en.pdf">Portfolio (PDF)</a> · <a href="https://studio.hassanlasheen.net/en/estimator/">Cost estimator</a> · <a href="https://wa.me/201096978258">WhatsApp +20 109 697 8258</a> · <a href="mailto:contact@hassanlasheen.net">contact@hassanlasheen.net</a></p></div></noscript>
 <script src="js/sound.js?v=r1"></script>
-<script src="js/v3.js?v=r25"></script>
+<script src="js/v3.js?v=r26"></script>
 </body>
 </html>
