@@ -59,7 +59,6 @@ const STOPS = [
   { x: 39,   y: 74.8, yr: '2024', ar: ['الواجهات', 'تدريب مع أوراسكوم في Zed Park: حوائط ستائرية وعزل وGRC. وتخرجت بشهادة معتمدة من Cape Breton University في كندا.'], en: ['Facades', 'Training with Orascom at Zed Park: curtain walls, insulation and GRC. Graduated with a degree validated by Cape Breton University in Canada.'] },
   { x: 61.1, y: 81.3, yr: '2025–26', ar: ['من الفكرة للمفتاح', 'بقود التصميم المعماري والداخلي من الفكرة لحد التسليم، وD5 للرندر اللحظي. ومنهم شقة نيوكلاسيك اتنفذت واتسلّمت مفتاح.'], en: ['From idea to keys', 'I lead architectural and interior design from the idea to handover, with D5 for real-time renders. One of them, a neoclassical apartment, was built and handed over turnkey.'] }
 ];
-const TOOLS = ['AutoCAD 2019', 'Revit 2021', 'SketchUp', '3ds Max 2021', 'Lumion 2022', 'D5 Render 2025'];
 const COLORS = ['#b8562f', '#1f5c5a', '#6f7a3c', '#9a6a26', '#2b2620', '#7d3b22', '#164644', '#55602c'];
 const CAT = { architectural: ['معماري', 'Architecture'], interior: ['داخلي', 'Interior'], retail: ['تجاري', 'Commercial'], industrial: ['صناعي', 'Industrial'] };
 /* the project's fixed fields: one status, one project type, and the disciplines it sits in */
@@ -81,7 +80,11 @@ const sceneEl = id => $('#s-' + id);
 const nameOf = id => { const s = sceneEl(id === 'work' ? 'works' : id); return s ? (EN ? s.dataset.nameEn : s.dataset.name) : ''; };
 const hashOf = id => sceneEl(id)?.dataset.hash || id;
 const sceneForHash = hash => SCENES.find(id => id === hash || hashOf(id) === hash) || hash;
-function pageTitle(id) { document.title = `${nameOf(id)} · ${t('حسن لاشين','Hassan Lasheen')}`; }
+function pageTitle(id) {
+  document.title = id === 'home'
+    ? t('حسن لاشين · معماري ومصمم داخلي', 'Hassan Lasheen · Architect and interior designer')
+    : `${nameOf(id)} · ${t('حسن لاشين','Hassan Lasheen')}`;
+}
 
 /* ---------- sound: everything is synthesised, nothing to download ---------- */
 const Sound = {
@@ -130,7 +133,6 @@ const Sound = {
     g.gain.setValueAtTime(vol, c.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
     o.connect(g).connect(this.master); o.start(); o.stop(c.currentTime + dur + 0.02);
   },
-  jingle() { [1320, 1760, 1480, 1980].forEach((f, i) => setTimeout(() => this.blip(f, 0.25, 'triangle', 0.06), i * 70)); },
   whoosh() {
     if (!this.on) return;
     const c = this.ctx, n = c.sampleRate * 0.9, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
@@ -221,7 +223,7 @@ function applyLang() {
   $('#lang').setAttribute('lang', EN ? 'ar' : 'en');
   pageTitle(document.body.classList.contains('pj-open') ? 'work' : current);
   splitGiant();
-  buildSpots(); buildFlags(); buildRing(); buildNav(); buildHeroCards(); if ($('#stack').children.length) buildProjects(); buildPrints(); buildRail(); buildMainNav();
+  buildSpots(); buildFlags(); buildNav(); buildHeroCards(); if ($('#stack').children.length) buildProjects(); buildPrints(); buildRail(); buildMainNav();
   $('#where').textContent = nameOf(document.body.classList.contains('pj-open') ? 'work' : current);
   syncCompassName();
   if (activeStop !== null) renderStop(activeStop);
@@ -561,7 +563,6 @@ async function go(id, opts = {}) {
   if (!opts.noHash) setHash(id);
   live(nameOf(id)); panCue(id);
   if (!Hint.hover) Hint.scene();
-  if (id === 'about' && !calm) setTimeout(() => swingAll(0.5), 700);
 
 }
 
@@ -1137,49 +1138,6 @@ addEventListener('keydown', e => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-/* ---------- tools ring: tags swing like real tags on a key ring ---------- */
-const tags = [];
-function buildRing() {
-  const r = $('#ring'); r.innerHTML = ''; tags.length = 0;
-  const N = TOOLS.length, R = 40, NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'ring-wires'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('aria-hidden', 'true');
-  r.appendChild(svg);
-  TOOLS.forEach((name, i) => {
-    const a = -90 + (i * 360) / N, rad = a * Math.PI / 180;
-    const l = document.createElementNS(NS, 'line');
-    l.setAttribute('x1', (50 + 17.4 * Math.sin(rad)).toFixed(2)); l.setAttribute('y1', (50 - 17.4 * Math.cos(rad)).toFixed(2));
-    l.setAttribute('x2', (50 + 30 * Math.sin(rad)).toFixed(2)); l.setAttribute('y2', (50 - 30 * Math.cos(rad)).toFixed(2));
-    svg.appendChild(l);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'tag';
-    b.style.left = (50 + R * Math.sin(rad)).toFixed(2) + '%';
-    b.style.top = (50 - R * Math.cos(rad)).toFixed(2) + '%';
-    b.innerHTML = `<span>${esc(name)}</span>`;
-    r.appendChild(b);
-    const st = { el: b, rest: 0, a: 0, v: 0 };
-    tags.push(st);
-    const kick = d => { st.v += d; ringLoop(); Sound.blip(1200 + i * 120, 0.08, 'triangle', 0.05); };
-    b.addEventListener('pointerenter', e => kick(Math.max(-3, Math.min(3, (e.movementX || 2) * 0.3))));
-    b.addEventListener('focus', () => kick(2));
-    b.addEventListener('click', () => kick(3));
-  });
-  draw();
-}
-function swingAll(f = 1) { tags.forEach((s, i) => (s.v += (i % 2 ? -1 : 1) * (3.5 + Math.random() * 2.5) * f)); ringLoop(); }
-let ringRunning = false;
-function ringLoop() {
-  if (calm || ringRunning) return;
-  ringRunning = true;
-  const tick = () => {
-    let energy = 0;
-    tags.forEach(s => { const acc = -0.06 * (s.a - s.rest); s.v = (s.v + acc) * 0.965; s.a += s.v; energy += Math.abs(s.v) + Math.abs(s.a - s.rest) * 0.1; });
-    draw();
-    if (energy > 0.05) requestAnimationFrame(tick); else ringRunning = false;
-  };
-  requestAnimationFrame(tick);
-}
-function draw() { tags.forEach(s => (s.el.style.transform = `translate(-50%,-50%) rotate(${s.a.toFixed(2)}deg)`)); }
-
 /* ---------- journey: a marker on each real survey flag, joined by a dotted walk ---------- */
 function buildFlags() {
   const ol = $('#flags'); ol.innerHTML = '';
@@ -1328,7 +1286,7 @@ const SCENE_HINT = {
   home: ['دوس على أي حاجة في المرسم','Tap anything in the studio'],
   works: ['دوس على الورقة المنوّرة أو «افتح اللوحة» وادخل جوه الشغل', 'Click the glowing sheet or "Open the board" to dive into the work'],
   projects: ['انزل وكل مشروع بيفتح كامل ورا التاني، ودوس على أي صورة تفتح الملف', 'Scroll and every project opens in full, then the next file; click any image to open it'],
-  about: ['اقرا عني في الدفتر، وهز الحلقة تشوف البرامج اللي بشتغل بيها', 'Read about me in the sketchbook, and shake the ring to see my tools'],
+  about: ['اقرا عني في الدفتر، وشوف بعمل إيه', 'Read about me in the sketchbook, and see what I do'],
   journey: ['دوس على كل علم برتقاني تشوف السنة دي حصل فيها إيه', 'Click each orange flag to see what happened that year'],
   beyond: ['اسحب الصور على الترابيزة، ودوس على أي خامة تعرف اسمها', 'Drag the prints around, and click a material to see its name'],
   contact: ['دوس على الموبايل للواتساب، أو على كوباية الشاي تبعتلي إيميل', 'Click the phone for WhatsApp, or the tea glass to email me']
@@ -1342,8 +1300,6 @@ const HINT_FOR = [
   ['#lang', () => t('حوّل الموقع للإنجليزي', 'Switch the site to Arabic')],
   ['#play, #cp-sound', () => t('شغّل صوت المرسم أو اقفله', 'Play or stop the studio sound')],
   ['#sheet-glow, #open-board', () => t('دوس وادخل جوه اللوحة تشوف المشاريع', 'Click to dive into the board and see the projects')],
-  ['.tag', () => t('عدّي عليها بالماوس وهي تتهز', 'Hover it and it swings')],
-  ['#shake', () => t('هز الحلقة كلها مرة واحدة', 'Shake the whole ring')],
   ['.flag', () => t('دوس تشوف السنة دي حصل فيها إيه', 'Click to see what happened that year')],
   ['.print', () => t('اسحب الصورة على الترابيزة، أو دوس تكبّرها', 'Drag the print around, or click to enlarge it')],
   ['.tab2', () => t('انزل لكل المشاريع مرة واحدة', 'Jump to every project')],
@@ -1556,7 +1512,6 @@ async function start() {
   initContactSheet();
   $('#open-board').addEventListener('click', dive);
   $('#sheet-glow').addEventListener('click', dive);
-  $('#shake').addEventListener('click', () => { swingAll(1.4); Sound.jingle(); });
   $('.brand').addEventListener('click', e => {
     e.preventDefault();
     /* R3: his name always lands on the home page, from a scene, from the work list, from an open window,
@@ -1579,7 +1534,7 @@ addEventListener('popstate', () => {
 });
 
   splitName(); splitGiant();
-  buildSpots(); buildFlags(); buildRing(); buildNav(); buildHeroCards(); buildPrints(); buildRail(); buildMainNav();
+  buildSpots(); buildFlags(); buildNav(); buildHeroCards(); buildPrints(); buildRail(); buildMainNav();
   clock(); setInterval(() => { if (idleFor() < 12000) clock(); }, 30000);
   markInput();
   cursor(); magnetic(); Dust.init(); Hint.init();
@@ -1623,8 +1578,8 @@ const Tour = {
             'This site has six painted scenes, and each scene holds something. I will walk you through it like a short video, and you can pause or leave any time.'],
         run: async () => { if ($('#projects').classList.contains('on')) closeProjects(true); if (current !== 'home') await go('home', { instant: true }); } },
       { k: ['١ · المشاهد', '1 · Scenes'], t: ['ست مشاهد', 'Six scenes'],
-        b: ['الشريط اللي على الجنب بيوريك المشاهد الستة. دوس على أي نقطة تنط للمشهد على طول، والزراير اللي تحت بتوصلك بالسيرة والخامات.',
-            'The rail on the side lists the six scenes. Tap a dot to jump straight to one, and the links at the bottom reach the CV and the materials.'],
+        b: ['الشريط اللي على الجنب بيوريك المشاهد الستة. دوس على أي نقطة تنط للمشهد على طول، والقائمة اللي فوق بتوصلك لكل قسم.',
+            'The rail on the side lists the six scenes. Tap a dot to jump straight to one, and the menu at the top reaches every section.'],
         sel: '#rail' },
       { k: ['٢ · الشغل', '2 · Work'], t: ['لوحة الرسم', 'The drawing board'],
         b: ['الشغل كله معلّق على لوحة الرسم. دوس على الورقة المنوّرة، أو على الزرار، تدخل ملف المشاريع.',
@@ -1651,8 +1606,8 @@ const Tour = {
             'The compass has everything at speed: the scenes, the socials and the CV. It also tells you where you are.'],
         sel: '#compass-btn' },
       { k: ['٨ · السطح', '8 · Contact'], t: ['كلمني', 'Talk to me'],
-        b: ['وفي الآخر، السطح. إيميل وواتساب ولينكدإن وبهانس، والسيرة الذاتية PDF كامل بكل المشاريع واللوحات.',
-            'And at the end, the rooftop. Email, WhatsApp, LinkedIn and Behance, and the full CV as a PDF with every project and plate.'],
+        b: ['وفي الآخر، السطح. إيميل وواتساب ولينكدإن وبهانس، والبورتفوليو PDF كامل بالمشاريع واللوحات.',
+            'And at the end, the rooftop. Email, WhatsApp, LinkedIn and Behance, and the full portfolio as a PDF with the projects and plates.'],
         sel: '.contact .links', run: async () => { if (current !== 'contact') await go('contact'); } },
       { k: ['خلصنا', 'Done'], t: ['دي كانت الجولة', 'That was the tour'],
         b: ['تقدر تعيد الجولة من الزرار اللي فوق في أي وقت. وأي حاجة تحب تشوفها تاني، أنا موجود.',
