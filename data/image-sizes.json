@@ -227,14 +227,6 @@
     808,
     632
   ],
-  "a/neoclassical-apartment/sketch.webp": [
-    808,
-    632
-  ],
-  "a/neoclassical-apartment/1.webp": [
-    808,
-    632
-  ],
   "a/qabbani-factories/print-lead.webp": [
     1312,
     962
@@ -514,5 +506,105 @@
   "a/kabbani-facades/4.webp": [
     1600,
     900
+  ],
+  "a/mountain-view/01-kitchen.webp": [
+    1600,
+    1200
+  ],
+  "a/mountain-view/02-corridor.webp": [
+    1200,
+    1600
+  ],
+  "a/mountain-view/03-lit-mirror.webp": [
+    1080,
+    1440
+  ],
+  "a/mountain-view/04-kitchen-corner.webp": [
+    1200,
+    1600
+  ],
+  "a/mountain-view/05-kitchen-light.webp": [
+    1200,
+    1600
+  ],
+  "a/mountain-view/06-entrance.webp": [
+    1200,
+    1600
+  ],
+  "a/mountain-view/07-stair.webp": [
+    1200,
+    1600
+  ],
+  "a/mountain-view/08-door.webp": [
+    1200,
+    1600
+  ],
+  "a/mountain-view/09-bathroom.webp": [
+    1200,
+    1600
+  ],
+  "a/mountain-view/10-basin.webp": [
+    1200,
+    1600
+  ],
+  "a/mountain-view/11-shower.webp": [
+    1110,
+    930
+  ],
+  "a/mountain-view/12-tiles.webp": [
+    1600,
+    1200
+  ],
+  "a/mountain-view/13-bathroom-night.webp": [
+    1080,
+    1440
+  ],
+  "a/retail-mivida/built-01-arches.webp": [
+    1600,
+    1067
+  ],
+  "a/retail-mivida/built-02-dining-arch.webp": [
+    1125,
+    1500
+  ],
+  "a/retail-mivida/built-03-red-glass.webp": [
+    1361,
+    1500
+  ],
+  "a/retail-mivida/built-04-corner.webp": [
+    1600,
+    1067
+  ],
+  "a/retail-mivida/built-05-mural.webp": [
+    1014,
+    1500
+  ],
+  "a/retail-mivida/built-06-brick.webp": [
+    899,
+    1500
+  ],
+  "a/retail-mivida/built-07-marble.webp": [
+    1156,
+    1500
+  ],
+  "a/retail-mivida/built-08-terrazzo.webp": [
+    1500,
+    1309
+  ],
+  "a/retail-mivida/built-09-arch-room.webp": [
+    1111,
+    1500
+  ],
+  "a/retail-mivida/built-10-axis.webp": [
+    1171,
+    1500
+  ],
+  "a/retail-mivida/built-11-brick-lounge.webp": [
+    1095,
+    1500
+  ],
+  "a/retail-mivida/built-12-meeting.webp": [
+    951,
+    1500
   ]
 }

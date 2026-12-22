@@ -537,7 +537,7 @@ function openProjects({ fromEnd = false } = {}) {
   p.classList.add('on');
   document.body.classList.add('pj-open');
   p.scrollTop = fromEnd ? p.scrollHeight : 0;
-  projectWheelReady = false; workEndAt = projectBottom() ? performance.now() : 0;
+  projectWheelReady = false; workEndAt = projectBottom() ? performance.now() : 0; stackFolders();
   setHash('work', { workFrom: current });
   pageTitle('work'); syncMainNav();
   requestAnimationFrame(() => (fromEnd ? $('.pj-wa') : $('.pj-h', p)).focus({ preventScroll: true }));
@@ -580,7 +580,7 @@ function mediaPanels(p, renders) {
     return `<button type="button" data-lb="${esc(m.src)}" data-cap="${esc(caption)}"><img src="${esc(m.src)}" alt="${(m[EN ? 'caption_en' : 'caption_ar']) ? '' : esc(caption)}" width="800" height="600" decoding="async" loading="lazy">${(m[EN ? 'caption_en' : 'caption_ar']) ? `<span class="gal-cap">${esc(m[EN ? 'caption_en' : 'caption_ar'])}</span>` : ''}</button>`;
   }).join('')}</div></div>`;
 }
-const HERO_COVERS = {"retail-mivida":"a/retail-mivida/featured-thumb.svg","facade":"a/facade/featured-thumb.svg","store":"a/store/featured-thumb.svg"};
+const HERO_COVERS = {"retail-mivida":"a/retail-mivida/featured-thumb.webp","facade":"a/facade/featured-thumb.svg","store":"a/store/featured-thumb.svg"};
 function buildHeroCards() {
   const feat = projects.filter(p => p.featured);
   $('#hero-features').innerHTML = feat.slice(0, 3).map(p => {
@@ -622,15 +622,52 @@ function buildFilters() {
   const types = Object.keys(SECTOR).filter(k => projects.some(p => p.sector === k));
   $('#pj-filters').innerHTML = ['all', ...types].map(k => `<button type="button" data-sector="${k}" aria-pressed="${k === sector}">${esc(k === 'all' ? t('الكل', 'All') : label(SECTOR[k]))}</button>`).join('');
 }
+/* the picked projects are paper folders: a coloured sheet with its name on the tab. On scroll each one
+   slides over the one before it. The rest of the archive follows as small folders. */
+const FOLDER_COLORS = ['#853e22', '#1f5c5a', '#55602c', '#7a4f1a', '#2b2620', '#164644'];
+const FOLDER_PICTURES = 3;
+const PHOTO_WALL = 9;   // more pictures than this, upright and wide mixed, are packed in columns
+const folderTab = p => `<span class="fd-tab"><span class="fd-no">${esc(p.number)}</span><span class="fd-name" aria-hidden="true">${esc(EN ? p.title_en : p.title_ar)}</span></span>`;
+const folderImg = src => `<img ${sizeAttrs(src)} src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
+function folderHTML(p, i) {
+  const pics = (p.media.renders?.length ? p.media.renders : [coverOf(p)]).filter(Boolean).slice(0, FOLDER_PICTURES);
+  const status = statusLabel(p), role = p[EN ? 'role_en' : 'role_ar'], text = p[EN ? 'scope_en' : 'scope_ar'] || p[EN ? 'summary_en' : 'summary_ar'];
+  const where = [label(SECTOR[p.sector]), p.place && (EN ? p.place_en || p.place : p.place), p.year].filter(Boolean).join(' · ');
+  return `<button type="button" class="pj-card fd${i % 3 ? '' : ' fd-first'}" data-open="${esc(p.id)}" style="--i:${i};--c:${FOLDER_COLORS[i % FOLDER_COLORS.length]};--slot:${i % 3}">${folderTab(p)}<span class="fd-sheet">
+    <span class="fd-text"><b>${esc(EN ? p.title_en : p.title_ar)}</b>${status ? `<span class="pj-status">${esc(status)}</span>` : ''}<span class="fd-where" aria-hidden="true">${esc(where)}</span>${text ? `<span class="fd-sum" aria-hidden="true">${esc(text)}</span>` : ''}${role ? `<span class="fd-role" aria-hidden="true">${esc(role)}</span>` : ''}<span class="fd-open">${esc(t('افتح الملف', 'Open the file'))}</span></span>
+    <span class="fd-pics" data-n="${pics.length}">${pics.map(folderImg).join('')}</span></span></button>`;
+}
+function miniFolderHTML(p, i) {
+  const src = coverOf(p), status = statusLabel(p);
+  return `<button type="button" class="pj-card fd-mini" data-open="${esc(p.id)}" style="--c:${FOLDER_COLORS[i % FOLDER_COLORS.length]}">${folderTab(p)}<span class="fd-sheet"><span class="pj-pic">${src ? folderImg(src) : ''}${status ? `<span class="pj-status">${esc(status)}</span>` : ''}</span><b>${esc(EN ? p.title_en : p.title_ar)}</b></span></button>`;
+}
 function buildGrid() {
-  $('#pj-grid').innerHTML = shownProjects().map((p, i) => {
-    const src = coverOf(p), status = statusLabel(p);
-    return `<button type="button" class="pj-card" data-open="${esc(p.id)}" style="--i:${Math.min(i, 8)}"><span class="pj-pic">${src ? `<img ${sizeAttrs(src)} src="${esc(src)}" alt="" loading="lazy" decoding="async">` : ''}${status ? `<span class="pj-status">${esc(status)}</span>` : ''}</span><b>${esc(EN ? p.title_en : p.title_ar)}</b></button>`;
-  }).join('');
+  const shown = shownProjects(), big = shown.filter(p => p.featured), small = shown.filter(p => !p.featured);
+  $('#pj-grid').innerHTML = `${big.length ? `<div class="fd-stack" style="--n:${big.length}">${big.map(folderHTML).join('')}</div>` : ''}${small.length ? `<div class="fd-more">${small.map(miniFolderHTML).join('')}</div>` : ''}`;
   const more = $('#pj-more');
   more.hidden = sector !== 'all' || showAll;
   more.textContent = t(`كل المشاريع (${projects.length})`, `All ${projects.length} projects`);
   workEndAt = projectBottom() ? performance.now() : 0;   // the page may have changed length without a scroll
+  stackFolders();
+}
+/* where a folder sits before it sticks: folders are all one height, so this is plain arithmetic */
+const folderStep = cards => cards[0]?.offsetHeight ? cards[0].offsetHeight + parseFloat(getComputedStyle(cards[0]).marginBottom) : 0;
+/* a covered folder sinks back a little and darkens */
+function stackFolders() {
+  const pj = $('#projects'), cards = $$('.fd-stack .fd'), step = folderStep(cards);
+  if (calm || !step || getComputedStyle(cards[0]).position !== 'sticky') { cards.forEach(c => c.style.removeProperty('--over')); return; }
+  const stuckAt = $('.fd-stack').offsetTop - parseFloat(getComputedStyle(cards[0]).top);
+  cards.forEach((c, i) => {
+    const over = i === cards.length - 1 ? 0 : Math.min(1, Math.max(0, (pj.scrollTop - stuckAt) / step - i));
+    c.style.setProperty('--over', over.toFixed(3));
+  });
+}
+/* the keyboard can land on a folder that lies under the others, so the page moves to where it is on top */
+let tabbing = false;
+function uncoverFolder(card) {
+  const cards = $$('.fd-stack .fd'), i = cards.indexOf(card);
+  if (i < 0 || !tabbing || getComputedStyle(card).position !== 'sticky') return;
+  $('#projects').scrollTop = $('.fd-stack').offsetTop - parseFloat(getComputedStyle(cards[0]).top) + i * folderStep(cards);
 }
 function pickSector(next) {
   sector = next;
@@ -759,7 +796,7 @@ function openFile(id, again) {
       <p class="cmp-cap"><span>${esc(t('قلم', 'Pencil'))}</span><span>${esc(t('رندر', 'Render'))}</span></p>
       <p class="cmp-hint">${esc(t('اسحب الخط: المشروع من الرسمة للرندر.', 'Drag the line: the project from drawing to render.'))}</p>
     </div>` : ''}
-    ${mediaPanels(p, `<div class="file-gal${p.wide ? ' has-plates' : ''}">${p.media.renders.map((src, i) => { const caps = (EN ? p.captions_en : p.captions_ar) || []; const plate = (p.wide || []).indexOf(i) > -1; return `<button type="button"${plate ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(caps[i] || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src)} src="${esc(src)}" alt="${caps[i] ? '' : esc((EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}">${caps[i] ? `<span class="gal-cap">${esc(caps[i])}</span>` : ''}</button>`; }).join('')}</div>`)}
+    ${mediaPanels(p, `<div class="file-gal${p.media.renders.length > PHOTO_WALL ? ' wall' : p.wide ? ' has-plates' : ''}">${p.media.renders.map((src, i) => { const caps = (EN ? p.captions_en : p.captions_ar) || []; const plate = (p.wide || []).indexOf(i) > -1; return `<button type="button"${plate ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(caps[i] || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src)} src="${esc(src)}" alt="${caps[i] ? '' : esc((EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}">${caps[i] ? `<span class="gal-cap">${esc(caps[i])}</span>` : ''}</button>`; }).join('')}</div>`)}
     ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" style="opacity:.72;font-size:.95rem;margin:.5em 0 0">${esc(EN ? p.caption_en : p.caption_ar)}</p>` : ''}
     ${[p.client && `${t('العميل','Client')}: ${p.client}`, (p.tools || []).join(' · ')].some(Boolean) ? `<p class="plain">${[p.client && `${t('العميل','Client')}: ${p.client}`, (p.tools || []).join(' · ')].filter(Boolean).map(esc).join(' · ')}</p>` : ''}`;
   if (p.pano && p.pano.length) requestAnimationFrame(() => initPano(p.pano));
@@ -779,13 +816,14 @@ function openFile(id, again) {
   }
   if (keepCmp) { const r = $('#file .cmp-r'); if (r) { r.value = keepCmp; r.dispatchEvent(new Event('input')); } }
   if (keepTop) requestAnimationFrame(() => { const s = $('#file .file-in'); if (s) s.scrollTop = keepTop; });
-  const f = $('#file'); f.hidden = false; document.body.classList.add('file-open'); requestAnimationFrame(() => f.classList.add('on'));
+  clearTimeout(fileHideTimer); const f = $('#file'); f.hidden = false; document.body.classList.add('file-open'); requestAnimationFrame(() => f.classList.add('on'));
   if (again) return;   // a redraw of the same window: no second history entry, no refocus, no blip
   try { history.pushState({ hlFile: id }, '', location.href); } catch (e) {}   // R2-3: Back closes this window
   setTimeout(() => $('.f-x').focus(), 60);
 }
 /* closing by hand steps back over the window's own history entry; when a move to another part follows, setHash rewrites it */
-function closeFile(rewind = true) { fileId = null; destroyPano(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); if (rewind && history.state?.hlFile) history.back(); wakeWorld(); setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.(); }
+let fileHideTimer = 0, rewinding = false;
+function closeFile(rewind = true) { fileId = null; destroyPano(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); if (rewind && history.state?.hlFile) { rewinding = true; history.back(); } wakeWorld(); fileHideTimer = setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.({ preventScroll: true }); }
 let lbFocus = null;
 function openLb(src, cap) {
   lbFocus = document.activeElement;
@@ -975,7 +1013,13 @@ async function start() {
   const flipLanguage = () => { EN = !EN; applyLang(); };
   $('#lang').addEventListener('click', flipLanguage);
   initContactSheet();
-  $('#projects').addEventListener('scroll', () => { workEndAt = projectBottom() ? workEndAt || performance.now() : 0; }, { passive: true });
+  let stackRaf = 0;
+  const restack = () => { stackRaf ||= requestAnimationFrame(() => { stackRaf = 0; stackFolders(); }); };
+  $('#projects').addEventListener('scroll', () => { workEndAt = projectBottom() ? workEndAt || performance.now() : 0; restack(); }, { passive: true });
+  addEventListener('resize', restack);
+  addEventListener('keydown', e => { tabbing = e.key === 'Tab'; }, true);
+  ['pointerdown', 'wheel'].forEach(type => addEventListener(type, () => { tabbing = false; }, { capture: true, passive: true }));
+  $('#pj-grid').addEventListener('focusin', e => { const card = e.target.closest('.fd'); if (card) uncoverFolder(card); });
   $('.brand').addEventListener('click', e => {
     e.preventDefault();
     /* R3: his name always lands on the home page, from a scene, from the work list, from an open window,
@@ -988,6 +1032,8 @@ async function start() {
   });
   addEventListener('hashchange', () => route());
 addEventListener('popstate', () => {
+  const ownStep = rewinding; rewinding = false;
+  if (ownStep && fileId) return history[history.state?.hlFile ? 'replaceState' : 'pushState']({ hlFile: fileId }, '', location.href);   // a second file was opened before the first one's step back landed
   if ($('#lb').classList.contains('on')) {
     if (fileId) history.pushState({ hlFile: fileId }, '', location.href);   // the picture closes, its project file stays
     return closeLb();
