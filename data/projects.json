@@ -109,13 +109,13 @@
    "number": "040",
    "featured": true,
    "code": "K.A.B.B.A.N.I",
-   "title_ar": "واجهات مصنع قباني للأثاث",
-   "title_en": "Kabbani Furniture Factory Facades",
+   "title_ar": "واجهات معرض قباني للأثاث",
+   "title_en": "Kabbani Furniture Showroom Facades",
    "category": "architectural",
    "type": "واجهات",
    "type_en": "Facades",
    "status_key": "proposed",
-   "sector": "industrial",
+   "sector": "commercial",
    "disciplines": [
     "architecture"
    ],
@@ -129,16 +129,16 @@
    "duration": null,
    "status": null,
    "client": "Kabbani Furniture",
-   "summary_ar": "تصميم وإظهار واجهات مصنع قباني للأثاث في السادس من أكتوبر.",
-   "summary_en": "Facade design and visualization for the Kabbani furniture factory in 6th of October City.",
+   "summary_ar": "تصميم وإظهار واجهات معرض قباني للأثاث في السادس من أكتوبر.",
+   "summary_en": "Facade design and visualization for the Kabbani furniture showroom in 6th of October City.",
    "tags": [
     "واجهات",
-    "صناعي",
+    "تجاري",
     "إضاءة"
    ],
    "problem_ar": null,
-   "idea_ar": "الواجهة نفسها هي العرض: زجاج بارتفاع المبنى يكشف المعارض من الشارع، وإطارات حجرية بتتكرر وتدي كل مدخل حضوره، والإضاءة بالليل بترسم الأعمدة والاسم.",
-   "idea_en": "The facade is the display: full-height glass opens the showrooms to the street, repeated stone frames give each entrance its presence, and night lighting draws the piers and the name.",
+   "idea_ar": "الواجهة نفسها هي العرض: زجاج بارتفاع المبنى يكشف المعروضات من الشارع، وإطارات حجرية بتتكرر وتدي كل مدخل حضوره، والإضاءة بالليل بترسم الأعمدة والاسم.",
+   "idea_en": "The facade is the display: full-height glass opens the displays to the street, repeated stone frames give each entrance its presence, and night lighting draws the piers and the name.",
    "decisions": null,
    "media": {
     "before": [],

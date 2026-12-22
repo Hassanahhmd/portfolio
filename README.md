@@ -32,6 +32,7 @@ Six full-screen painted scenes, one per part of the site, with clickable spots p
 `print.html` is the A4 version (the Portfolio link). `Hassan-Lasheen-CV.pdf` is the one-page CV (the CV link).
 
 ### Motion and speed (v4)
+- The opening plays once per visit: a pen line, then the sheet parts over a scene that is already live. `js/play.js` adds the pencil (drag on a painting), the compass mark (tap), the lamp and the tilting cards. Reduced motion turns all of it off.
 - Only the scene on screen is rendered; the others are `hidden`, and their paintings load just before they are needed (on explicit navigation).
 - One animation clock (`Tick`) runs only while something is moving: camera lean, scene zoom, cursor, dust. When nothing moves it stops completely.
 - Moving between scenes opens the next painting as a growing circle from the spot you clicked, while the camera flies into that spot.

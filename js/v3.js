@@ -179,7 +179,7 @@ const Sound = {
 /* ---------- text: split the giant titles into words that rise in ---------- */
 function splitGiant() {
   $$('.giant span[data-en], .giant > span:not(.row2)').forEach(sp => {
-    if (sp.querySelector('.player') || sp.classList.contains('row2')) return;
+    if (sp.querySelector('.player, .w') || sp.classList.contains('row2')) return;   // .w: already split, keep its motion
     const words = sp.textContent.trim().split(/\s+/);
     sp.innerHTML = words.map((w, i) => `<span class="w"><b style="--i:${i + (sp.closest('.row2') ? 2 : 0)}">${esc(w)}</b></span>`).join(' ');
   });
@@ -1461,11 +1461,24 @@ async function showFirstPainting(firstScene) {
   const loader = $('#loader');
   if (!loader) { document.fonts.ready.then(() => document.body.classList.add('fonts-ready')); return; }
   await Promise.race([ensureScene(firstScene), new Promise(resolve => setTimeout(resolve, 160))]);
-  loader.classList.add('done');
-  if (!calm) await new Promise(resolve => setTimeout(resolve, 80));
-  loader.remove(); document.body.classList.remove('loading');
+  if (calm || seenOpening()) { loader.remove(); document.body.classList.remove('loading'); }
+  else openSheet(loader);
   document.fonts.ready.then(() => document.body.classList.add('fonts-ready'));
   setTimeout(firstVisitTip, 1400);
+}
+/* once per visit: a pen line down the sheet, then the paper parts and the studio is behind it.
+   The scene is already live underneath, so nobody waits for this. */
+const OPENING_MS = 1250, SETTLE_MS = 2600;
+function seenOpening() {
+  try { if (sessionStorage.getItem('hl-open')) return true; sessionStorage.setItem('hl-open', '1'); } catch (e) {}
+  return false;
+}
+function openSheet(loader) {
+  splitGiant();
+  document.body.classList.add('opening'); document.body.classList.remove('loading');
+  loader.classList.add('parting');
+  setTimeout(() => loader.remove(), OPENING_MS);
+  setTimeout(() => document.body.classList.remove('opening'), SETTLE_MS);
 }
 /* first visit only: one short line that says the glowing dots are tappable (and, on a phone, that the scene drags sideways) */
 function firstVisitTip() {
@@ -1473,7 +1486,7 @@ function firstVisitTip() {
   try { if (!box || localStorage.getItem('hl-tip') === 'done' || current !== 'home' || overlayOpen()) return; } catch (e) { if (!box) return; }
   $('#tip-t').textContent = phone()
     ? t('اختار من الأزرار اللي فوق تتنقل في المرسم، أو اسحب لتحت تشوف الشغل', 'Pick a button at the top to explore the studio, or scroll down for the work')
-    : t('دوس على النقط المنوّرة في الرسمة تكتشف المرسم', 'Click the glowing dots in the painting to explore the studio');
+    : t('دوس على النقط المنوّرة تكتشف المرسم، أو اسحب بالماوس وارسم على المشهد', 'Click the glowing dots to explore the studio, or drag to sketch on it');
   box.hidden = false; requestAnimationFrame(() => box.classList.add('on'));
   const off = () => {
     box.classList.remove('on'); setTimeout(() => (box.hidden = true), 500);
