@@ -4,7 +4,7 @@
 
 Every project line on the site comes from `data/projects.json`, and every one of those lines is hidden while it is empty. Nothing on the site invents a number, a duration, a client result or a problem.
 
-`data/projects-todo.csv` is the template for the 39 projects. It has one row per project id and these columns:
+`data/projects-todo.csv` is the template for the 40 projects. It has one row per project id and these columns:
 
 | column | line on the site |
 | --- | --- |

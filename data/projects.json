@@ -105,6 +105,81 @@
    "duration_months": null
   },
   {
+   "id": "kabbani-facades",
+   "number": "040",
+   "featured": true,
+   "code": "K.A.B.B.A.N.I",
+   "title_ar": "واجهات مصنع قباني للأثاث",
+   "title_en": "Kabbani Furniture Factory Facades",
+   "category": "architectural",
+   "type": "واجهات",
+   "type_en": "Facades",
+   "status_key": "proposed",
+   "sector": "industrial",
+   "disciplines": [
+    "architecture"
+   ],
+   "role_ar": "تصميم الواجهات والإظهار",
+   "role_en": "Facade design and visualization",
+   "scope_ar": "تصميم الواجهات: إطارات بتجليد حجري دافئ، واجهات زجاجية بارتفاع المبنى، مداخل بارزة متكررة، إضاءة ليلية للأعمدة والاسم، وممشى أمامي بسور زجاجي وزراعة.",
+   "scope_en": "Facade design: warm stone-clad frames, full-height glazing, a rhythm of projecting entrances, night lighting for the piers and the name, and a planted promenade behind a glass boundary wall.",
+   "place": "السادس من أكتوبر",
+   "year": null,
+   "area_m2": null,
+   "duration": null,
+   "status": null,
+   "client": "Kabbani Furniture",
+   "summary_ar": "تصميم وإظهار واجهات مصنع قباني للأثاث في السادس من أكتوبر.",
+   "summary_en": "Facade design and visualization for the Kabbani furniture factory in 6th of October City.",
+   "tags": [
+    "واجهات",
+    "صناعي",
+    "إضاءة"
+   ],
+   "problem_ar": null,
+   "idea_ar": "الواجهة نفسها هي العرض: زجاج بارتفاع المبنى يكشف المعارض من الشارع، وإطارات حجرية بتتكرر وتدي كل مدخل حضوره، والإضاءة بالليل بترسم الأعمدة والاسم.",
+   "idea_en": "The facade is the display: full-height glass opens the showrooms to the street, repeated stone frames give each entrance its presence, and night lighting draws the piers and the name.",
+   "decisions": null,
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [
+     "a/kabbani-facades/2.webp",
+     "a/kabbani-facades/1.webp",
+     "a/kabbani-facades/3.webp",
+     "a/kabbani-facades/4.webp"
+    ],
+    "after": [],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "Facade Design",
+    "Lighting Design",
+    "3D Visualization"
+   ],
+   "code_note": null,
+   "source": "Renders supplied by Hassan Lasheen, 22 Dec 2026",
+   "sketch": null,
+   "stage": "design",
+   "built": null,
+   "problem_en": null,
+   "site_media": null,
+   "place_en": "6th of October City",
+   "captions_ar": [
+    "منظور من الشارع بالممشى والسور",
+    "الواجهة الأمامية كاملة من الشارع",
+    "المداخل والاسم",
+    "الممشى الأمامي"
+   ],
+   "captions_en": [
+    "Street view with the promenade and boundary wall",
+    "The full front from the street",
+    "The entrances and the name",
+    "The front promenade"
+   ]
+  },
+  {
    "id": "facade",
    "number": "002",
    "featured": true,
