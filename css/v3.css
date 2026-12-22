@@ -187,13 +187,14 @@ body.en .cp-panel{transform:translateX(110%)}
 
 /* the drawing / render compare, inside a project file */
 .cmp{margin:16px 0 20px}
-.cmp-imgs{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:12px;box-shadow:0 18px 40px -18px #0009;--p:50%;background:#e6dcc6;touch-action:pan-y}
+.cmp-imgs{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:12px;box-shadow:0 18px 40px -18px #0009;--p:50%;background:#e6dcc6;touch-action:pan-y;cursor:ew-resize}
 .cmp-imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
 .cmp-b{clip-path:inset(0 0 0 var(--p))}
 .cmp-handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fffdf7;box-shadow:0 0 0 1px #0005,0 0 18px #0005;pointer-events:none}
 .cmp-handle i{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fffdf7;box-shadow:0 4px 14px #0007;display:grid;place-items:center;font:700 15px var(--mono);color:var(--ink);letter-spacing:-2px}
 .cmp-handle i::before{content:"\2194"}
-.cmp-r{width:100%;margin:10px 0 0;accent-color:var(--terra);height:22px;cursor:ew-resize}
+.cmp-r{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.cmp-imgs:has(.cmp-r:focus-visible){outline:3px solid var(--terra);outline-offset:3px}
 .cmp-cap{display:flex;justify-content:space-between;margin:0;font:700 .875rem var(--mono);color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
 .cmp-hint{margin:2px 0 0;font-size:.875rem;color:var(--ink2)}
 
@@ -648,3 +649,11 @@ body:not(.fonts-ready) .hero{visibility:hidden}
 @media(max-width:360px){.menu-word{display:none}.top{padding-inline:10px}.brand{gap:7px}.brand-name{font-size:1rem}.top-end{gap:6px}}
 @media(min-width:761px){#s-about .me-in{display:none}}   /* the polaroid is already on the page */
 @media(max-width:430px){.pj-filters button{padding:0 10px;font-size:.875rem}}
+
+/* before and after pairs: two packed columns, each picture in its own shape */
+.gal-h{font:700 1rem var(--mono);color:var(--ink2);margin:26px 0 0}
+:lang(ar) .gal-h{font-family:var(--ar)}
+.cmp-set{columns:2 300px;column-gap:18px;margin:14px 0 8px}
+.cmp-set .cmp{break-inside:avoid;margin:0;padding-bottom:22px}
+.cmp-set .cmp-imgs{aspect-ratio:auto}
+.cmp-set .cmp-b{position:relative;display:block;height:auto}

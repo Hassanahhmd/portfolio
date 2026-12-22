@@ -50,6 +50,7 @@ dd { margin: 0; }
 .proj-img.contain { object-fit: contain; background: #f4ecdc; }
 .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-bottom: 4mm; }
 .thumbs img { width: 100%; height: 18mm; object-fit: cover; border: .3mm solid var(--ink); }
+.thumbs.photos img{height:auto;aspect-ratio:3/4}   /* site photos were shot upright */
 .en { font-family: 'IBM Plex Mono', monospace; font-size: 9pt; color: var(--blue); margin-bottom: 3mm; }
 .dw { margin: 0 0 5mm; text-align: center; }
 .dw img { display: block; margin: 0 auto; width: 100%; max-height: 196mm; object-fit: contain; background: #fff; border: .4mm solid var(--ink); }
@@ -256,7 +257,7 @@ function sizeAttrs(src) { const [w,h] = imageSizes[src] || [800,600]; return `wi
   function renderProjects() {
     if (!DATA) return;
     const all = DATA.projects;
-    const photos = p => { const m = p.media || {}; return [].concat(m.after || [], m.renders || [], m.drawings || []); };
+    const photos = p => { const m = p.media || {}; const r = m.renders || []; return [].concat(r.slice(0, 1), m.after || [], r.slice(1), m.drawings || []); };   // the render leads, then the finished place
     const feat = all.filter(p => photos(p).length);   // a page per project that has images; every project still appears in the archive table
     document.getElementById('projects').outerHTML = feat.map((p, i) => {
       const ph = photos(p);
@@ -274,7 +275,7 @@ function sizeAttrs(src) { const [w,h] = imageSizes[src] || [800,600]; return `wi
       return `<section class="sheet">
         <h2 data-en="${esc(p.title_en)}">${esc(p.title_ar)}</h2><p class="en" data-en="${esc(subEn)}">${esc(subAr)}</p>
         ${(p.print_lead || ph[0]) ? `<img loading="lazy" decoding="async" ${sizeAttrs(p.print_lead || ph[0])} class="proj-img${p.print_lead ? ' contain' : ''}" src="${esc(p.print_lead || ph[0])}" alt="${esc(p.title_ar)}" data-en-alt="${esc(p.title_en)}">` : ''}
-        ${ph.length > 1 ? `<div class="thumbs">${ph.slice(1, 5).map(s => `<img loading="lazy" decoding="async" ${sizeAttrs(s)} src="${esc(s)}" alt="">`).join('')}</div>` : ''}
+        ${ph.length > 1 ? `<div class="thumbs${p.media.after?.length ? ' photos' : ''}">${ph.slice(1, 5).map(s => `<img loading="lazy" decoding="async" ${sizeAttrs(s)} src="${esc(s)}" alt="">`).join('')}</div>` : ''}
         ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" data-en="${esc(p.caption_en || '')}">${esc(p.caption_ar || p.caption_en)}</p>` : ''}
         <div class="two"><p data-en="${esc(p.scope_en || p.idea_en || p.summary_en || '')}">${esc(p.scope_ar || p.idea_ar || p.summary_ar)}</p><dl>${rows.map(r => `<dt data-en="${esc(r[3])}">${esc(r[0])}</dt><dd data-en="${esc(r[2] || r[1])}">${esc(r[1])}</dd>`).join('')}</dl></div>
         <footer class="tb"><span class="no">${String(i + 2).padStart(2, '0')}</span><span data-en="${esc(p.title_en)}">${esc(p.title_ar)}</span><span class="mono">${esc(p.number)}</span><span class="mono">A4</span></footer>

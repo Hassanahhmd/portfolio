@@ -571,6 +571,58 @@ function story(p) {
   if (!(facts.length || decisions.length)) return '';
   return `<section class="case-story">${facts.length ? `<dl class="case-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}${decisions.length ? `<h4>${t('قرارات التصميم','Design decisions')}</h4><ul>${decisions.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}</section>`;
 }
+/* two pictures of one place under a draggable line: pencil and render, or before and after.
+   The range input carries the keyboard and screen readers; pullLine carries the finger and the mouse. */
+function compareHTML(a, b, names, hint, title) {
+  const pic = (src, cls, name) => `<img loading="lazy" decoding="async" ${sizeAttrs(src)} class="${cls}" src="${esc(src)}" alt="${esc(name + ': ' + title)}">`;
+  return `<div class="cmp" dir="ltr">
+      <div class="cmp-imgs">${pic(a, 'cmp-a', names[0])}${pic(b, 'cmp-b', names[1])}<span class="cmp-handle" aria-hidden="true"><i></i></span><input class="cmp-r" type="range" min="0" max="100" value="50" step="0.5" aria-label="${esc(t('اسحب للمقارنة: ', 'Drag to compare: ') + names.join(' / ') + ', ' + title)}"></div>
+      <p class="cmp-cap"><span>${esc(names[0])}</span><span>${esc(names[1])}</span></p>
+      <p class="cmp-hint" dir="auto">${esc(hint)}</p>
+    </div>`;
+}
+/* the line follows the mouse from anywhere on the picture. A touch waits for a sideways move or a tap,
+   so scrolling the page over a picture never moves the line. */
+const PULL_START = 6;
+function pullLine(box, range) {
+  let press = null;
+  const put = e => {
+    const r = box.getBoundingClientRect();
+    range.value = (e.clientX - r.left) / r.width * 100;
+    range.dispatchEvent(new Event('input'));
+  };
+  const take = e => { press.on = true; box.setPointerCapture(e.pointerId); put(e); };
+  box.addEventListener('pointerdown', e => { if (e.button) return; press = { x: e.clientX, on: false }; if (e.pointerType === 'mouse') take(e); });
+  box.addEventListener('pointermove', e => { if (press && (press.on || Math.abs(e.clientX - press.x) > PULL_START)) take(e); });
+  box.addEventListener('pointerup', e => { if (press) put(e); press = null; });
+  box.addEventListener('pointercancel', () => { press = null; });
+}
+/* a project's pictures in the order the work happened: the render first, then before and after,
+   the finished place, and the drawings. Captions and `wide` count through the lists as one. */
+const PICTURE_GROUPS = [['renders', 'الرندر', 'Render'], ['after', 'بعد التشطيب', 'After the fit-out'], ['drawings', 'اللوحات', 'Drawings']];
+function galleries(p, title) {
+  const caps = (EN ? p.captions_en : p.captions_ar) || [];
+  const groups = PICTURE_GROUPS.filter(([key]) => p.media[key]?.length);
+  const pairs = p.pairs || [];
+  const named = groups.length + pairs.length > 1;
+  const heading = name => named ? `<h4 class="gal-h">${esc(name)}</h4>` : '';
+  let n = 0;
+  const blocks = groups.map(([key, ar, en]) => {
+    const list = p.media[key];
+    const tiles = list.map((src, k) => {
+      const i = n + k, cap = caps[i];
+      const alt = cap ? '' : esc((EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title));
+      return `<button type="button"${p.wide?.includes(i) ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(cap || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src)} src="${esc(src)}" alt="${alt}">${cap ? `<span class="gal-cap">${esc(cap)}</span>` : ''}</button>`;
+    });
+    n += list.length;
+    return [key, `${heading(t(ar, en))}<div class="file-gal${list.length > PHOTO_WALL ? ' wall' : p.wide ? ' has-plates' : ''}">${tiles.join('')}</div>`];
+  });
+  if (pairs.length) {
+    const html = `${heading(t('قبل وبعد من نفس المكان', 'Before and after, same spot'))}<div class="cmp-set">${pairs.map(x => { const place = x[EN ? 'en' : 'ar']; return compareHTML(x.before, x.after, [t('قبل', 'Before'), t('بعد', 'After')], place, place); }).join('')}</div>`;
+    blocks.splice(blocks[0]?.[0] === 'renders' ? 1 : 0, 0, ['pairs', html]);
+  }
+  return mediaPanels(p, blocks.map(b => b[1]).join(''));
+}
 function mediaPanels(p, renders) {
   const title = p[EN ? 'title_en' : 'title_ar'];
   const photos = (Array.isArray(p.site_media) ? p.site_media : []).map(m => typeof m === 'string' ? {src:m} : m).filter(m => m && /^(a|scenes)\/[\w./%-]+$/i.test(m.src || '') && !m.src.includes('..'));
@@ -580,7 +632,7 @@ function mediaPanels(p, renders) {
     return `<button type="button" data-lb="${esc(m.src)}" data-cap="${esc(caption)}"><img src="${esc(m.src)}" alt="${(m[EN ? 'caption_en' : 'caption_ar']) ? '' : esc(caption)}" width="800" height="600" decoding="async" loading="lazy">${(m[EN ? 'caption_en' : 'caption_ar']) ? `<span class="gal-cap">${esc(m[EN ? 'caption_en' : 'caption_ar'])}</span>` : ''}</button>`;
   }).join('')}</div></div>`;
 }
-const HERO_COVERS = {"retail-mivida":"a/retail-mivida/featured-thumb.webp","facade":"a/facade/featured-thumb.svg","store":"a/store/featured-thumb.svg"};
+const HERO_COVERS = {"retail-mivida":"a/retail-mivida/featured-render.webp","facade":"a/facade/featured-thumb.svg","store":"a/store/featured-thumb.svg"};
 function buildHeroCards() {
   const feat = projects.filter(p => p.featured);
   $('#hero-features').innerHTML = feat.slice(0, 3).map(p => {
@@ -629,8 +681,13 @@ const FOLDER_PICTURES = 3;
 const PHOTO_WALL = 9;   // more pictures than this, upright and wide mixed, are packed in columns
 const folderTab = p => `<span class="fd-tab"><span class="fd-no">${esc(p.number)}</span><span class="fd-name" aria-hidden="true">${esc(EN ? p.title_en : p.title_ar)}</span></span>`;
 const folderImg = src => `<img ${sizeAttrs(src)} src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
+/* the render leads; a built project then shows the finished place behind it */
+function folderPictures({ renders = [], after = [], drawings = [] }) {
+  const list = after.length ? [...renders.slice(0, 1), ...after] : renders.length ? renders : drawings;
+  return list.slice(0, FOLDER_PICTURES);
+}
 function folderHTML(p, i) {
-  const pics = (p.media.renders?.length ? p.media.renders : [coverOf(p)]).filter(Boolean).slice(0, FOLDER_PICTURES);
+  const pics = folderPictures(p.media);
   const status = statusLabel(p), role = p[EN ? 'role_en' : 'role_ar'], text = p[EN ? 'scope_en' : 'scope_ar'] || p[EN ? 'summary_en' : 'summary_ar'];
   const where = [label(SECTOR[p.sector]), p.place && (EN ? p.place_en || p.place : p.place), p.year].filter(Boolean).join(' · ');
   return `<button type="button" class="pj-card fd${i % 3 ? '' : ' fd-first'}" data-open="${esc(p.id)}" style="--i:${i};--c:${FOLDER_COLORS[i % FOLDER_COLORS.length]};--slot:${i % 3}">${folderTab(p)}<span class="fd-sheet">
@@ -781,7 +838,7 @@ function openFile(id, again) {
      the media tab, the compare slider and the scroll position the reader already had. */
   const keepTab = again ? $('#file [data-media][aria-pressed="true"]')?.dataset.media : null;
   const keepTop = again ? ($('#file .file-in')?.scrollTop || 0) : 0;
-  const keepCmp = again ? $('#file .cmp-r')?.value : null;
+  const keepCmp = again ? $$('#file .cmp-r').map(r => r.value) : [];
   if (!again) lastFocus = document.activeElement;
   const title = EN ? p.title_en : p.title_ar, cat = CAT[p.category] || ['', ''];
   $('#file-body').innerHTML = `<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
@@ -790,22 +847,17 @@ function openFile(id, again) {
     ${caseBlock(p)}
     ${story(p)}
     ${p.pano && p.pano.length ? panoHTML(p) : ''}
-    ${p.sketch ? `<div class="cmp" dir="ltr">
-      <div class="cmp-imgs"><img loading="lazy" decoding="async" ${sizeAttrs(p.sketch)} class="cmp-a" src="${esc(p.sketch)}" alt="${esc(t('رسمة قلم للمشروع: ', 'Pencil drawing of ') + title)}"><img loading="lazy" decoding="async" ${sizeAttrs(p.media.renders[0])} class="cmp-b" src="${esc(p.media.renders[0])}" alt="${esc(t('رندر المشروع: ', 'Render of ') + title)}"><span class="cmp-handle" aria-hidden="true"><i></i></span></div>
-      <input class="cmp-r" type="range" min="0" max="100" value="52" step="0.5" aria-label="${esc(t('اسحب: من الرسمة للرندر', 'Drag: drawing or render'))}">
-      <p class="cmp-cap"><span>${esc(t('قلم', 'Pencil'))}</span><span>${esc(t('رندر', 'Render'))}</span></p>
-      <p class="cmp-hint">${esc(t('اسحب الخط: المشروع من الرسمة للرندر.', 'Drag the line: the project from drawing to render.'))}</p>
-    </div>` : ''}
-    ${mediaPanels(p, `<div class="file-gal${p.media.renders.length > PHOTO_WALL ? ' wall' : p.wide ? ' has-plates' : ''}">${p.media.renders.map((src, i) => { const caps = (EN ? p.captions_en : p.captions_ar) || []; const plate = (p.wide || []).indexOf(i) > -1; return `<button type="button"${plate ? ' class="wide"' : ''} data-lb="${esc(src)}" data-cap="${esc(caps[i] || title)}"><img loading="lazy" decoding="async" ${sizeAttrs(src)} src="${esc(src)}" alt="${caps[i] ? '' : esc((EN ? p.caption_en : p.caption_ar) || (t('رندر ', 'Render ') + (i + 1) + ': ' + title))}">${caps[i] ? `<span class="gal-cap">${esc(caps[i])}</span>` : ''}</button>`; }).join('')}</div>`)}
+    ${p.sketch ? compareHTML(p.sketch, p.media.renders[0], [t('قلم', 'Pencil'), t('رندر', 'Render')], t('اسحب الخط: المشروع من الرسمة للرندر.', 'Drag the line: the project from drawing to render.'), title) : ''}
+    ${galleries(p, title)}
     ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" style="opacity:.72;font-size:.95rem;margin:.5em 0 0">${esc(EN ? p.caption_en : p.caption_ar)}</p>` : ''}
     ${[p.client && `${t('العميل','Client')}: ${p.client}`, (p.tools || []).join(' · ')].some(Boolean) ? `<p class="plain">${[p.client && `${t('العميل','Client')}: ${p.client}`, (p.tools || []).join(' · ')].filter(Boolean).map(esc).join(' · ')}</p>` : ''}`;
   if (p.pano && p.pano.length) requestAnimationFrame(() => initPano(p.pano));
-  const cmpR = $('#file .cmp-r');
-  if (cmpR) {
-    const box = $('#file .cmp-imgs');
-    const set = () => box.style.setProperty('--p', cmpR.value + '%');
-    cmpR.addEventListener('input', set); set();
-  }
+  $$('#file .cmp-r').forEach((range, i) => {
+    const box = $('.cmp-imgs', range.closest('.cmp'));
+    const set = () => box.style.setProperty('--p', range.value + '%');
+    if (keepCmp[i]) range.value = keepCmp[i];
+    range.addEventListener('input', set); set(); pullLine(box, range);
+  });
   if (keepTab && keepTab !== 'render') {
     const b = $('#file [data-media="' + keepTab + '"]');
     if (b) {
@@ -814,7 +866,6 @@ function openFile(id, again) {
       $$('[data-panel]', group).forEach(x => { x.hidden = x.dataset.panel !== keepTab; });
     }
   }
-  if (keepCmp) { const r = $('#file .cmp-r'); if (r) { r.value = keepCmp; r.dispatchEvent(new Event('input')); } }
   if (keepTop) requestAnimationFrame(() => { const s = $('#file .file-in'); if (s) s.scrollTop = keepTop; });
   clearTimeout(fileHideTimer); const f = $('#file'); f.hidden = false; document.body.classList.add('file-open'); requestAnimationFrame(() => f.classList.add('on'));
   if (again) return;   // a redraw of the same window: no second history entry, no refocus, no blip

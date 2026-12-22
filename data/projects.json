@@ -51,8 +51,18 @@
    "decisions": null,
    "media": {
     "before": [],
-    "drawings": [],
+    "drawings": [
+     "a/retail-mivida/layout-board.webp",
+     "a/retail-mivida/ceiling-plan.webp",
+     "a/retail-mivida/counter-detail.webp"
+    ],
     "renders": [
+     "a/retail-mivida/lounge.webp",
+     "a/retail-mivida/main-space.webp",
+     "a/retail-mivida/entrance.webp",
+     "a/retail-mivida/partition.webp"
+    ],
+    "after": [
      "a/retail-mivida/built-01-arches.webp",
      "a/retail-mivida/built-02-dining-arch.webp",
      "a/retail-mivida/built-03-red-glass.webp",
@@ -64,19 +74,15 @@
      "a/retail-mivida/built-09-arch-room.webp",
      "a/retail-mivida/built-10-axis.webp",
      "a/retail-mivida/built-11-brick-lounge.webp",
-     "a/retail-mivida/built-12-meeting.webp",
-     "a/retail-mivida/entrance.webp",
-     "a/retail-mivida/lounge.webp",
-     "a/retail-mivida/partition.webp",
-     "a/retail-mivida/main-space.webp",
-     "a/retail-mivida/layout-board.webp",
-     "a/retail-mivida/ceiling-plan.webp",
-     "a/retail-mivida/counter-detail.webp"
+     "a/retail-mivida/built-12-meeting.webp"
     ],
-    "after": [],
     "video": null
    },
    "captions_ar": [
+    "تصور داخلي لصالة العرض. جدارية مطبوعة على الحائط خلف كنبة كابيتونيه، ووحدتا عرض منخفضتان.",
+    "تصور داخلي شامل. الأقواس والأعمدة بالطوب، ومنطقة الاجتماعات في الخلف.",
+    "تصور داخلي للمدخل. قوس حجري، ووحدة عرض منحنية تحت الجدارية، وإضاءة خطية على الحوائط.",
+    "تصور داخلي للفاصل. قوس حجري يفتح على الغرفة الخلفية خلف فاصل حديد وزجاج.",
     "المحل بعد التنفيذ: جداريتين جوه أقواس، وأرضية تيرازو",
     "القوس الكبير من الأمام، والجدارية وراء ترابيزة السفرة",
     "حائط الزجاج الأحمر وانعكاس الأقواس عليه",
@@ -89,15 +95,15 @@
     "محور المحل من الأمام لحد القوس الأخير",
     "ركن الكنب واللوحة على الطوب",
     "غرفة الاجتماعات جوه الزجاج، وفوقها حلقة الإضاءة",
-    "تصور داخلي للمدخل. قوس حجري، ووحدة عرض منحنية تحت الجدارية، وإضاءة خطية على الحوائط.",
-    "تصور داخلي لصالة العرض. جدارية مطبوعة على الحائط خلف كنبة كابيتونيه، ووحدتا عرض منخفضتان.",
-    "تصور داخلي للفاصل. قوس حجري يفتح على الغرفة الخلفية خلف فاصل حديد وزجاج.",
-    "تصور داخلي شامل. الأقواس والأعمدة بالطوب، ومنطقة الاجتماعات في الخلف.",
     "لوحة الأثاث والتوزيع. المسقط بعد التنسيق، بمناطق العرض والاجتماعات والتخزين.",
     "لوحة السقف المستعارة. نفس المسقط، بمسارات الإضاءة والتكييف وأرقام القطاعات من S-1 إلى S-7.",
     "تفصيلة منضدة العرض. المسقط والواجهة والقطاع، بمواصفات المرايا والخشب والأدراج."
    ],
    "captions_en": [
+    "Interior visualisation of the display lounge. A printed mural wall behind a deep-buttoned sofa, with two low display pieces.",
+    "Interior visualisation of the main space. Brick piers and arches, with the meeting area at the back.",
+    "Interior visualisation of the entrance. A stone arch, a curved display piece under the mural, and linear wall lighting.",
+    "Interior visualisation of the partition. A stone arch opening onto the back room behind a steel and glass screen.",
     "The finished store: two murals inside arches over a terrazzo floor",
     "The large arch, front on, with the mural behind the dining table",
     "The red glass wall with the arches reflected in it",
@@ -110,10 +116,6 @@
     "The axis of the store, front on, to the last arch",
     "The sofa corner with a painting on the brick",
     "The glass meeting room under its ring light",
-    "Interior visualisation of the entrance. A stone arch, a curved display piece under the mural, and linear wall lighting.",
-    "Interior visualisation of the display lounge. A printed mural wall behind a deep-buttoned sofa, with two low display pieces.",
-    "Interior visualisation of the partition. A stone arch opening onto the back room behind a steel and glass screen.",
-    "Interior visualisation of the main space. Brick piers and arches, with the meeting area at the back.",
     "Furniture and layout board. The plan after furnishing, with display, meeting and storage zones.",
     "Reflected ceiling plan. The same plan, with lighting runs, air conditioning and section marks S-1 to S-7.",
     "Display counter detail. Plan, elevation and section, with the mirror, timber and drawer specifications."
@@ -467,8 +469,8 @@
    ],
    "role_ar": "التصميم الداخلي والإشراف على التنفيذ",
    "role_en": "Interior design and site supervision",
-   "scope_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم.",
-   "scope_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works.",
+   "scope_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. ومعاها تصميم الروف، معروض هنا بالريندر.",
+   "scope_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof terrace was designed too, and is shown here as renders.",
    "place": "هايد بارك، ماونتن فيو",
    "year": null,
    "area_m2": null,
@@ -482,28 +484,28 @@
     "تنفيذ"
    ],
    "problem_ar": null,
-   "idea_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم.",
-   "idea_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works.",
+   "idea_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. ومعاها تصميم الروف، معروض هنا بالريندر.",
+   "idea_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof terrace was designed too, and is shown here as renders.",
    "decisions": null,
    "media": {
     "before": [],
     "drawings": [],
     "renders": [
-     "a/mountain-view/01-kitchen.webp",
-     "a/mountain-view/02-corridor.webp",
-     "a/mountain-view/03-lit-mirror.webp",
-     "a/mountain-view/04-kitchen-corner.webp",
-     "a/mountain-view/05-kitchen-light.webp",
-     "a/mountain-view/06-entrance.webp",
-     "a/mountain-view/07-stair.webp",
-     "a/mountain-view/08-door.webp",
-     "a/mountain-view/09-bathroom.webp",
-     "a/mountain-view/10-basin.webp",
-     "a/mountain-view/11-shower.webp",
-     "a/mountain-view/12-tiles.webp",
-     "a/mountain-view/13-bathroom-night.webp"
+     "a/mountain-view/roof-pergola-night.webp",
+     "a/mountain-view/roof-bench.webp",
+     "a/mountain-view/roof-terrace-day.webp",
+     "a/mountain-view/roof-dining-night.webp"
     ],
-    "after": [],
+    "after": [
+     "a/mountain-view/kitchen.webp",
+     "a/mountain-view/reception-wall.webp",
+     "a/mountain-view/bathroom.webp",
+     "a/mountain-view/kitchen-run.webp",
+     "a/mountain-view/kitchen-table.webp",
+     "a/mountain-view/reception-window.webp",
+     "a/mountain-view/entrance.webp",
+     "a/mountain-view/bathroom-night.webp"
+    ],
     "video": null
    },
    "numbers": [],
@@ -522,34 +524,64 @@
    "problem_en": null,
    "site_media": null,
    "captions_ar": [
-    "المطبخ: خشب ووحدات كريمي لامعة وإضاءة مخفية",
-    "الممر: سقف بإضاءة مخفية وأرضية بعروق الرخام",
-    "مراية الحمام بإضاءة خلفية",
-    "ركن المطبخ: الحوض والبوتاجاز على رخامة واحدة",
-    "تفصيلة شريط الإضاءة فوق ضلف الخشب",
-    "المدخل: باب الشقة والسلم الغامق",
-    "درابزين زجاج فيميه ووحدات تخزين تحت السلم",
-    "تفصيلة باب الشقة",
-    "الحمام: بلاط منقوش وتجليد بشكل الخشب",
-    "وحدة الحوض المعلقة",
-    "الدش: بلاط مخطط وزجاج",
-    "تفصيلة البلاط المنقوش والكرنيش",
-    "الحمام بالإضاءة الهادية"
+    "ريندر تصميم الروف: برجولة بإضاءة مخفية وجلسة قدام الباب",
+    "ريندر تصميم الروف: بنش وزرع تحت برجولة خشب",
+    "ريندر الروف بالنهار: سفرة خارجية وكابينة جلوس",
+    "ريندر الروف بالليل: سفرة بين الزرع والكنبة",
+    "المطبخ من السقف للأرض: وحدات خشب وكريمي، وخط إضاءة مخفي، وحوض وبوتاجاز على سطح واحد",
+    "الريسبشن: باركيه وجبسون بورد بسبوتات ونجفة معلقة",
+    "الحمام: بلاط منقوش فوق تجليد بشكل الخشب، ووحدة حوض معلقة",
+    "حيطة البوتاجاز: شفاط وأدراج وعمود الفرن والميكروويف",
+    "ترابيزة بتتسحب من تحت سطح المطبخ",
+    "الريسبشن: باب البلكونة الجرار",
+    "المدخل: تجليد خشب حوالين الباب، والريسبشن وراه",
+    "الحمام بإضاءة المراية"
    ],
    "captions_en": [
-    "Kitchen: wood, gloss cream units and hidden light",
-    "Corridor: cove-lit ceiling and marble-veined floor",
-    "Backlit bathroom mirror",
-    "Kitchen corner: sink and hob on one worktop",
-    "Detail: the light strip above the wood doors",
-    "Entrance: the apartment door and the dark stair",
-    "Smoked glass balustrade and storage under the stair",
-    "Detail: the entrance door",
-    "Bathroom: patterned tiles over wood-look panels",
-    "Wall-hung basin unit",
-    "Shower: ribbed tiles and glass",
-    "Detail: patterned tiles and border",
-    "The bathroom in soft light"
+    "Roof design render: a lit pergola with seating by the door",
+    "Roof design render: a bench and planting under a timber pergola",
+    "Roof design render by day: outdoor dining and a seating pod",
+    "Roof design render at night: dining between the planters and the sofa",
+    "The kitchen, ceiling to floor: wood and cream units, a hidden light line, sink and hob on one worktop",
+    "Reception: parquet, a gypsum ceiling with spots, and a pendant",
+    "Bathroom: patterned tiles over wood-look panels, and a wall-hung basin unit",
+    "The hob wall: hood, drawers and the oven tower",
+    "A table that pulls out from under the worktop",
+    "Reception: the sliding balcony door",
+    "Entrance: timber cladding around the door, the reception behind it",
+    "The bathroom by the light of the mirror"
+   ],
+   "pairs": [
+    {
+     "before": "a/mountain-view/before-kitchen.webp",
+     "after": "a/mountain-view/kitchen.webp",
+     "ar": "المطبخ",
+     "en": "Kitchen"
+    },
+    {
+     "before": "a/mountain-view/before-reception-wall.webp",
+     "after": "a/mountain-view/reception-wall.webp",
+     "ar": "الريسبشن",
+     "en": "Reception"
+    },
+    {
+     "before": "a/mountain-view/before-reception-window.webp",
+     "after": "a/mountain-view/reception-window.webp",
+     "ar": "باب البلكونة",
+     "en": "Balcony door"
+    },
+    {
+     "before": "a/mountain-view/before-entrance.webp",
+     "after": "a/mountain-view/entrance.webp",
+     "ar": "المدخل",
+     "en": "Entrance"
+    },
+    {
+     "before": "a/mountain-view/before-bathroom.webp",
+     "after": "a/mountain-view/bathroom.webp",
+     "ar": "الحمام",
+     "en": "Bathroom"
+    }
    ]
   },
   {

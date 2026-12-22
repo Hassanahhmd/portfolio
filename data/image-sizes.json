@@ -507,58 +507,6 @@
     1600,
     900
   ],
-  "a/mountain-view/01-kitchen.webp": [
-    1600,
-    1200
-  ],
-  "a/mountain-view/02-corridor.webp": [
-    1200,
-    1600
-  ],
-  "a/mountain-view/03-lit-mirror.webp": [
-    1080,
-    1440
-  ],
-  "a/mountain-view/04-kitchen-corner.webp": [
-    1200,
-    1600
-  ],
-  "a/mountain-view/05-kitchen-light.webp": [
-    1200,
-    1600
-  ],
-  "a/mountain-view/06-entrance.webp": [
-    1200,
-    1600
-  ],
-  "a/mountain-view/07-stair.webp": [
-    1200,
-    1600
-  ],
-  "a/mountain-view/08-door.webp": [
-    1200,
-    1600
-  ],
-  "a/mountain-view/09-bathroom.webp": [
-    1200,
-    1600
-  ],
-  "a/mountain-view/10-basin.webp": [
-    1200,
-    1600
-  ],
-  "a/mountain-view/11-shower.webp": [
-    1110,
-    930
-  ],
-  "a/mountain-view/12-tiles.webp": [
-    1600,
-    1200
-  ],
-  "a/mountain-view/13-bathroom-night.webp": [
-    1080,
-    1440
-  ],
   "a/retail-mivida/built-01-arches.webp": [
     1600,
     1067
@@ -606,5 +554,73 @@
   "a/retail-mivida/built-12-meeting.webp": [
     951,
     1500
+  ],
+  "a/mountain-view/kitchen.webp": [
+    1200,
+    1800
+  ],
+  "a/mountain-view/kitchen-run.webp": [
+    1014,
+    1800
+  ],
+  "a/mountain-view/kitchen-table.webp": [
+    1137,
+    1800
+  ],
+  "a/mountain-view/reception-window.webp": [
+    1200,
+    1500
+  ],
+  "a/mountain-view/reception-wall.webp": [
+    1200,
+    1152
+  ],
+  "a/mountain-view/entrance.webp": [
+    1200,
+    1700
+  ],
+  "a/mountain-view/bathroom.webp": [
+    900,
+    1580
+  ],
+  "a/mountain-view/bathroom-night.webp": [
+    648,
+    1600
+  ],
+  "a/mountain-view/before-kitchen.webp": [
+    1200,
+    1800
+  ],
+  "a/mountain-view/before-reception-window.webp": [
+    1200,
+    1500
+  ],
+  "a/mountain-view/before-reception-wall.webp": [
+    1200,
+    1152
+  ],
+  "a/mountain-view/before-entrance.webp": [
+    1200,
+    1700
+  ],
+  "a/mountain-view/before-bathroom.webp": [
+    900,
+    1580
+  ],
+  "a/mountain-view/roof-pergola-night.webp": [
+    1536,
+    1024
+  ],
+  "a/mountain-view/roof-bench.webp": [
+    1536,
+    1024
+  ],
+  "a/mountain-view/roof-terrace-day.webp": [
+    1280,
+    853
+  ],
+  "a/mountain-view/roof-dining-night.webp": [
+    1280,
+    853
   ]
 }
