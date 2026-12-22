@@ -534,7 +534,7 @@
   {
    "id": "majles",
    "number": "008",
-   "featured": true,
+   "featured": false,
    "code": "M.A.J.L.E.S",
    "title_ar": "مجلس ضيوف فاخر معاصر",
    "title_en": "Contemporary Luxury Majles",
