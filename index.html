@@ -15,7 +15,7 @@
 <link rel="preload" href="scenes/01-home-1280.webp" as="image" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" href="f/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="f/fonts.css">
 <link rel="icon" type="image/webp" href="a/me/hassan.webp">
-<link rel="stylesheet" href="css/v3.css?v=r25">
+<link rel="stylesheet" href="css/v3.css?v=r26">
 </head>
 <body class="loading en">
 <a class="skip" href="#world" data-en="Skip to the scene" data-ar="روح للمشهد على طول">Skip to the scene</a>
@@ -40,16 +40,17 @@
       <a class="quick-wa" href="https://wa.me/201096978258?text=Hi+Hassan%2C+I+have+a+project.+Type%3A+%E2%80%A6+Location%3A+%E2%80%A6+Approximate+area%3A+%E2%80%A6+Approximate+budget%3A+%E2%80%A6+I%27ll+send+photos+or+a+floor+plan." data-en-href="https://wa.me/201096978258?text=Hi+Hassan%2C+I+have+a+project.+Type%3A+%E2%80%A6+Location%3A+%E2%80%A6+Approximate+area%3A+%E2%80%A6+Approximate+budget%3A+%E2%80%A6+I%27ll+send+photos+or+a+floor+plan." target="_blank" rel="noopener" data-en="WhatsApp me" data-ar="كلمني واتساب" data-ar-href="https://wa.me/201096978258?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D9%8A%D8%A7+%D8%A8%D8%B4%D9%85%D9%87%D9%86%D8%AF%D8%B3+%D8%AD%D8%B3%D9%86%D8%8C+%D8%B9%D9%86%D8%AF%D9%8A+%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A+%D8%A7%D9%84%D9%86%D9%88%D8%B9%3A+%E2%80%A6+%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%3A+%E2%80%A6+%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9+%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A+%E2%80%A6+%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%3A+%E2%80%A6+%D9%88%D9%87%D8%A8%D8%B9%D8%AA+%D8%B5%D9%88%D8%B1%2F%D9%85%D8%AE%D8%B7%D8%B7.">WhatsApp me</a>
     </nav>
     <button class="compass-btn" id="compass-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="needle" d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg>
-      <span class="sr" data-en="Open the menu" data-ar="افتح القائمة">Open the menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v2.4M22 12h-2.4M12 22v-2.4M2 12h2.4"/><g class="needle"><path d="M12 5l2.2 7H9.8z"/><path class="tail" d="M12 19l2.2-7H9.8z"/></g></svg>
+      <span class="sr" data-en="Open the compass menu" data-ar="افتح القائمة، البوصلة">Open the compass menu</span>
       <span class="menu-word" aria-hidden="true" data-en="Menu" data-ar="القائمة">Menu</span>
+      <span class="cp-word" aria-hidden="true" data-en="Compass" data-ar="البوصلة">Compass</span>
     </button>
   </div>
 </header>
 <main class="world" id="world" tabindex="-1" aria-label="Portfolio scenes" data-en-aria="Portfolio scenes" data-ar-aria="مشاهد البورتفوليو">
 
   <!-- 1. HOME: the studio. Scroll pulls the camera back from the pen to the whole room -->
-  <section class="scene is-on" id="s-home" data-hash="studio" data-name="المرسم" data-name-en="Studio" aria-label="Studio" data-en-aria="Studio" data-ar-aria="المرسم">
+  <section class="scene is-on" tabindex="-1" id="s-home" data-hash="studio" data-name="المرسم" data-name-en="Studio" aria-label="Studio" data-en-aria="Studio" data-ar-aria="المرسم">
     <div class="cam" id="home-cam">
       <picture><source media="(min-width: 761px)" srcset="scenes/01-home-1672.webp"><img class="bg" src="scenes/01-home-1280.webp" data-scene-1280="scenes/01-home-1280.webp" data-scene-1672="scenes/01-home-1672.webp" decoding="async" width="1672" height="941" alt="Painted scene: Hassan at his drafting table drawing a plan, with an old radio, a notebook and a tray of material samples, a drawing board with a neoclassical facade behind him, a helmet and a theodolite on the shelf, and an open window onto the Nile, the Cairo Tower and minarets." data-en-alt="Painted scene: Hassan at his drafting table drawing a plan, with an old radio, a notebook and a tray of material samples, a drawing board with a neoclassical facade behind him, a helmet and a theodolite on the shelf, and an open window onto the Nile, the Cairo Tower and minarets." fetchpriority="high" data-ar-alt="رسمة: حسن قاعد على ترابيزة الرسم في مرسمه بيرسم مسقط، وجنبه راديو قديم ودفتر وصينية عينات خامات، وورا منه لوحة رسم عليها واجهة نيوكلاسيك، وخوذة وجهاز مساحة على الرف، والشباك المفتوح بيطل على النيل وبرج القاهرة والمآذن."></picture>
       <span class="steam" data-x="38.3" data-y="59.5" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -72,7 +73,7 @@
     <article class="page about-card reveal" data-x="51.6" data-y="41" data-desk-only>
       <img decoding="async" class="me-in" src="a/me/portrait-suit.webp" srcset="a/me/portrait-suit.webp 1x, a/me/portrait-suit@2x.webp 2x" alt="" width="64" height="64" loading="lazy"><h2 class="t2" data-en="About" data-ar="أنا مين">About</h2>
       <p data-en="I lead architectural and interior design from the first idea to handover. Work starts from measured drawings, moves to 3D renders you approve, and only then goes to site under supervision." data-ar="بقود التصميم المعماري والداخلي من الفكرة لحد التسليم. الشغل بيبدأ برفع مقاسات ورسومات، وبعدها صور 3D تعتمدها، وبعدها بس بننزل الموقع تحت إشراف.">I lead architectural and interior design from the first idea to handover. Work starts from measured drawings, moves to 3D renders you approve, and only then goes to site under supervision.</p>
-      <ol class="path" aria-label="My path" data-en-aria="My path" data-ar-aria="المشوار">
+      <ol class="path" tabindex="-1" aria-label="My path" data-en-aria="My path" data-ar-aria="المشوار">
         <li><b>2019</b><span data-en="Started architecture at CIC in Giza" data-ar="بدأت دراسة العمارة في CIC بالجيزة">Started architecture at CIC in Giza</span></li>
         <li><b>2023</b><span data-en="Site training with Redcon at Linear Park" data-ar="تدريب في الموقع مع ريدكون في Linear Park">Site training with Redcon at Linear Park</span></li>
         <li><b>2024</b><span data-en="Training with Orascom at Zed Park, and a degree validated by Cape Breton University in Canada" data-ar="تدريب مع أوراسكوم في Zed Park، وتخرجت بشهادة معتمدة من Cape Breton University في كندا">Training with Orascom at Zed Park, and a degree validated by Cape Breton University in Canada</span></li>
@@ -134,8 +135,8 @@
   </div>
 </section>
 
-<!-- the menu, on phones and tablets -->
-<div class="compass" id="compass" role="dialog" aria-modal="true" aria-label="Menu" data-en-aria="Menu" hidden data-ar-aria="القائمة">
+<!-- the compass: the menu on every screen -->
+<div class="compass" id="compass" role="dialog" aria-modal="true" aria-label="Compass" data-en-aria="Compass" hidden data-ar-aria="البوصلة">
   <div class="cp-backdrop" data-close></div>
   <div class="cp-panel">
     <div class="cp-side">
@@ -144,15 +145,17 @@
     </div>
     <div class="cp-main">
       <div class="cp-card">
-        <p class="cp-label" data-en="Menu" data-ar="القائمة">Menu</p>
-        <button type="button" class="cp-x" data-close aria-label="Close the menu" data-en-aria="Close the menu" data-ar-aria="اقفل القائمة"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <p class="cp-label" data-en="Compass" data-ar="البوصلة">Compass</p>
+        <button type="button" class="cp-x" data-close aria-label="Close the compass" data-en-aria="Close the compass" data-ar-aria="اقفل البوصلة"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         <nav aria-label="Primary" data-en-aria="Primary" data-ar-aria="الأساسي"><ul class="cp-nav" id="cp-nav"></ul></nav>
         <ul class="cp-social">
           <li><a href="https://www.linkedin.com/in/hassan-ahmed-architecture" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://www.behance.net/Hassan_ahhmd" target="_blank" rel="noopener">Behance</a></li>
           <li><a href="mailto:contact@hassanlasheen.net" data-en="Email" data-ar="إيميل">Email</a></li>
+          <li><a href="print.html" target="_blank" rel="noopener" data-en="Portfolio" data-ar="البورتفوليو">Portfolio</a></li>
           <li><a href="Hassan-Lasheen-CV.pdf" target="_blank" rel="noopener" data-en="CV" data-ar="السيرة">CV</a></li>
         </ul>
+        <button type="button" class="cp-sound" id="cp-sound" aria-pressed="false"><span data-en="Studio sound" data-ar="صوت المرسم">Studio sound</span><span class="cp-eq" aria-hidden="true"><b class="is-off" data-en="Off" data-ar="مقفول">Off</b><b class="is-on" data-en="On" data-ar="شغال">On</b><i></i><i></i><i></i><i></i></span></button>
       </div>
       <a class="cp-cta" href="#contact" data-en="Talk to me" data-ar="كلمني ↖">Talk to me</a>
     </div>
@@ -172,6 +175,7 @@
 <noscript><div class="nojs"><h1>Hassan Lasheen, architect and interior designer</h1>
 <p>Design and fit-out for apartments, villas and shops in Cairo and Riyadh.</p>
 <p><a href="portfolio-en.pdf">Portfolio (PDF)</a> · <a href="https://studio.hassanlasheen.net/en/estimator/">Cost estimator</a> · <a href="https://wa.me/201096978258">WhatsApp +20 109 697 8258</a> · <a href="mailto:contact@hassanlasheen.net">contact@hassanlasheen.net</a></p></div></noscript>
-<script src="js/v3.js?v=r24"></script>
+<script src="js/sound.js?v=r1"></script>
+<script src="js/v3.js?v=r25"></script>
 </body>
 </html>

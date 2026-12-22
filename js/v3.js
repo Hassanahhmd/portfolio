@@ -416,22 +416,46 @@ function step(dir) {
 /* wheel, keys, swipe */
 let wheelAcc = 0, wheelLock = 0;
 const projectsOpen = () => $('#projects').classList.contains('on');
-const projectBottom = () => {
+/* The work page leads on at both ends: up past its first row to the home page, down past its last to About. */
+const UP = -1, DOWN = 1;
+const atWorkEdge = dir => {
   const p = $('#projects');
-  return p.scrollHeight - p.clientHeight - p.scrollTop <= 3;
+  return (dir === UP ? p.scrollTop : p.scrollHeight - p.clientHeight - p.scrollTop) <= 3;
 };
-const nextPart = () => go('about', { focus: true });
-let projectWheelReady = false, projectWheelDelta = 0;
+function leaveWork(dir) {
+  /* back to the home page it was opened from: the same step back as Escape, so the history does not pile up */
+  if (dir === UP && current === 'home' && history.state?.workFrom === 'home') return closeProjects();
+  go(dir === UP ? 'home' : 'about', { focus: true });
+}
 /* One long scroll never runs through two parts: after a change of part, the wheel has to rest first. */
 const WHEEL_REST_MS = 300;
-let lastWheelAt = 0, wheelHeld = false;
-/* When the work page came to rest on its last row. The browser scrolls before it reports the wheel, so the
-   position alone cannot tell "was already at the end" from "this very notch got there". */
-let workEndAt = 0;
-const workRestedAtEnd = now => {
-  const p = $('#projects');
-  return p.scrollHeight <= p.clientHeight + 3 || (projectBottom() && workEndAt > 0 && now - workEndAt > WHEEL_REST_MS);
-};
+/* How far to push past an edge. A wheel notch can be as small as 33px (page zoom, one line per notch), so slow
+   notches add up as long as they come within the memory. */
+const PUSH_PX = 60, PUSH_MEMORY_MS = 1500;
+/* A mouse wheel that keeps turning on the edge without a pause leaves too. It is told from the glide of a
+   trackpad by its separate notches: a glide sends an event on every frame, and fades. */
+const EDGE_HOLD_MS = 700, NOTCH_PX = 40, NOTCH_GAP_MS = 40;
+let lastWheelAt = 0, wheelHeld = false, workPush = { dir: 0, ready: false, px: 0, at: 0 };
+/* Since when the work page has been resting on each edge. The browser scrolls before it reports the wheel, so
+   the position alone cannot tell "was already at the edge" from "this very notch got there". */
+let workEdgeAt = { [UP]: 0, [DOWN]: 0 };
+function noteWorkEdges(fresh = false) {
+  const since = dir => (atWorkEdge(dir) ? (!fresh && workEdgeAt[dir]) || performance.now() : 0);
+  workEdgeAt = { [UP]: since(UP), [DOWN]: since(DOWN) };
+}
+function pushWork(e, gap) {
+  const dir = Math.sign(e.deltaY), px = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+  if (!dir || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+  const held = atWorkEdge(dir) && workEdgeAt[dir] ? e.timeStamp - workEdgeAt[dir] : 0;
+  const same = dir === workPush.dir && e.timeStamp - workPush.at < PUSH_MEMORY_MS;
+  const ready = held > 0 && ((same && workPush.ready) || (gap > WHEEL_REST_MS && held > WHEEL_REST_MS)
+    || (held > EDGE_HOLD_MS && px >= NOTCH_PX && gap >= NOTCH_GAP_MS));
+  workPush = { dir, ready, px: ready ? (same ? workPush.px : 0) + px : 0, at: e.timeStamp };
+  if (workPush.px < PUSH_PX) return;
+  workPush = { dir: 0, ready: false, px: 0, at: 0 };
+  wheelLock = Date.now() + 900; wheelHeld = true;
+  leaveWork(dir);
+}
 function scrollableInside(el, dy) {
   for (; el && el !== document.body; el = el.parentElement) {
     if (el.scrollHeight > el.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) {
@@ -442,19 +466,12 @@ function scrollableInside(el, dy) {
   return false;
 }
 addEventListener('wheel', e => {
-  const rested = e.timeStamp - lastWheelAt > WHEEL_REST_MS;
+  if (e.ctrlKey) return;   // a pinch, or a page zoom
+  const gap = e.timeStamp - lastWheelAt;
   lastWheelAt = e.timeStamp;
-  if (rested) wheelHeld = false;
+  if (gap > WHEEL_REST_MS) wheelHeld = false;
   if (wheelHeld) return;
-  if (projectsOpen() && !modalOpen()) {
-    if (rested) { projectWheelReady = workRestedAtEnd(e.timeStamp); projectWheelDelta = 0; }
-    if (!projectBottom() || e.deltaY < 0) projectWheelReady = false;
-    if (projectWheelReady && Math.abs(e.deltaX) < e.deltaY) {
-      projectWheelDelta += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-      if (projectWheelDelta >= 80) { projectWheelReady = false; wheelLock = Date.now() + 900; wheelHeld = true; nextPart(); }
-    }
-    return;
-  }
+  if (projectsOpen() && !modalOpen()) return pushWork(e, gap);
   if (overlayOpen()) return;
   if (scrollableInside(e.target, e.deltaY)) return;
   if (current === 'home') {
@@ -480,7 +497,7 @@ let swipe = null;
 addEventListener('touchstart', e => {
   swipe = e.touches.length === 1 && !e.target.closest('.contact') ? {
     x: e.touches[0].clientX, y: e.touches[0].clientY,
-    projectEnd: projectsOpen() && projectBottom() && !modalOpen(),
+    workEdges: projectsOpen() && !modalOpen() ? [UP, DOWN].filter(atWorkEdge) : [],
     scrollTop: e.target.closest('#s-about')?.scrollTop
   } : null;
 }, { passive: true });
@@ -490,12 +507,15 @@ addEventListener('touchend', e => {
   if (!start || e.touches.length) return;
   const touch = e.changedTouches[0], dy = start.y - touch.clientY;
   if (Math.abs(dy) < 50 || Math.abs(touch.clientX - start.x) > Math.abs(dy)) return;
-  if (projectsOpen() && !modalOpen()) { if (start.projectEnd && dy > 0 && projectBottom()) nextPart(); return; }
+  if (projectsOpen() && !modalOpen()) { const dir = Math.sign(dy); if (start.workEdges.includes(dir) && atWorkEdge(dir)) leaveWork(dir); return; }
   if (overlayOpen() || scrollableInside(e.target, dy)) return;
   if (start.scrollTop != null && Math.abs((e.target.closest('#s-about')?.scrollTop ?? start.scrollTop) - start.scrollTop) > 3) return;
   step(Math.sign(dy));
 }, { passive: true });
+let keyHeld = false;   // the key that left the work page is still down: its repeats must not run on through the next part
+addEventListener('keyup', () => { keyHeld = false; });
 addEventListener('keydown', e => {
+  if (e.repeat && keyHeld) return e.preventDefault();
   if (e.key === 'Escape') {
     if ($('#lb').classList.contains('on')) return closeLb();
     if ($('#file').classList.contains('on')) return closeFile();
@@ -504,7 +524,8 @@ addEventListener('keydown', e => {
   }
   if (modalOpen() || e.target.closest?.('#s-contact .contact') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
   if (projectsOpen()) {
-    if (!e.repeat && projectBottom() && ['ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); nextPart(); }
+    const dir = { ArrowUp: UP, PageUp: UP, ArrowDown: DOWN, PageDown: DOWN }[e.key];
+    if (dir && !e.repeat && atWorkEdge(dir)) { e.preventDefault(); keyHeld = true; leaveWork(dir); }
     return;
   }
   const keyDir = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key];
@@ -537,7 +558,7 @@ function openProjects({ fromEnd = false } = {}) {
   p.classList.add('on');
   document.body.classList.add('pj-open');
   p.scrollTop = fromEnd ? p.scrollHeight : 0;
-  projectWheelReady = false; workEndAt = projectBottom() ? performance.now() : 0; stackFolders();
+  noteWorkEdges(true); stackFolders();
   setHash('work', { workFrom: current });
   pageTitle('work'); syncMainNav();
   requestAnimationFrame(() => (fromEnd ? $('.pj-wa') : $('.pj-h', p)).focus({ preventScroll: true }));
@@ -704,7 +725,7 @@ function buildGrid() {
   const more = $('#pj-more');
   more.hidden = sector !== 'all' || showAll;
   more.textContent = t(`كل المشاريع (${projects.length})`, `All ${projects.length} projects`);
-  workEndAt = projectBottom() ? performance.now() : 0;   // the page may have changed length without a scroll
+  noteWorkEdges(true);   // the page may have changed length without a scroll
   stackFolders();
 }
 /* where a folder sits before it sticks: folders are all one height, so this is plain arithmetic */
@@ -886,11 +907,46 @@ function openLb(src, cap) {
 }
 function closeLb() { const l = $('#lb'); l.classList.remove('on'); document.body.classList.remove('lb-open'); wakeWorld(); setTimeout(() => (l.hidden = true), 420); lbFocus?.focus?.(); }
 
-/* ---------- the menu on phones and tablets ---------- */
+/* ---------- the compass: every part, and two places inside a part, from anywhere ---------- */
 const PARTS = ['work', 'about', 'contact'];
+/* which way the needle on the button points in each part */
+const HEADING = { home: 0, work: 90, about: 180, contact: 270 };
 function buildNav() {
-  $('#cp-nav').innerHTML = ['home', ...PARTS].map((id, i) => `<li><a href="#${hashOf(id)}" data-to="${id}" style="--i:${i}">${esc(id === 'home' ? t('الرئيسية', 'Home') : nameOf(id))}</a></li>`).join('');
+  const row = (to, name, n, i) => `<li><a href="#${hashOf(to)}" data-to="${to}" style="--i:${i}"><small aria-hidden="true">0${n}</small>${esc(name)}</a></li>`;
+  $('#cp-nav').innerHTML = [
+    row('home', t('الرئيسية', 'Home'), 1, 0),
+    row('work', nameOf('work'), 2, 1),
+    `<li class="cp-arc"><a href="#archive" data-to="archive" style="--i:2"><small aria-hidden="true">${t('↖', '↗')}</small>${esc(t('أرشيف المشاريع', 'Project archive'))}<span class="cp-count">${projects.length}</span></a></li>`,
+    row('journey', t('المشوار', 'Journey'), 3, 3),
+    row('about', nameOf('about'), 4, 4),
+    row('contact', nameOf('contact'), 5, 5)
+  ].join('');
 }
+/* the archive: the work page with every project out, at the first one past the featured folders */
+function openArchive() {
+  if (sector !== 'all') pickSector('all');
+  openProjects();
+  showEveryProject();
+  requestAnimationFrame(() => {   // after the work page has put the focus on its own title
+    const rest = $('.fd-more'); if (!rest) return;
+    const p = $('#projects');
+    p.scrollTop += rest.getBoundingClientRect().top - $('.top').getBoundingClientRect().bottom - 24;
+    $('.pj-card', rest)?.focus({ preventScroll: true });
+  });
+}
+/* his path is a list on the About page: bring it into view and light it for a moment */
+const PATH_LIT_MS = 2600;
+async function showPath() {
+  await go('about');
+  if (current !== 'about') return;
+  const scene = sceneEl('about'), path = $('.path', scene), box = path.getBoundingClientRect();
+  scene.scrollTo({ top: scene.scrollTop + box.top - (innerHeight - box.height) / 2, behavior: calm ? 'auto' : 'smooth' });
+  path.focus({ preventScroll: true });
+  path.classList.add('lit');
+  clearTimeout(showPath.timer);
+  showPath.timer = setTimeout(() => path.classList.remove('lit'), PATH_LIT_MS);
+}
+const PLACES = { archive: openArchive, journey: showPath };
 let cpFocus = null;
 function openCompass() {
   cpFocus = document.activeElement;
@@ -945,6 +1001,7 @@ function buildMainNav() {
 }
 function syncMainNav() {
   const id = document.body.classList.contains('pj-open') ? 'work' : current;
+  $('#compass-btn').style.setProperty('--at', `${HEADING[id]}deg`);
   $$('[data-mnav], [data-to]').forEach(a => a.setAttribute('aria-current', String((a.dataset.mnav || a.dataset.to) === id)));
 }
 
@@ -1020,7 +1077,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-closelb]') || e.target.id === 'lb') return closeLb();
   if (e.target.closest('[data-closefile]') || e.target.id === 'file') return closeFile();
   if (e.target.closest('[data-close]')) return closeCompass();
-  const nav = e.target.closest('.cp-nav a, .cp-cta'); if (nav) { e.preventDefault(); closeCompass(); const to = (nav.dataset.to || nav.getAttribute('href').slice(1)); setTimeout(() => go(to), calm ? 0 : 300); return; }
+  const nav = e.target.closest('.cp-nav a, .cp-cta'); if (nav) { e.preventDefault(); closeCompass(); const to = (nav.dataset.to || nav.getAttribute('href').slice(1)); setTimeout(() => (PLACES[to] || go)(to), calm ? 0 : 300); return; }
   const mn = e.target.closest('[data-mnav]'); if (mn) { e.preventDefault(); return go(mn.dataset.mnav, { pt: centre(mn) }); }
   const type = e.target.closest('[data-sector]'); if (type) return pickSector(type.dataset.sector);
   if (e.target.closest('#pj-more')) return showEveryProject();
@@ -1061,13 +1118,14 @@ async function start() {
   ]);
   SCENES.forEach(k => (camEl[k] = $('.cam', sceneEl(k))));
   $('#compass-btn').addEventListener('click', openCompass);
+  $('#cp-sound').addEventListener('click', e => e.currentTarget.setAttribute('aria-pressed', String(StudioSound.set(!StudioSound.isOn()))));
   const flipLanguage = () => { EN = !EN; applyLang(); };
   $('#lang').addEventListener('click', flipLanguage);
   initContactSheet();
   let stackRaf = 0;
   const restack = () => { stackRaf ||= requestAnimationFrame(() => { stackRaf = 0; stackFolders(); }); };
-  $('#projects').addEventListener('scroll', () => { workEndAt = projectBottom() ? workEndAt || performance.now() : 0; restack(); }, { passive: true });
-  addEventListener('resize', restack);
+  $('#projects').addEventListener('scroll', () => { noteWorkEdges(); restack(); }, { passive: true });
+  addEventListener('resize', () => { noteWorkEdges(); restack(); });
   addEventListener('keydown', e => { tabbing = e.key === 'Tab'; }, true);
   ['pointerdown', 'wheel'].forEach(type => addEventListener(type, () => { tabbing = false; }, { capture: true, passive: true }));
   $('#pj-grid').addEventListener('focusin', e => { const card = e.target.closest('.fd'); if (card) uncoverFolder(card); });

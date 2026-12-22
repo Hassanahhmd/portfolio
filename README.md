@@ -29,6 +29,9 @@ Four parts, kept calm on purpose (a visitor should never need instructions):
 
 Links from the older six-scene site (`#works`, `#journey`, `#materials`...) are mapped in `OLD_LINKS` in `js/v3.js`.
 
+Scrolling carries on from part to part both ways: up past the top of Work goes back to Home, down past its end goes to About.
+**The compass** (top corner, "Menu" on phones) lists the parts, the full project archive, his path, the links and the studio sound. The sound is synthesised in `js/sound.js` and never plays until it is switched on.
+
 `print.html` is the A4 version, the source of the two portfolio PDFs. `Hassan-Lasheen-CV.pdf` is the one-page CV (the CV link).
 
 ### Motion and speed (v4)
@@ -58,7 +61,8 @@ Then open http://localhost:8000 (the projects are read from `data/projects.json`
 index.html          the scenes, the work page and the overlays
 print.html          A4 pages
 css/v3.css          all styles
-js/v3.js            camera, work grid, project files, motion, routes, language
+js/v3.js            camera, work grid, project files, compass, motion, routes, language
+js/sound.js         the studio sound (Web Audio, no file to download)
 scenes/             the paintings as WebP at 1280, 1920 and 2560 px
 data/projects.json  every project
 a/<id>/             project images
