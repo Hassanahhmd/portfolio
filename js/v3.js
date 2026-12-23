@@ -703,14 +703,16 @@ let sector = 'all', showAll = false;
 let mapArea = null;   // the area picked on the map, null while the folders show
 const coverOf = p => ['renders', 'after', 'drawings', 'before'].flatMap(k => p.media[k] || [])[0];
 function shownProjects() {
+  if (sector === 'tours') return projects.filter(p => p.tour);
   if (sector !== 'all') return projects.filter(p => p.sector === sector);
   const picked = projects.filter(p => p.featured);
   return showAll ? [...picked, ...projects.filter(p => !p.featured)] : picked;
 }
 function buildFilters() {
   if (!projects.length) return;
-  const types = Object.keys(SECTOR).filter(k => projects.some(p => p.sector === k));
-  $('#pj-filters').innerHTML = ['all', ...types].map(k => `<button type="button" data-sector="${k}" aria-pressed="${!mapArea && k === sector}">${esc(k === 'all' ? t('الكل', 'All') : label(SECTOR[k]))}</button>`).join('')
+  const types = [...(projects.some(p => p.tour) ? ['tours'] : []), ...Object.keys(SECTOR).filter(k => projects.some(p => p.sector === k))];
+  const names = { all: ['الكل', 'All'], tours: ['جولات 3D', '3D tours'], ...SECTOR };
+  $('#pj-filters').innerHTML = ['all', ...types].map(k => `<button type="button" data-sector="${k}" aria-pressed="${!mapArea && k === sector}">${esc(label(names[k]))}</button>`).join('')
     + (window.WorkMap ? `<button type="button" class="pj-map" data-map aria-pressed="${Boolean(mapArea)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>${esc(t('الخريطة', 'Map'))}</button>` : '');
 }
 /* the picked projects are paper folders: a coloured sheet with its name on the tab. On scroll each one
@@ -734,7 +736,7 @@ function folderHTML(p, i) {
   const status = statusLabel(p), role = p[EN ? 'role_en' : 'role_ar'], text = p[EN ? 'scope_en' : 'scope_ar'] || p[EN ? 'summary_en' : 'summary_ar'];
   const where = [label(SECTOR[p.sector]), p.place && (EN ? p.place_en || p.place : p.place), p.year].filter(Boolean).join(' · ');
   return `<button type="button" class="pj-card fd${i % 3 ? '' : ' fd-first'}" data-open="${esc(p.id)}" style="--i:${i};--c:${FOLDER_COLORS[i % FOLDER_COLORS.length]};--slot:${i % 3}">${folderTab(p)}<span class="fd-sheet">
-    <span class="fd-text"><b>${esc(EN ? p.title_en : p.title_ar)}</b>${status ? `<span class="pj-status">${esc(status)}</span>` : ''}<span class="fd-where" aria-hidden="true">${esc(where)}</span>${text ? `<span class="fd-sum" aria-hidden="true">${esc(text)}</span>` : ''}${role ? `<span class="fd-role" aria-hidden="true">${esc(role)}</span>` : ''}<span class="fd-open">${esc(t('افتح الملف', 'Open the file'))}</span></span>
+    <span class="fd-text"><b>${esc(EN ? p.title_en : p.title_ar)}</b>${status ? `<span class="pj-status">${esc(status)}</span>` : ''}<span class="fd-where" aria-hidden="true">${esc(where)}</span>${text ? `<span class="fd-sum" aria-hidden="true">${esc(text)}</span>` : ''}${role ? `<span class="fd-role" aria-hidden="true">${esc(role)}</span>` : ''}<span class="fd-open">${esc(p.tour ? t('ادخل الجولة', 'Enter the tour') : t('افتح الملف', 'Open the file'))}</span></span>
     <span class="fd-pics" data-n="${pics.length}">${pics.map((src, k) => folderImg(src, folderSizes(k, pics.length), !i && !k)).join('')}</span></span></button>`;
 }
 function miniFolderHTML(p, i) {
@@ -897,6 +899,35 @@ function destroyPano() {
 addEventListener('fullscreenchange', () => { if (!panoViewer) return; syncFsBtn(document.fullscreenElement && document.fullscreenElement.id === 'pano-stage'); setTimeout(() => panoViewer?.resize(), 120); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pano-stage')?.classList.contains('pano-fs')) { $('#pano-stage').classList.remove('pano-fs'); syncFsBtn(false); setTimeout(() => panoViewer?.resize(), 140); } });
 
+/* ---------- 3D tours (project file): a walk through a page of the studio site, or a film of one ---------- */
+const TOUR_MESSAGE = ['أهلًا يا بشمهندس حسن، شفت الجولة الـ3D على موقعك وعايز أعمل زيها لمشروعي.', 'Hi Hassan, I saw the 3D tour on your site and I would like one for my project.'];
+function tourHTML(p) {
+  const web = p.tour.kind === 'web';
+  const start = web ? t('ادخل الجولة', 'Enter the tour') : t('شغّل فيلم الجولة', 'Play the tour film');
+  const note = web
+    ? t('جولة تفاعلية من المتصفح، والأفضل على الموبايل تفتحها في صفحة كاملة.', 'An interactive walk in the browser. On a phone it is best opened as a full page.')
+    : t('ده فيلم من الجولة. الجولة نفسها برنامج على الويندوز بتمشي فيه بنفسك.', 'A film of the tour, narrated in Arabic. The tour itself is a Windows program you walk through yourself.');
+  return `<section class="tour tour-${web ? 'web' : 'film'}" aria-label="${esc(t('جولة 3D', '3D tour'))}">
+    <div class="tour-stage"><button type="button" class="tour-start" data-tour><img src="${esc(p.tour.cover)}" alt="" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${esc(start)}</span></button></div>
+    <div class="tour-side"><p>${esc(note)}</p>
+      ${web ? `<a class="tour-link" href="${esc(p.tour.src)}" target="_blank" rel="noopener">${esc(t('افتحها في صفحة كاملة', 'Open as a full page'))}</a>` : ''}
+      <a class="tour-link tour-ask" href="https://wa.me/201096978258?text=${encodeURIComponent(label(TOUR_MESSAGE))}" target="_blank" rel="noopener">${esc(t('عايز جولة زيها؟ راسلني', 'Want one like it? Message me'))}</a></div>
+  </section>`;
+}
+/* nothing is downloaded before the press */
+function startTour() {
+  const p = projects.find(x => x.id === fileId), stage = $('#file .tour-stage');
+  if (!p?.tour || !stage) return;
+  const web = p.tour.kind === 'web', player = document.createElement(web ? 'iframe' : 'video');
+  player.className = 'tour-live'; player.src = p.tour.src;
+  if (web) { player.title = EN ? p.title_en : p.title_ar; player.allow = 'fullscreen'; }
+  else { player.controls = true; player.playsInline = true; player.poster = p.tour.cover; player.setAttribute('aria-label', EN ? p.title_en : p.title_ar); }
+  stage.replaceChildren(player);
+  player.focus();
+  if (!web) player.play().catch(() => {});   // refused: the controls are there to press
+}
+function stopTour() { $('#file .tour-live')?.remove(); }
+
 /* ---------- project file + lightbox ---------- */
 /* a project's first pictures, laid on the table at the top of its file. A press shows one large. */
 function spreadHTML(p) {
@@ -981,6 +1012,7 @@ function openFile(id, again, card) {
   $('#file-body').innerHTML = `${spreadHTML(p)}<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
     <h3 id="file-t">${esc(title)}</h3>
     ${caseLine(p)}${caseRole(p)}
+    ${p.tour ? tourHTML(p) : ''}
     ${caseBlock(p)}
     ${story(p)}
     ${p.pano && p.pano.length ? panoHTML(p) : ''}
@@ -1012,7 +1044,7 @@ function openFile(id, again, card) {
 }
 /* closing by hand steps back over the window's own history entry; when a move to another part follows, setHash rewrites it */
 let fileHideTimer = 0, rewinding = false;
-function closeFile(rewind = true) { foldBack(); fileId = null; destroyPano(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); if (rewind && history.state?.hlFile) { rewinding = true; history.back(); } wakeWorld(); fileHideTimer = setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.({ preventScroll: true }); }
+function closeFile(rewind = true) { foldBack(); fileId = null; destroyPano(); stopTour(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); if (rewind && history.state?.hlFile) { rewinding = true; history.back(); } wakeWorld(); fileHideTimer = setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.({ preventScroll: true }); }
 let lbFocus = null;
 function openLb(src, cap) {
   lbFocus = document.activeElement;
@@ -1198,6 +1230,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeCompass();
   const nav = e.target.closest('.cp-nav a, .cp-cta'); if (nav) { e.preventDefault(); closeCompass(); const to = (nav.dataset.to || nav.getAttribute('href').slice(1)); setTimeout(() => (PLACES[to] || go)(to), calm ? 0 : 300); return; }
   const mn = e.target.closest('[data-mnav]'); if (mn) { e.preventDefault(); return go(mn.dataset.mnav, { pt: centre(mn) }); }
+  if (e.target.closest('[data-tour]')) return startTour();
   const type = e.target.closest('[data-sector]'); if (type) return pickSector(type.dataset.sector);
   if (e.target.closest('[data-map]')) return openMap();
   const area = e.target.closest('[data-area]'); if (area) return pickArea(area.dataset.area);

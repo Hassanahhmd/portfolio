@@ -54,7 +54,8 @@ Then open http://localhost:8000 (the projects are read from `data/projects.json`
 1. Make a folder `a/<id>/` with `.webp` images (about 1600 px wide, under 200 KB each).
 2. Add one entry to `data/projects.json`. Fill only what is true; leave the rest `null`, `""` or `[]` and the site hides it.
 3. Run `python tools/small-pictures.py` (needs Pillow). It writes the picture sizes and the small copies that phones download.
-4. `"featured": true` puts it on the first view of the work (nine fill three rows; the first three are on the home page, and `index.html` holds a copy of those three cards so they show before the data arrives).
+4. A 3D tour is a project with a `tour` field: `{"kind": "web", "src": page, "cover": picture}` for a walk in the browser, `"film"` with an mp4 for a film of one. It gets a start button in the project window and joins the "3D tours" filter.
+5. `"featured": true` puts it on the first view of the work (nine fill three rows; the first three are on the home page, and `index.html` holds a copy of those three cards so they show before the data arrives).
 
 ## Files
 
