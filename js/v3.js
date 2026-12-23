@@ -869,12 +869,77 @@ addEventListener('fullscreenchange', () => { if (!panoViewer) return; syncFsBtn(
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pano-stage')?.classList.contains('pano-fs')) { $('#pano-stage').classList.remove('pano-fs'); syncFsBtn(false); setTimeout(() => panoViewer?.resize(), 140); } });
 
 /* ---------- project file + lightbox ---------- */
+/* a project's first pictures, laid on the table at the top of its file. A press shows one large. */
+function spreadHTML(p) {
+  const pics = folderPictures(p.media), title = p[EN ? 'title_en' : 'title_ar'];
+  if (!pics.length) return '';
+  return `<div class="spread" data-n="${pics.length}">${pics.map((src, i) => `<button type="button" data-lb="${esc(src)}" data-cap="${esc(title)}" aria-label="${esc(t('كبّر الصورة ', 'Enlarge picture ') + (i + 1) + ': ' + title)}"><img ${sizeAttrs(src, `(max-width:760px) ${i ? '46vw' : PHONE_SHARE}, ${i ? 300 : 560}px`)} src="${esc(src)}" alt="" decoding="async"></button>`).join('')}</div>`;
+}
+/* Opening a project: its folder swings open, and the pictures come out of it and settle on the table.
+   Everything that moves is a copy in one layer, so nothing here can leave the page itself half way. */
+const OUT_MS = 720, BACK_MS = 360, STAGGER_MS = 70;
+let flight = null, openedFrom = null;
+function land() { flight?.layer.remove(); flight?.spread?.classList.remove('waiting'); flight = null; }
+const boxOf = el => { const r = el.getBoundingClientRect(); return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }; };
+/* a phone shows fewer pictures on a folder than it holds */
+const shownPictures = card => $$('img', card).filter(img => img.offsetWidth);
+const inSight = el => { const r = el?.getBoundingClientRect(); return Boolean(r && r.width && r.bottom > 0 && r.top < innerHeight); };
+function flyLayer() {
+  const layer = document.createElement('div');
+  layer.className = 'fly'; layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+  return layer;
+}
+function flyPicture(layer, img, from, to, options) {
+  const copy = document.createElement('img');
+  copy.alt = ''; copy.src = img.currentSrc || img.src;
+  layer.append(copy);
+  return copy.animate([from, to], { fill: 'both', easing: 'cubic-bezier(.2,.75,.25,1)', ...options }).finished;
+}
+function flyFolder(layer, card) {
+  const paper = $('.fd-sheet', card);
+  if (!paper) return;
+  const folder = document.createElement('div');
+  folder.className = 'fly-folder'; folder.innerHTML = '<i></i>';
+  Object.assign(folder.style, boxOf(paper));
+  folder.style.setProperty('--c', getComputedStyle(card).getPropertyValue('--c'));
+  layer.append(folder);
+  folder.firstChild.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-172deg)' }], { duration: OUT_MS * .7, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
+  folder.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: OUT_MS, fill: 'both' });
+}
+function unfold(card) {
+  land();
+  openedFrom = card || null;
+  const spread = $('#file .spread'), out = card ? shownPictures(card) : [];
+  if (calm || !spread || !out.length || !inSight(card)) return;
+  /* where the pictures will lie once the window has finished rising */
+  const sheet = $('#file .file-in');
+  sheet.scrollTop = 0; sheet.style.transition = 'none'; sheet.style.transform = 'none';
+  const places = $$('img', spread).map(boxOf);
+  sheet.style.transform = ''; void sheet.offsetWidth; sheet.style.transition = '';
+  const layer = flyLayer(), mine = flight = { layer, spread };
+  spread.classList.add('waiting');
+  flyFolder(layer, card);
+  const starts = out.map(boxOf);
+  const trips = places.map((to, i) => flyPicture(layer, out[i] || $$('img', spread)[i], starts[i] || starts[0], to, { duration: OUT_MS, delay: STAGGER_MS * (i + 1) }));
+  Promise.all(trips).then(() => { if (flight === mine) land(); }, () => {});
+}
+/* closing: the pictures go back to the folder they came from, if it is still on screen */
+function foldBack() {
+  const card = openedFrom, spread = $('#file .spread'), into = card?.isConnected ? shownPictures(card) : [];
+  land(); openedFrom = null;
+  if (calm || !spread || !into.length || !inSight(card) || !inSight(spread)) return;
+  const layer = flyLayer(), mine = flight = { layer };
+  const trips = $$('img', spread).map((img, i) => flyPicture(layer, img, { ...boxOf(img), opacity: 1 }, { ...boxOf(into[i] || into[0]), opacity: i < into.length ? 1 : 0 }, { duration: BACK_MS }));
+  Promise.all(trips).then(() => { if (flight === mine) land(); }, () => {});
+}
+
 let lastFocus = null;
 let whenLoaded = null;   // what a press asked for before the projects arrived: it happens by itself once they do
 let fileId = null;   // the project file on screen, so a language flip can redraw it in place, not only when reopened
-function openFile(id, again) {
+function openFile(id, again, card) {
   destroyPano();
-  if (!projects.length) { whenLoaded = () => openFile(id); return; }
+  if (!projects.length) { whenLoaded = () => openFile(id, false, card); return; }
   const p = projects.find(x => x.id === id); if (!p) return;
   fileId = id;
   /* again: the language flipped under an open file, so redraw it here in the new language and keep
@@ -884,7 +949,7 @@ function openFile(id, again) {
   const keepCmp = again ? $$('#file .cmp-r').map(r => r.value) : [];
   if (!again) lastFocus = document.activeElement;
   const title = EN ? p.title_en : p.title_ar, cat = CAT[p.category] || ['', ''];
-  $('#file-body').innerHTML = `<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
+  $('#file-body').innerHTML = `${spreadHTML(p)}<p class="cp-label">${esc(p.number)} · ${esc(EN ? cat[1] : cat[0])}</p>
     <h3 id="file-t">${esc(title)}</h3>
     ${caseLine(p)}${caseRole(p)}
     ${caseBlock(p)}
@@ -911,13 +976,14 @@ function openFile(id, again) {
   }
   if (keepTop) requestAnimationFrame(() => { const s = $('#file .file-in'); if (s) s.scrollTop = keepTop; });
   clearTimeout(fileHideTimer); const f = $('#file'); f.hidden = false; document.body.classList.add('file-open'); requestAnimationFrame(() => f.classList.add('on'));
+  if (!again) unfold(card);
   if (again) return;   // a redraw of the same window: no second history entry, no refocus, no blip
   try { history.pushState({ hlFile: id }, '', location.href); } catch (e) {}   // R2-3: Back closes this window
   setTimeout(() => $('.f-x').focus(), 60);
 }
 /* closing by hand steps back over the window's own history entry; when a move to another part follows, setHash rewrites it */
 let fileHideTimer = 0, rewinding = false;
-function closeFile(rewind = true) { fileId = null; destroyPano(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); if (rewind && history.state?.hlFile) { rewinding = true; history.back(); } wakeWorld(); fileHideTimer = setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.({ preventScroll: true }); }
+function closeFile(rewind = true) { foldBack(); fileId = null; destroyPano(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); if (rewind && history.state?.hlFile) { rewinding = true; history.back(); } wakeWorld(); fileHideTimer = setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.({ preventScroll: true }); }
 let lbFocus = null;
 function openLb(src, cap) {
   lbFocus = document.activeElement;
@@ -1096,7 +1162,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (e.target.closest('.skip')) { e.preventDefault(); (document.body.classList.contains('pj-open') ? $('.pj-h') : $('#world')).focus(); return; }
-  const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); return openFile(op.dataset.open); }
+  const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); return openFile(op.dataset.open, false, op); }
   const lb = e.target.closest('[data-lb]'); if (lb) return openLb(lb.dataset.lb, lb.dataset.cap);
   if (e.target.closest('[data-closelb]') || e.target.id === 'lb') return closeLb();
   if (e.target.closest('[data-closefile]') || e.target.id === 'file') return closeFile();

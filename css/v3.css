@@ -735,3 +735,19 @@ body:not(.fonts-ready) .hero{visibility:hidden}
 .radio i:nth-child(2){animation-delay:1.4s!important}.radio i:nth-child(3){animation-delay:2.8s!important}
 @keyframes radio-ring{0%{opacity:0;transform:scale(.25)}20%{opacity:.7}100%{opacity:0;transform:scale(1.25)}}
 @media(prefers-reduced-motion:reduce){.snd::after,.snd-eq i,.radio i{animation:none!important}.snd[aria-pressed=true] .snd-eq i{transform:none}}
+
+/* a project file opens on its first pictures, and they fly out of the folder to get there (unfold in v3.js) */
+.spread{display:grid;gap:10px;margin:0 0 22px;height:clamp(210px,44vh,430px)}
+.spread[data-n="2"]{grid-template-columns:1.7fr 1fr}
+.spread[data-n="3"]{grid-template:1fr 1fr/2.2fr 1fr}
+.spread[data-n="3"] button:first-child{grid-row:span 2}
+.spread button{min-width:0;min-height:0;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#1d1a1626}
+.spread img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--ease)}
+@media(hover:hover){.spread button:hover img{scale:1.03}}
+.spread.waiting{visibility:hidden}
+.fly{position:fixed;inset:0;z-index:75;overflow:hidden;pointer-events:none}
+.fly img{position:absolute;object-fit:cover;border-radius:12px;box-shadow:0 18px 44px -14px #000a}
+.fly-folder{position:absolute;perspective:1600px;border-radius:22px;background:var(--c);box-shadow:0 24px 60px -24px #000c}
+.fly-folder i{position:absolute;inset:0;border-radius:22px;background:linear-gradient(#ffffff24,#0000 40%,#0003),var(--c);transform-origin:50% 100%}
+.f-x{z-index:3}
+@media(max-width:760px){.spread{height:clamp(200px,38vh,320px)}}
