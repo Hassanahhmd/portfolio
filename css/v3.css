@@ -813,3 +813,10 @@ body:not(.fonts-ready) .hero{visibility:hidden}
   .wm-pin span{padding:1px 5px}
   .wm-word{left:55%}
 }
+
+/* the cartoon architect stands in the page, never over it. The work page keeps his place before he comes */
+.guide-slot{margin:22px 0}
+#pj-guide{margin:0;padding:0 clamp(16px,5vw,80px) 24px;min-height:160px}
+.services site-guide,.about-card site-guide,#contact-details site-guide{position:relative;z-index:1;margin-top:16px}
+/* the cards of the painted scenes grow with his questions, and scroll before they reach the edge of the screen */
+@media(min-width:761px){.services:has(site-guide),.contact:has(site-guide){max-height:calc(100dvh - var(--top) - 6vh - 20px);overflow:auto;scrollbar-width:thin}}

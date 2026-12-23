@@ -1,0 +1,52 @@
+/** What he says, [Arabic, English]. Each line has a recording under the same name in voice/ar and voice/en. */
+export const lines = {
+  hello: ["أهلًا بيك! أنا حسن. عندك مكان عايز تصممه؟ قولّي تلات حاجات، وأجهّزلك الرسالة.", "Welcome! I'm Hassan. Have a place to design? Tell me three things and I'll write the message for you."],
+  back: ["نوّرت تاني! نكمّل من مكان ما وقفنا؟", "Good to see you again! Shall we pick up where you stopped?"],
+  projects: ["ده شغلي. اللي مكتوب عليه منفّذ اتعمل على الطبيعة، والباقي تصميمات. افتح أي مشروع يعجبك.", "This is my work. The ones marked built are real places, the rest are designs. Open any one you like."],
+  project: ["عجبك المشروع ده؟ قولّي تلات حاجات عن مكانك، وأجهّزلك الرسالة.", "Do you like this one? Tell me three things about your place and I'll write the message for you."],
+  estimator: ["الرقم ده تقدير مبدئي، بيتغيّر مع المساحة ومستوى التشطيب. السعر النهائي بييجي بعد المعاينة.", "This number is a first estimate. It moves with the area and the finishing level. The final price comes after a site visit."],
+  tour: ["جولة البيت بتمشي جواها بنفسك. ادخل، وهكون معاك في كل أوضة.", "You walk through the home yourself. Step in, and I'll be with you in every room."],
+  book: ["اختار اليوم والساعة اللي يناسبوك. المواعيد بتوقيت القاهرة.", "Pick the day and hour that suit you. The times are Cairo time."],
+  library: ["دي مكتبتي لوحدات المطابخ، جاهزة جوه سكتش أب وثري دي ماكس.", "This is my library of kitchen units, ready inside SketchUp and 3ds Max."],
+  about: ["أنا حسن، معماري ومصمم داخلي من القاهرة. بمشي مع المشروع من أول رسمة لحد التسليم.", "I'm Hassan, an architect and interior designer from Cairo. I stay with a project from the first sketch to handover."],
+  contact: ["أسرع طريقة توصلّي بيها هي واتساب. قولّي تلات حاجات، وأكتبلك الرسالة.", "WhatsApp is the fastest way to reach me. Tell me three things and I'll write the message for you."],
+  type: ["مكانك إيه؟", "What kind of place is it?"],
+  area: ["مساحته كام تقريبًا؟", "Roughly how big is it?"],
+  when: ["وعايز تبدأ إمتى؟", "And when would you like to start?"],
+  done: ["تمام! رسالتك جاهزة، فاضل بس تبعتها.", "All set! Your message is ready, you just need to send it."],
+  walk: ["أنا معاك جوه. ادخل أي أوضة، وأقولك إيه اللي فيها.", "I'm in here with you. Enter any room and I'll tell you what is in it."],
+  end: ["لفّيت معظم البيت! عايز زيها لبيتك؟", "You have seen most of the home! Would you like one for your place?"],
+  Reception: ["ده الريسبشن. كسوة خشب ورا القعدة، وستاير لحد السقف، ونور دافي من النجف.", "This is the reception. Wood cladding behind the seating, full height curtains, and warm light from the chandeliers."],
+  Dining: ["دي السفرة. ترابيزة بحروف دايرة، ونجفة زي العقد، ومراية نص دايرة على الحيطة.", "This is the dining room. A table with rounded edges, a light like a necklace, and a half round mirror on the wall."],
+  Gym: ["ده الجيم. حيطان فاتحة، وأقواس بتكسر الخطوط المستقيمة، ومكان كفاية للحركة.", "This is the gym. Light walls, arches that soften the straight lines, and enough room to move."],
+  Guest_WC: ["ده حمام الضيوف. كسوة مضلّعة على الحيطان، ورف للحاجات الصغيرة ورا القاعدة.", "This is the guest bathroom. Ribbed cladding on the walls, and a shelf for small things behind the toilet."],
+  Living_Kitchen: ["الليفينج والمطبخ مفتوحين على بعض. كنبة برتقاني بتدّي حياة، ومطبخ أخضر هادي بجزيرة.", "The living room and the kitchen are open to each other. An orange sofa for life, and a calm green kitchen with an island."],
+  Bathroom_1: ["ده الحمام. حيطان بملمس الحجر، ودش بسيراميك غامق بيلمع، ونور مخفي من فوق.", "This is the bathroom. Walls that feel like stone, glossy dark tiles in the shower, and hidden light from above."],
+  Cinema: ["دي السينما. شاشة كبيرة، ونور مخفي في السقف، وورق حيطة بخطوط منحنية.", "This is the cinema. A large screen, hidden light in the ceiling, and wallpaper with curved lines."],
+  Kids_Bedroom: ["دي أوضة الأطفال. سريرين، ودولاب خشب وأبيض لحد السقف، ونجفة كور.", "This is the kids bedroom. Two beds, a wood and white wardrobe up to the ceiling, and a light made of globes."],
+  Master_Bedroom: ["دي الأوضة الماستر. سرير منجّد بحروف ناعمة، ونور هادي نازل على الحيطة.", "This is the master bedroom. An upholstered bed with soft edges, and quiet light falling on the wall."],
+  Master_Ensuite: ["ده حمام الماستر. كسوة بخطوط هندسية، ورفوف جوه الحيطة، وشوية زرع.", "This is the master bathroom. Cladding with geometric lines, shelves set into the wall, and a little greenery."],
+  Terrace: ["ده التراس. باب زجاج كبير، ونور دافي طالع من جوه البيت، والسما قدامك.", "This is the terrace. A large glass door, warm light coming from inside the home, and the sky in front of you."],
+};
+
+/** Everything he says or writes outside the recorded lines. Answers are kept as numbers, so both languages share them. */
+export const words = {
+  ar: {
+    name: "حسن لاشين", group: "مساعد الموقع", skip: "مش دلوقتي", listen: "اسمع الجملة", stop: "وقّف الصوت", comma: "، ",
+    start: "يلا نبدأ", resume: "نكمّل", yes: "أيوه، عايز زيها", last: "افتح آخر مشروع:", back: "السؤال اللي قبله", send: "ابعتها على واتساب", change: "غيّر الإجابات",
+    status: { built: "منفّذ على الطبيعة", proposed: "تصميم مقترح", design_supervision: "تصميم وإشراف على التنفيذ", in_progress: "تحت التنفيذ" },
+    count: (at, of) => `سؤال ${at} من ${of}`,
+    choices: { type: ["شقة", "فيلا", "محل", "مكتب", "حاجة تانية"], area: ["أقل من 100 م²", "من 100 لـ 200 م²", "من 200 لـ 400 م²", "أكتر من 400 م²"], when: ["في أقرب وقت", "خلال 3 شهور", "بعد كده", "لسه بفكر"] },
+    labels: { type: "المكان", area: "المساحة", when: "البداية" },
+    greet: "السلام عليكم م. حسن، عندي مشروع وعايز أبدأ معاك. دي التفاصيل:", fromProject: "عجبني على موقعك:", fromWalk: "اتمشيت في جولة البيت الـ3D وعايز زيها", ending: "إيه الخطوة اللي بعد كده؟",
+  },
+  en: {
+    name: "Hassan Lasheen", group: "Site guide", skip: "Not now", listen: "Hear this line", stop: "Stop the sound", comma: ", ",
+    start: "Let's start", resume: "Continue", yes: "Yes, I want one", last: "Open the last project:", back: "Previous question", send: "Send on WhatsApp", change: "Change the answers",
+    status: { built: "built on site", proposed: "a proposed design", design_supervision: "design and site supervision", in_progress: "in progress" },
+    count: (at, of) => `Question ${at} of ${of}`,
+    choices: { type: ["Apartment", "Villa", "Shop", "Office", "Something else"], area: ["Under 100 m²", "100 to 200 m²", "200 to 400 m²", "Over 400 m²"], when: ["As soon as possible", "Within 3 months", "Later", "Still thinking"] },
+    labels: { type: "Place", area: "Area", when: "Start" },
+    greet: "Hello Hassan, I have a project and would like to start with you. The details:", fromProject: "I liked this on your site:", fromWalk: "I walked through the 3D home tour and want one like it", ending: "What is the next step?",
+  },
+};

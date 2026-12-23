@@ -110,6 +110,38 @@ function applyLang() {
   splitGiant();
   buildNav(); buildHeroCards(); buildFilters(); buildGrid(); buildMainNav();
   if (fileId) openFile(fileId, true);   // an open project file redraws in the language just picked
+  placeGuide();
+}
+
+/* ---------- the cartoon architect (guide/, a copy of the studio's public/guide) ----------
+   He is one block that moves into the part being read, in a place of its own, so he never covers anything. */
+let guide = null;
+const GUIDE_AT = {
+  file: () => $('#file-guide'),
+  work: () => $('#pj-guide'),
+  about: () => (phone() ? $('#s-about .about-card') : $('#s-about .services')),
+  contact: () => $('#contact-details'),
+};
+function placeGuide() {
+  if (!guide) return;
+  const p = fileId && projects.find(x => x.id === fileId);
+  const at = GUIDE_AT[p ? 'file' : projectsOpen() ? 'work' : current]?.();
+  if (!at) { guide.remove(); return; }
+  const facts = { lang: EN ? 'en' : 'ar', page: projectsOpen() ? 'projects' : current, status: p?.status_key, 'project-id': p?.id, project: p && t(p.title_ar, p.title_en) };
+  for (const [name, value] of Object.entries(facts)) {
+    if (!value) guide.removeAttribute(name);
+    else if (guide.getAttribute(name) !== value) guide.setAttribute(name, value);
+  }
+  if (guide.parentNode !== at) at.append(guide);
+}
+/* he comes once the page is loaded and quiet, so the first view does not wait for him */
+function inviteGuide() {
+  guide = document.createElement('site-guide');
+  guide.addEventListener('guide-open', e => { if (!e.detail) return; e.preventDefault(); openFile(e.detail); });
+  const code = document.createElement('script');
+  code.type = 'module'; code.src = 'guide/guide.js?v=1';
+  code.onload = placeGuide;
+  document.head.append(code);
 }
 
 /* ---------- painting geometry: map % of the painting to pixels, as object-fit: cover shows it ---------- */
@@ -353,6 +385,7 @@ async function go(id, opts = {}) {
   if (id === current) {
     layout(id); if (!opts.noHash) setHash(id);
     if (leftWork) { pageTitle(id); live(nameOf(id)); }
+    placeGuide();
     if (opts.focus || focusInWork) sceneEl(id).focus({ preventScroll: true });
     return;
   }
@@ -398,6 +431,7 @@ async function go(id, opts = {}) {
 
   pageTitle(id);
   syncMainNav();
+  placeGuide();
   if (!opts.noHash) setHash(id);
   live(nameOf(id));
 }
@@ -468,9 +502,21 @@ function pushWork(e, gap) {
   wheelLock = Date.now() + 900; wheelHeld = true;
   leaveWork(dir);
 }
+/* The browser scrolls a card before it reports the wheel, so a notch that has just brought the card to its edge
+   looks like one that began there. The last scroll seen tells them apart. */
+const CARD_REST_MS = 150;
+const cardScroll = new WeakMap();
+document.addEventListener('scroll', e => {
+  if (e.target instanceof Element) cardScroll.set(e.target, { top: e.target.scrollTop, at: performance.now() });
+}, { capture: true, passive: true });
+function justScrolled(el) {
+  const last = cardScroll.get(el);
+  return !!last && (last.top !== el.scrollTop || performance.now() - last.at < CARD_REST_MS);
+}
 function scrollableInside(el, dy) {
   for (; el && el !== document.body; el = el.parentElement) {
     if (el.scrollHeight > el.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) {
+      if (dy && justScrolled(el)) return true;
       if (dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
       if (dy < 0 && el.scrollTop > 0) return true;
     }
@@ -573,6 +619,7 @@ function openProjects({ fromEnd = false } = {}) {
   noteWorkEdges(true); stackFolders();
   setHash('work', { workFrom: current });
   pageTitle('work'); syncMainNav();
+  placeGuide();
   requestAnimationFrame(() => (fromEnd ? $('.pj-wa') : $('.pj-h', p)).focus({ preventScroll: true }));
   setTimeout(() => { if (p.classList.contains('on')) $('#world').classList.add('asleep'); }, 700);   // nothing behind an opaque page needs to draw
 }
@@ -585,6 +632,7 @@ function closeProjects(silent) {
   sceneEl(current).classList.remove('title-off');
   setTimeout(() => { if (!p.classList.contains('on')) p.hidden = true; }, 650);
   syncMainNav();
+  if (!silent) placeGuide();
   if (!silent) { if (history.state?.workFrom === current) history.back(); else history.replaceState(null, '', '#' + hashOf(current)); pageTitle(current); const target = projectTrigger; (target?.getClientRects().length && target !== document.body ? target : $('.brand')).focus(); }
 }
 
@@ -1021,9 +1069,11 @@ function openFile(id, again, card) {
     ${story(p)}
     ${p.pano && p.pano.length ? panoHTML(p) : ''}
     ${p.sketch ? compareHTML(p.sketch, p.media.renders[0], [t('قلم', 'Pencil'), t('رندر', 'Render')], t('اسحب الخط: المشروع من الرسمة للرندر.', 'Drag the line: the project from drawing to render.'), title) : ''}
+    <div class="guide-slot" id="file-guide"></div>
     ${galleries(p, title)}
     ${(p.caption_ar || p.caption_en) ? `<p class="viz-cap" style="opacity:.72;font-size:.95rem;margin:.5em 0 0">${esc(EN ? p.caption_en : p.caption_ar)}</p>` : ''}
     ${[p.client && `${t('العميل','Client')}: ${p.client}`, (p.tools || []).join(' · ')].some(Boolean) ? `<p class="plain">${[p.client && `${t('العميل','Client')}: ${p.client}`, (p.tools || []).join(' · ')].filter(Boolean).map(esc).join(' · ')}</p>` : ''}`;
+  placeGuide();
   if (p.pano && p.pano.length) requestAnimationFrame(() => initPano(p.pano));
   $$('#file .cmp-r').forEach((range, i) => {
     const box = $('.cmp-imgs', range.closest('.cmp'));
@@ -1048,7 +1098,7 @@ function openFile(id, again, card) {
 }
 /* closing by hand steps back over the window's own history entry; when a move to another part follows, setHash rewrites it */
 let fileHideTimer = 0, rewinding = false;
-function closeFile(rewind = true) { foldBack(); fileId = null; destroyPano(); stopTour(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); if (rewind && history.state?.hlFile) { rewinding = true; history.back(); } wakeWorld(); fileHideTimer = setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.({ preventScroll: true }); }
+function closeFile(rewind = true) { foldBack(); fileId = null; placeGuide(); destroyPano(); stopTour(); const f = $('#file'); f.classList.remove('on'); document.body.classList.remove('file-open'); if (rewind && history.state?.hlFile) { rewinding = true; history.back(); } wakeWorld(); fileHideTimer = setTimeout(() => (f.hidden = true), 420); lastFocus?.focus?.({ preventScroll: true }); }
 let lbFocus = null;
 function openLb(src, cap) {
   lbFocus = document.activeElement;
@@ -1115,6 +1165,8 @@ function closeCompass() {
   setTimeout(() => { if (!c.classList.contains('on')) c.hidden = true; }, 700);
   cpFocus?.focus?.();
 }
+// his buttons are his own, so a dialog that ends with him lets Tab go on into him
+const guideComesAfter = (box, el) => box.contains(guide) && !!(el.compareDocumentPosition(guide) & Node.DOCUMENT_POSITION_FOLLOWING);
 // keep Tab inside open dialogs
 addEventListener('keydown', e => {
   if (e.key !== 'Tab') return;
@@ -1125,7 +1177,7 @@ addEventListener('keydown', e => {
   const first = f[0], last = f[f.length - 1];
   if (!box.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
   else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  else if (!e.shiftKey && document.activeElement === last && !guideComesAfter(box, last)) { e.preventDefault(); first.focus(); }
 });
 
 /* buttons lean toward the pointer */
@@ -1372,6 +1424,9 @@ addEventListener('popstate', () => {
   homeUI(); Tick.add(camJob);
 
   await route(true);
+  const soon = window.requestIdleCallback || (run => setTimeout(run, 1200));
+  const invite = () => soon(inviteGuide, { timeout: 3000 });   // a busy phone may never be quiet
+  if (document.readyState === 'complete') invite(); else addEventListener('load', invite, { once: true });
 }
 let routeLater = 0;
 async function route(first) {
