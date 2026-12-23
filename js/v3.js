@@ -905,7 +905,7 @@ function tourHTML(p) {
   const { kind, src, film, cover } = p.tour, web = kind !== 'film', page = kind === 'page', walk = page ? `${src}?lang=${EN ? 'en' : 'ar'}` : src;
   const start = page ? t('امشي جوه البيت', 'Walk inside the home') : web ? t('ادخل الجولة', 'Enter the tour') : t('شغّل فيلم الجولة', 'Play the tour film');
   const note = page
-    ? t('امشي جوه البيت بنفسك من الموبايل أو الكمبيوتر، من غير ما تنزّل برنامج. بتحمّل حوالي ٣٥ ميجا، فالأحسن على واي فاي.', 'Walk through the home yourself on a phone or a computer, with nothing to install. It downloads about 35 MB, so Wi-Fi is best.')
+    ? t('امشي جوه البيت بنفسك من الموبايل أو الكمبيوتر، من غير ما تنزّل برنامج. بتحمّل حوالي ٣٠ ميجا، فالأحسن على واي فاي.', 'Walk through the home yourself on a phone or a computer, with nothing to install. It downloads about 30 MB, so Wi-Fi is best.')
     : web
     ? t('جولة تفاعلية من المتصفح، والأفضل على الموبايل تفتحها في صفحة كاملة.', 'An interactive walk in the browser. On a phone it is best opened as a full page.')
     : t('ده فيلم من الجولة. الجولة نفسها برنامج على الويندوز بتمشي فيه بنفسك.', 'A film of the tour, narrated in Arabic. The tour itself is a Windows program you walk through yourself.');
