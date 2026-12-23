@@ -899,18 +899,22 @@ function destroyPano() {
 addEventListener('fullscreenchange', () => { if (!panoViewer) return; syncFsBtn(document.fullscreenElement && document.fullscreenElement.id === 'pano-stage'); setTimeout(() => panoViewer?.resize(), 120); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pano-stage')?.classList.contains('pano-fs')) { $('#pano-stage').classList.remove('pano-fs'); syncFsBtn(false); setTimeout(() => panoViewer?.resize(), 140); } });
 
-/* ---------- 3D tours (project file): a walk through a page of the studio site, or a film of one ---------- */
+/* ---------- 3D tours (project file): a walk inside the page (web), a walk on a page of its own (page), or a film ---------- */
 const TOUR_MESSAGE = ['أهلًا يا بشمهندس حسن، شفت الجولة الـ3D على موقعك وعايز أعمل زيها لمشروعي.', 'Hi Hassan, I saw the 3D tour on your site and I would like one for my project.'];
 function tourHTML(p) {
-  const web = p.tour.kind === 'web';
-  const start = web ? t('ادخل الجولة', 'Enter the tour') : t('شغّل فيلم الجولة', 'Play the tour film');
-  const note = web
+  const { kind, src, film, cover } = p.tour, web = kind !== 'film', page = kind === 'page', walk = page ? `${src}?lang=${EN ? 'en' : 'ar'}` : src;
+  const start = page ? t('امشي جوه البيت', 'Walk inside the home') : web ? t('ادخل الجولة', 'Enter the tour') : t('شغّل فيلم الجولة', 'Play the tour film');
+  const note = page
+    ? t('امشي جوه البيت بنفسك من الموبايل أو الكمبيوتر، من غير ما تنزّل برنامج. بتحمّل حوالي ٣٥ ميجا، فالأحسن على واي فاي.', 'Walk through the home yourself on a phone or a computer, with nothing to install. It downloads about 35 MB, so Wi-Fi is best.')
+    : web
     ? t('جولة تفاعلية من المتصفح، والأفضل على الموبايل تفتحها في صفحة كاملة.', 'An interactive walk in the browser. On a phone it is best opened as a full page.')
     : t('ده فيلم من الجولة. الجولة نفسها برنامج على الويندوز بتمشي فيه بنفسك.', 'A film of the tour, narrated in Arabic. The tour itself is a Windows program you walk through yourself.');
+  const face = `<img src="${esc(cover)}" alt="" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${esc(start)}</span>`;
   return `<section class="tour tour-${web ? 'web' : 'film'}" aria-label="${esc(t('جولة 3D', '3D tour'))}">
-    <div class="tour-stage"><button type="button" class="tour-start" data-tour><img src="${esc(p.tour.cover)}" alt="" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${esc(start)}</span></button></div>
+    <div class="tour-stage">${page ? `<a class="tour-start" href="${esc(walk)}" target="_blank" rel="noopener">${face}</a>` : `<button type="button" class="tour-start" data-tour>${face}</button>`}</div>
     <div class="tour-side"><p>${esc(note)}</p>
-      ${web ? `<a class="tour-link" href="${esc(p.tour.src)}" target="_blank" rel="noopener">${esc(t('افتحها في صفحة كاملة', 'Open as a full page'))}</a>` : ''}
+      ${film ? `<a class="tour-link" href="${esc(film)}" target="_blank" rel="noopener">${esc(t('اتفرّج على الفيلم', 'Watch the film (in Arabic)'))}</a>` : ''}
+      ${kind === 'web' ? `<a class="tour-link" href="${esc(src)}" target="_blank" rel="noopener">${esc(t('افتحها في صفحة كاملة', 'Open as a full page'))}</a>` : ''}
       <a class="tour-link tour-ask" href="https://wa.me/201096978258?text=${encodeURIComponent(label(TOUR_MESSAGE))}" target="_blank" rel="noopener">${esc(t('عايز جولة زيها؟ راسلني', 'Want one like it? Message me'))}</a></div>
   </section>`;
 }
