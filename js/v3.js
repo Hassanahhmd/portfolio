@@ -263,6 +263,7 @@ function camJob(now) {
     const tx = Math.min(ox * (sc - 1), Math.max(-(W - ox) * (sc - 1), -lx * 22));
     const ty = Math.min(oy * (sc - 1), Math.max(-(H - oy) * (sc - 1), -ly * 14));
     el.style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
+    if (id === 'home') window.StudioLayers?.move(lx, ly);
   });
   return moving;
 }
@@ -699,6 +700,7 @@ function caseBlock(p) {
 }
 /* the work grid: the picked projects first, everything one press away, and one filter: the project type */
 let sector = 'all', showAll = false;
+let mapArea = null;   // the area picked on the map, null while the folders show
 const coverOf = p => ['renders', 'after', 'drawings', 'before'].flatMap(k => p.media[k] || [])[0];
 function shownProjects() {
   if (sector !== 'all') return projects.filter(p => p.sector === sector);
@@ -708,7 +710,8 @@ function shownProjects() {
 function buildFilters() {
   if (!projects.length) return;
   const types = Object.keys(SECTOR).filter(k => projects.some(p => p.sector === k));
-  $('#pj-filters').innerHTML = ['all', ...types].map(k => `<button type="button" data-sector="${k}" aria-pressed="${k === sector}">${esc(k === 'all' ? t('الكل', 'All') : label(SECTOR[k]))}</button>`).join('');
+  $('#pj-filters').innerHTML = ['all', ...types].map(k => `<button type="button" data-sector="${k}" aria-pressed="${!mapArea && k === sector}">${esc(k === 'all' ? t('الكل', 'All') : label(SECTOR[k]))}</button>`).join('')
+    + (window.WorkMap ? `<button type="button" class="pj-map" data-map aria-pressed="${Boolean(mapArea)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>${esc(t('الخريطة', 'Map'))}</button>` : '');
 }
 /* the picked projects are paper folders: a coloured sheet with its name on the tab. On scroll each one
    slides over the one before it. The rest of the archive follows as small folders. */
@@ -740,6 +743,7 @@ function miniFolderHTML(p, i) {
 }
 function buildGrid() {
   if (!projects.length) return;   // the outline in index.html, or the retry note, stays until there is something to show
+  if (mapArea) return buildMap();
   const shown = shownProjects(), big = shown.filter(p => p.featured), small = shown.filter(p => !p.featured);
   $('#pj-grid').innerHTML = `${big.length ? `<div class="fd-stack" style="--n:${big.length}">${big.map(folderHTML).join('')}</div>` : ''}${small.length ? `<div class="fd-more">${small.map(miniFolderHTML).join('')}</div>` : ''}`;
   const more = $('#pj-more');
@@ -747,6 +751,31 @@ function buildGrid() {
   more.textContent = t(`كل المشاريع (${projects.length})`, `All ${projects.length} projects`);
   noteWorkEdges(true);   // the page may have changed length without a scroll
   stackFolders();
+}
+/* the same small folders, by place: a drawn map, and under it the projects of the area picked on it */
+const areaListHTML = () => {
+  const here = WorkMap.projectsIn(mapArea, projects);
+  return `<h3 class="wm-h">${esc(WorkMap.name(mapArea, EN))}</h3><div class="fd-more">${here.map(miniFolderHTML).join('')}</div>`;
+};
+function buildMap() {
+  $('#pj-grid').innerHTML = `${WorkMap.html(mapArea, projects, EN)}<div class="wm-list">${areaListHTML()}</div>`;
+  $('#pj-more').hidden = true;
+  noteWorkEdges(true);
+}
+function openMap() {
+  if (mapArea) return;
+  mapArea = WorkMap.FIRST;
+  $$('#pj-filters button').forEach(b => b.setAttribute('aria-pressed', String('map' in b.dataset)));
+  buildGrid();
+  live(t('الخريطة ظاهرة', 'The map is shown'));
+}
+/* the map stays where it is, only the list under it changes */
+function pickArea(id) {
+  mapArea = id;
+  $$('.wm-pin').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.area === id)));
+  $('.wm-list').innerHTML = areaListHTML();
+  noteWorkEdges(true);
+  live(`${WorkMap.name(id, EN)}: ${t('عدد المشاريع', 'projects')} ${WorkMap.projectsIn(id, projects).length}`);
 }
 /* where a folder sits before it sticks: folders are all one height, so this is plain arithmetic */
 const folderStep = cards => cards[0]?.offsetHeight ? cards[0].offsetHeight + parseFloat(getComputedStyle(cards[0]).marginBottom) : 0;
@@ -768,7 +797,7 @@ function uncoverFolder(card) {
   $('#projects').scrollTop = $('.fd-stack').offsetTop - parseFloat(getComputedStyle(cards[0]).top) + i * folderStep(cards);
 }
 function pickSector(next) {
-  sector = next;
+  sector = next; mapArea = null;
   $$('#pj-filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sector === sector)));
   buildGrid();
   const n = shownProjects().length;
@@ -1170,6 +1199,8 @@ document.addEventListener('click', e => {
   const nav = e.target.closest('.cp-nav a, .cp-cta'); if (nav) { e.preventDefault(); closeCompass(); const to = (nav.dataset.to || nav.getAttribute('href').slice(1)); setTimeout(() => (PLACES[to] || go)(to), calm ? 0 : 300); return; }
   const mn = e.target.closest('[data-mnav]'); if (mn) { e.preventDefault(); return go(mn.dataset.mnav, { pt: centre(mn) }); }
   const type = e.target.closest('[data-sector]'); if (type) return pickSector(type.dataset.sector);
+  if (e.target.closest('[data-map]')) return openMap();
+  const area = e.target.closest('[data-area]'); if (area) return pickArea(area.dataset.area);
   if (e.target.closest('#pj-more')) return showEveryProject();
 });
 /* ---------- start ---------- */
@@ -1246,6 +1277,7 @@ function openSheet(loader) {
   splitGiant();
   document.body.classList.add('opening'); document.body.classList.remove('loading');
   loader.classList.add('parting');
+  if (current === 'home') window.StudioLayers?.draw($('.cam', sceneEl('home')), () => layout('home'));
   setTimeout(() => loader.remove(), OPENING_MS);
   setTimeout(() => document.body.classList.remove('opening'), SETTLE_MS);
 }
@@ -1297,6 +1329,7 @@ addEventListener('popstate', () => {
   loadProjects();   // everything above and below works without waiting for it
   markInput();
   magnetic(); tiltCards(); Dust.init();
+  if (fine && !calm && window.StudioLayers) addEventListener('pointermove', () => StudioLayers.load(camEl.home, () => layout('home')), { once: true, passive: true });
   $$('.page > *').forEach((n, i) => { n.classList.add('ln'); n.style.setProperty('--i', i); });
   layoutAll();
   homeUI(); Tick.add(camJob);

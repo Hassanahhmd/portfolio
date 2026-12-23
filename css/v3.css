@@ -751,3 +751,44 @@ body:not(.fonts-ready) .hero{visibility:hidden}
 .fly-folder i{position:absolute;inset:0;border-radius:22px;background:linear-gradient(#ffffff24,#0000 40%,#0003),var(--c);transform-origin:50% 100%}
 .f-x{z-index:3}
 @media(max-width:760px){.spread{height:clamp(200px,38vh,320px)}}
+
+/* the home painting in layers (studio-layers.js): the table, the view outside, and the blank sheets */
+.ly{pointer-events:none;z-index:1}
+.ly-near{will-change:translate}
+.ly-view{overflow:hidden;-webkit-mask:url(../scenes/01-view-mask.webp) 0 0/100% 100% no-repeat;mask:url(../scenes/01-view-mask.webp) 0 0/100% 100% no-repeat}
+.ly-view img{display:block;width:100%;height:100%;will-change:translate}
+.scene .ly-sheet{filter:saturate(.94) contrast(1.02)}
+
+/* the map of the work (work-map.js) */
+.pj-filters .pj-map{display:inline-flex;align-items:center;gap:7px}
+.pj-map svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.wm{position:relative;aspect-ratio:2/1;max-height:62vh;width:100%;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:linear-gradient(#1d1a160d 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#1d1a160d 1px,transparent 1px) 0 0/32px 32px,#fffaf0}
+.wm-ink{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.wm-ink path{vector-effect:non-scaling-stroke}
+.wm-nile{stroke:#1f5c5a;stroke-width:9;opacity:.42}
+.wm-branch{stroke-width:5}
+.wm-line{stroke-width:1.6;opacity:.75}
+.wm-road{stroke-width:1.2;stroke-dasharray:7 7;opacity:.4}
+.wm-word{position:absolute;left:54%;top:91%;font:600 .86rem/1 var(--ar);color:#1f5c5a}
+.wm-pin{position:absolute;left:var(--x);top:var(--y);display:grid;justify-items:center;gap:4px;min-width:44px;padding:4px;border:0;background:none;color:var(--ink);font:600 .95rem/1.2 var(--ar);transform:translate(-50%,-22px)}
+.wm-pin i{display:grid;place-items:center;width:32px;height:32px;border-radius:50% 50% 50% 4px;background:#853e22;color:#fffaf0;font:700 .9rem/1 var(--ar);transition:scale .3s var(--spring),background .25s}
+.wm-pin span{padding:2px 8px;border-radius:99px;background:#fffaf0e6;white-space:nowrap}
+.wm-pin:hover i{scale:1.12}
+.wm-pin[aria-pressed=true]{z-index:2}
+.wm-pin[aria-pressed=true] i{background:var(--ink);scale:1.18}
+.wm-pin[aria-pressed=true] span{background:var(--ink);color:var(--paper)}
+.wm-abroad i{border-radius:50%;background:#1f5c5a}
+.wm-h{margin:28px 0 14px;font:700 1.35rem/1.3 var(--ar)}
+@media(prefers-reduced-motion:no-preference){
+  .wm-ink{animation:wm-in 1.1s var(--ease) both}
+  .wm-pin{animation:wm-pin .45s var(--spring) both .45s}
+}
+@keyframes wm-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes wm-pin{from{opacity:0;translate:0 -14px}}
+@media(max-width:760px){
+  .wm{aspect-ratio:4/5;max-height:none}
+  .wm-pin{left:var(--px);top:var(--py);font-size:.78rem;transform:translate(-50%,-20px)}
+  .wm-pin i{width:28px;height:28px}
+  .wm-pin span{padding:1px 5px}
+  .wm-word{left:55%}
+}
