@@ -6,7 +6,7 @@
   "Provide two or three real client testimonials only if each is approved for publication.",
   "Confirm the actual reply time before publishing a response-time claim."
  ],
- "_how_to_add": "Add one object to projects, put its photos in a/<id>/ (1.webp is the cover). Empty fields stay hidden. Every entry in numbers needs a source. captions_ar/captions_en: one line per render, in render order. wide: indexes (from 0) of renders that are plates and run the full width. status_key is built, proposed or in_progress; sector is residential, commercial or industrial; disciplines is a list of architecture, interior and fitout. role_ar/role_en, scope_ar/scope_en and outcome_ar/outcome_en are the lines on the card: the role, the scope of work, and the result.",
+ "_how_to_add": "short_ar/short_en: an optional short name for the opening cards and the folder tabs. Add one object to projects, put its photos in a/<id>/ (1.webp is the cover). Empty fields stay hidden. Every entry in numbers needs a source. captions_ar/captions_en: one line per render, in render order. wide: indexes (from 0) of renders that are plates and run the full width. status_key is built, proposed or in_progress; sector is residential, commercial or industrial; disciplines is a list of architecture, interior and fitout. role_ar/role_en, scope_ar/scope_en and outcome_ar/outcome_en are the lines on the card: the role, the scope of work, and the result.",
  "projects": [
   {
    "id": "retail-mivida",
@@ -143,12 +143,175 @@
    "duration_months": null
   },
   {
+   "id": "neoclassical-apartment",
+   "number": "006",
+   "featured": true,
+   "code": "Turnkey Apartment",
+   "title_ar": "شقة تسليم مفتاح، ماونتن فيو هايد بارك",
+   "title_en": "Turnkey Apartment, Mountain View Hyde Park",
+   "short_ar": "ماونتن فيو، تسليم مفتاح",
+   "short_en": "Mountain View, Turnkey",
+   "category": "interior",
+   "type": "تصميم داخلي",
+   "type_en": "Interior design",
+   "status_key": "built",
+   "sector": "residential",
+   "disciplines": [
+    "interior",
+    "fitout"
+   ],
+   "role_ar": "التصميم الداخلي والإشراف على التنفيذ",
+   "role_en": "Interior design and site supervision",
+   "scope_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. تصميم الروف في الأول بالريندر، وبعده صور الشقة بعد التشطيب.",
+   "scope_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof design comes first, as renders, then photos of the finished flat.",
+   "place": "هايد بارك، ماونتن فيو",
+   "year": null,
+   "area_m2": null,
+   "duration": null,
+   "status": "منفّذ وتسليم مفتاح",
+   "client": "Mountain View (Hyde Park)",
+   "summary_ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح.",
+   "summary_en": "Turnkey fit-out from bare shell to final handover, with engineering supervision on site.",
+   "tags": [
+    "تصميم داخلي",
+    "تنفيذ"
+   ],
+   "problem_ar": null,
+   "idea_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. تصميم الروف في الأول بالريندر، وبعده صور الشقة بعد التشطيب.",
+   "idea_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof design comes first, as renders, then photos of the finished flat.",
+   "decisions": null,
+   "media": {
+    "before": [],
+    "drawings": [],
+    "renders": [
+     "a/mountain-view/roof-pergola-night.webp",
+     "a/mountain-view/roof-bench.webp",
+     "a/mountain-view/roof-terrace-day.webp",
+     "a/mountain-view/roof-dining-night.webp"
+    ],
+    "after": [
+     "a/mountain-view/stair.webp",
+     "a/mountain-view/corridor.webp",
+     "a/mountain-view/bedroom-lit.webp",
+     "a/mountain-view/wardrobe.webp",
+     "a/mountain-view/marble-steps.webp",
+     "a/mountain-view/lit-shelves.webp",
+     "a/mountain-view/upper-room.webp",
+     "a/mountain-view/terrace-dusk.webp",
+     "a/mountain-view/bedroom.webp",
+     "a/mountain-view/kitchen.webp",
+     "a/mountain-view/reception-wall.webp",
+     "a/mountain-view/bathroom.webp",
+     "a/mountain-view/kitchen-run.webp",
+     "a/mountain-view/kitchen-table.webp",
+     "a/mountain-view/reception-window.webp",
+     "a/mountain-view/entrance.webp",
+     "a/mountain-view/bathroom-night.webp"
+    ],
+    "video": null
+   },
+   "numbers": [],
+   "tools": [
+    "AutoCAD",
+    "MEP Coordination",
+    "Site Execution"
+   ],
+   "code_note": null,
+   "source": "Architecture1 site, projects data (Dec 2026)",
+   "place_en": "Hyde Park, Mountain View",
+   "status_en": "Built, turnkey handover",
+   "sketch": null,
+   "stage": "design+execution",
+   "built": true,
+   "problem_en": null,
+   "site_media": null,
+   "captions_ar": [
+    "ريندر تصميم الروف: برجولة بإضاءة مخفية وجلسة قدام الباب",
+    "ريندر تصميم الروف: بنش وزرع تحت برجولة خشب",
+    "ريندر الروف بالنهار: سفرة خارجية وكابينة جلوس",
+    "ريندر الروف بالليل: سفرة بين الزرع والكنبة",
+    "السلم: رخام غامق بنور دافي تحت كل درجة، ودرابزين زجاج، ودواليب مدمجة تحته",
+    "الطرقة: أبواب خشب على خط واحد، وباركيه، وسقف جبسون بورد بسبوتات",
+    "أوضة النوم: إضاءة مخفية في السقف ونجفة دايرة قدام باب البلكونة",
+    "دولاب من الحيطة للحيطة: ضلف وأدراج بيضا تحت خط الإضاءة",
+    "آخر السلم: نور دافي تحت كل درجة رخام",
+    "أرفف منوّرة جنب الدولاب، ودرج رخام قدام الباب الخشب",
+    "الأوضة اللي بتفتح على الروف: إضاءة مخفية حوالين السقف وباب جرار",
+    "الروف على الطبيعة وقت المغرب، بنور الحيطة",
+    "أوضة النوم بالستاير في ضوء النهار",
+    "المطبخ من السقف للأرض: وحدات خشب وكريمي، وخط إضاءة مخفي، وحوض وبوتاجاز على سطح واحد",
+    "الريسبشن: باركيه وجبسون بورد بسبوتات ونجفة معلقة",
+    "الحمام: بلاط منقوش فوق تجليد بشكل الخشب، ووحدة حوض معلقة",
+    "حيطة البوتاجاز: شفاط وأدراج وعمود الفرن والميكروويف",
+    "ترابيزة بتتسحب من تحت سطح المطبخ",
+    "الريسبشن: باب البلكونة الجرار",
+    "المدخل: تجليد خشب حوالين الباب، والريسبشن وراه",
+    "الحمام بإضاءة المراية"
+   ],
+   "captions_en": [
+    "Roof design render: a lit pergola with seating by the door",
+    "Roof design render: a bench and planting under a timber pergola",
+    "Roof design render by day: outdoor dining and a seating pod",
+    "Roof design render at night: dining between the planters and the sofa",
+    "The stair: dark marble with a warm light under every tread, a glass balustrade, and cupboards built in below",
+    "The corridor: timber doors in one line, parquet, and a gypsum ceiling with spots",
+    "The bedroom: a hidden ceiling light and a ring pendant by the balcony door",
+    "A wall-to-wall wardrobe: white doors and drawers under the light line",
+    "The last steps up: warm light under each marble tread",
+    "Lit shelves beside the wardrobe, and marble steps up to the timber door",
+    "The room that opens to the roof: a hidden light around the ceiling and sliding doors",
+    "The roof as built, at dusk, by its wall light",
+    "The bedroom with its curtains, by daylight",
+    "The kitchen, ceiling to floor: wood and cream units, a hidden light line, sink and hob on one worktop",
+    "Reception: parquet, a gypsum ceiling with spots, and a pendant",
+    "Bathroom: patterned tiles over wood-look panels, and a wall-hung basin unit",
+    "The hob wall: hood, drawers and the oven tower",
+    "A table that pulls out from under the worktop",
+    "Reception: the sliding balcony door",
+    "Entrance: timber cladding around the door, the reception behind it",
+    "The bathroom by the light of the mirror"
+   ],
+   "pairs": [
+    {
+     "before": "a/mountain-view/before-kitchen.webp",
+     "after": "a/mountain-view/kitchen.webp",
+     "ar": "المطبخ",
+     "en": "Kitchen"
+    },
+    {
+     "before": "a/mountain-view/before-reception-wall.webp",
+     "after": "a/mountain-view/reception-wall.webp",
+     "ar": "الريسبشن",
+     "en": "Reception"
+    },
+    {
+     "before": "a/mountain-view/before-reception-window.webp",
+     "after": "a/mountain-view/reception-window.webp",
+     "ar": "باب البلكونة",
+     "en": "Balcony door"
+    },
+    {
+     "before": "a/mountain-view/before-entrance.webp",
+     "after": "a/mountain-view/entrance.webp",
+     "ar": "المدخل",
+     "en": "Entrance"
+    },
+    {
+     "before": "a/mountain-view/before-bathroom.webp",
+     "after": "a/mountain-view/bathroom.webp",
+     "ar": "الحمام",
+     "en": "Bathroom"
+    }
+   ]
+  },
+  {
    "id": "kabbani-facades",
    "number": "040",
    "featured": true,
    "code": "K.A.B.B.A.N.I",
    "title_ar": "واجهات معرض قباني للأثاث",
    "title_en": "Kabbani Furniture Showroom Facades",
+   "short_en": "Kabbani Showroom",
    "category": "architectural",
    "type": "واجهات",
    "type_en": "Facades",
@@ -450,166 +613,6 @@
    "built": null,
    "problem_en": null,
    "site_media": null
-  },
-  {
-   "id": "neoclassical-apartment",
-   "number": "006",
-   "featured": true,
-   "code": "Turnkey Apartment",
-   "title_ar": "شقة تسليم مفتاح، ماونتن فيو هايد بارك",
-   "title_en": "Turnkey Apartment, Mountain View Hyde Park",
-   "category": "interior",
-   "type": "تصميم داخلي",
-   "type_en": "Interior design",
-   "status_key": "built",
-   "sector": "residential",
-   "disciplines": [
-    "interior",
-    "fitout"
-   ],
-   "role_ar": "التصميم الداخلي والإشراف على التنفيذ",
-   "role_en": "Interior design and site supervision",
-   "scope_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. تصميم الروف في الأول بالريندر، وبعده صور الشقة بعد التشطيب.",
-   "scope_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof design comes first, as renders, then photos of the finished flat.",
-   "place": "هايد بارك، ماونتن فيو",
-   "year": null,
-   "area_m2": null,
-   "duration": null,
-   "status": "منفّذ وتسليم مفتاح",
-   "client": "Mountain View (Hyde Park)",
-   "summary_ar": "تشطيب كامل من الطوب الأحمر وحتى المفتاح.",
-   "summary_en": "Turnkey fit-out from bare shell to final handover, with engineering supervision on site.",
-   "tags": [
-    "تصميم داخلي",
-    "تنفيذ"
-   ],
-   "problem_ar": null,
-   "idea_ar": "تشطيب كامل من الطوب الأحمر حتى المفتاح: المطبخ والحمام والأسقف والإضاءة والأرضيات والسلم، مع إشراف هندسي على البنود المعمارية والكهربائية وأعمال MEP حتى التسليم. تصميم الروف في الأول بالريندر، وبعده صور الشقة بعد التشطيب.",
-   "idea_en": "Turnkey fit-out from bare shell to handover: kitchen, bathroom, ceilings, lighting, floors and stair, with engineering supervision of the architectural, electrical and MEP works. The roof design comes first, as renders, then photos of the finished flat.",
-   "decisions": null,
-   "media": {
-    "before": [],
-    "drawings": [],
-    "renders": [
-     "a/mountain-view/roof-pergola-night.webp",
-     "a/mountain-view/roof-bench.webp",
-     "a/mountain-view/roof-terrace-day.webp",
-     "a/mountain-view/roof-dining-night.webp"
-    ],
-    "after": [
-     "a/mountain-view/stair.webp",
-     "a/mountain-view/corridor.webp",
-     "a/mountain-view/bedroom-lit.webp",
-     "a/mountain-view/wardrobe.webp",
-     "a/mountain-view/marble-steps.webp",
-     "a/mountain-view/lit-shelves.webp",
-     "a/mountain-view/upper-room.webp",
-     "a/mountain-view/terrace-dusk.webp",
-     "a/mountain-view/bedroom.webp",
-     "a/mountain-view/kitchen.webp",
-     "a/mountain-view/reception-wall.webp",
-     "a/mountain-view/bathroom.webp",
-     "a/mountain-view/kitchen-run.webp",
-     "a/mountain-view/kitchen-table.webp",
-     "a/mountain-view/reception-window.webp",
-     "a/mountain-view/entrance.webp",
-     "a/mountain-view/bathroom-night.webp"
-    ],
-    "video": null
-   },
-   "numbers": [],
-   "tools": [
-    "AutoCAD",
-    "MEP Coordination",
-    "Site Execution"
-   ],
-   "code_note": null,
-   "source": "Architecture1 site, projects data (Dec 2026)",
-   "place_en": "Hyde Park, Mountain View",
-   "status_en": "Built, turnkey handover",
-   "sketch": null,
-   "stage": "design+execution",
-   "built": true,
-   "problem_en": null,
-   "site_media": null,
-   "captions_ar": [
-    "ريندر تصميم الروف: برجولة بإضاءة مخفية وجلسة قدام الباب",
-    "ريندر تصميم الروف: بنش وزرع تحت برجولة خشب",
-    "ريندر الروف بالنهار: سفرة خارجية وكابينة جلوس",
-    "ريندر الروف بالليل: سفرة بين الزرع والكنبة",
-    "السلم: رخام غامق بنور دافي تحت كل درجة، ودرابزين زجاج، ودواليب مدمجة تحته",
-    "الطرقة: أبواب خشب على خط واحد، وباركيه، وسقف جبسون بورد بسبوتات",
-    "أوضة النوم: إضاءة مخفية في السقف ونجفة دايرة قدام باب البلكونة",
-    "دولاب من الحيطة للحيطة: ضلف وأدراج بيضا تحت خط الإضاءة",
-    "آخر السلم: نور دافي تحت كل درجة رخام",
-    "أرفف منوّرة جنب الدولاب، ودرج رخام قدام الباب الخشب",
-    "الأوضة اللي بتفتح على الروف: إضاءة مخفية حوالين السقف وباب جرار",
-    "الروف على الطبيعة وقت المغرب، بنور الحيطة",
-    "أوضة النوم بالستاير في ضوء النهار",
-    "المطبخ من السقف للأرض: وحدات خشب وكريمي، وخط إضاءة مخفي، وحوض وبوتاجاز على سطح واحد",
-    "الريسبشن: باركيه وجبسون بورد بسبوتات ونجفة معلقة",
-    "الحمام: بلاط منقوش فوق تجليد بشكل الخشب، ووحدة حوض معلقة",
-    "حيطة البوتاجاز: شفاط وأدراج وعمود الفرن والميكروويف",
-    "ترابيزة بتتسحب من تحت سطح المطبخ",
-    "الريسبشن: باب البلكونة الجرار",
-    "المدخل: تجليد خشب حوالين الباب، والريسبشن وراه",
-    "الحمام بإضاءة المراية"
-   ],
-   "captions_en": [
-    "Roof design render: a lit pergola with seating by the door",
-    "Roof design render: a bench and planting under a timber pergola",
-    "Roof design render by day: outdoor dining and a seating pod",
-    "Roof design render at night: dining between the planters and the sofa",
-    "The stair: dark marble with a warm light under every tread, a glass balustrade, and cupboards built in below",
-    "The corridor: timber doors in one line, parquet, and a gypsum ceiling with spots",
-    "The bedroom: a hidden ceiling light and a ring pendant by the balcony door",
-    "A wall-to-wall wardrobe: white doors and drawers under the light line",
-    "The last steps up: warm light under each marble tread",
-    "Lit shelves beside the wardrobe, and marble steps up to the timber door",
-    "The room that opens to the roof: a hidden light around the ceiling and sliding doors",
-    "The roof as built, at dusk, by its wall light",
-    "The bedroom with its curtains, by daylight",
-    "The kitchen, ceiling to floor: wood and cream units, a hidden light line, sink and hob on one worktop",
-    "Reception: parquet, a gypsum ceiling with spots, and a pendant",
-    "Bathroom: patterned tiles over wood-look panels, and a wall-hung basin unit",
-    "The hob wall: hood, drawers and the oven tower",
-    "A table that pulls out from under the worktop",
-    "Reception: the sliding balcony door",
-    "Entrance: timber cladding around the door, the reception behind it",
-    "The bathroom by the light of the mirror"
-   ],
-   "pairs": [
-    {
-     "before": "a/mountain-view/before-kitchen.webp",
-     "after": "a/mountain-view/kitchen.webp",
-     "ar": "المطبخ",
-     "en": "Kitchen"
-    },
-    {
-     "before": "a/mountain-view/before-reception-wall.webp",
-     "after": "a/mountain-view/reception-wall.webp",
-     "ar": "الريسبشن",
-     "en": "Reception"
-    },
-    {
-     "before": "a/mountain-view/before-reception-window.webp",
-     "after": "a/mountain-view/reception-window.webp",
-     "ar": "باب البلكونة",
-     "en": "Balcony door"
-    },
-    {
-     "before": "a/mountain-view/before-entrance.webp",
-     "after": "a/mountain-view/entrance.webp",
-     "ar": "المدخل",
-     "en": "Entrance"
-    },
-    {
-     "before": "a/mountain-view/before-bathroom.webp",
-     "after": "a/mountain-view/bathroom.webp",
-     "ar": "الحمام",
-     "en": "Bathroom"
-    }
-   ]
   },
   {
    "id": "dressing",

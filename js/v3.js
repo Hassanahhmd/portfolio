@@ -668,11 +668,11 @@ function mediaPanels(p, renders) {
    redrawn when the data or the language says something else. */
 function buildHeroCards() {
   const box = $('#hero-features'), feat = projects.filter(p => p.featured).slice(0, 3);
-  const titles = feat.map(p => (EN ? p.title_en : p.title_ar));
+  const titles = feat.map(shortTitle);
   if (!feat.length || $$('.hero-feature', box).map(b => b.dataset.open + b.textContent.trim()).join() === feat.map((p, i) => p.id + titles[i]).join()) return;
   box.innerHTML = feat.map((p, i) => {
     const src = p.media.renders?.[0];
-    return `<button type="button" class="hero-feature" data-open="${esc(p.id)}" aria-label="${esc(t('افتح مشروع ', 'Open project ') + titles[i])}">${src ? `<img ${sizeAttrs(src, HERO_CARD_SIZES)} src="${esc(src)}" alt="" decoding="async" loading="lazy">` : ''}<span>${esc(titles[i])}</span></button>`;
+    return `<button type="button" class="hero-feature" data-open="${esc(p.id)}" aria-label="${esc(t('افتح مشروع ', 'Open project ') + (EN ? p.title_en : p.title_ar))}">${src ? `<img ${sizeAttrs(src, HERO_CARD_SIZES)} src="${esc(src)}" alt="" decoding="async" loading="lazy">` : ''}<span>${esc(titles[i])}</span></button>`;
   }).join('');
 }
 const HERO_CARD_SIZES = '(max-width:760px) 30vw, 172px';
@@ -715,7 +715,9 @@ function buildFilters() {
 const FOLDER_COLORS = ['#853e22', '#1f5c5a', '#55602c', '#7a4f1a', '#2b2620', '#164644'];
 const FOLDER_PICTURES = 3;
 const PHOTO_WALL = 9;   // more pictures than this, upright and wide mixed, are packed in columns
-const folderTab = p => `<span class="fd-tab"><span class="fd-no">${esc(p.number)}</span><span class="fd-name" aria-hidden="true">${esc(EN ? p.title_en : p.title_ar)}</span></span>`;
+/* narrow spots show the short name where a project has one, so the part that matters is not cut off */
+const shortTitle = p => (EN ? p.short_en || p.title_en : p.short_ar || p.title_ar);
+const folderTab = p => `<span class="fd-tab"><span class="fd-no">${esc(p.number)}</span><span class="fd-name" aria-hidden="true">${esc(shortTitle(p))}</span></span>`;
 const folderImg = (src, sizes, first) => `<img ${sizeAttrs(src, sizes)} src="${esc(src)}" alt="" loading="lazy" decoding="async"${first ? ' fetchpriority="high"' : ''}>`;
 /* how wide a folder's pictures show: one fills the sheet, of two or three the first is the large one */
 const folderSizes = (i, n) => `(max-width:760px) ${PHONE_SHARE}, ${n === 1 ? 58 : i ? 20 : 38}vw`;
