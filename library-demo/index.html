@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4E5340">
 <title>Design Scape Library — صفحة العميل</title>
@@ -3310,6 +3311,19 @@ const K3D = (function () {
     { id: "top", label: "من فوق", yaw: 0.58, pitch: 0.92 }
   ];
 
+  /* Anyone can write a link or a reply code, so nothing from one may become markup: characters that open a
+     tag or close an attribute turn into look-alikes, colours and the phone keep only their own characters. */
+  const MARKUP = { "<": "‹", ">": "›", '"': "”", "'": "’", "`": "’" };
+  const plain = (v) => typeof v === "string" ? v.replace(/[<>"'`]/g, (c) => MARKUP[c])
+    : Array.isArray(v) ? v.map(plain)
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) : v;
+  const COLOUR = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\))$/i;
+  function safeProject(raw) {
+    const P = plain(raw);
+    return { ...P, phone: String(P.phone || "").replace(/\D/g, ""),
+      materials: P.materials.map(m => ({ ...m, hex: COLOUR.test(m.hex) ? m.hex : "#D8CDBB" })) };
+  }
+
   function renderClient(P) {
     const t = totals(P);
     qs("#cvRef").textContent = P.ref;
@@ -3496,7 +3510,7 @@ const K3D = (function () {
     try { K3D.render(qs("#stThumb"), P, { yaw: 0.58, pitch: 0.40 }); } catch (e) { console.warn(e); }
 
     const KEY = "dsl.clientview." + P.ref;
-    const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { return []; } };
+    const load = () => { try { return plain(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (_) { return []; } };
     const save = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (_) {} };
 
     const paintState = () => {
@@ -3615,11 +3629,11 @@ const K3D = (function () {
         return;
       }
       const q = new URLSearchParams(location.search);
-      const P = PLAN.toProject(plan, {
+      const P = safeProject(PLAN.toProject(plan, {
         ref: "DSL-" + CV.fnv(pm[1]).slice(0, 6).toUpperCase(),
         client: q.get("c") || "",
         phone: PROJECT.phone
-      });
+      }));
       qs("#studio").classList.remove("on");
       qs("#client").classList.add("on");
       qs("#cvBar").classList.add("on");
@@ -3641,7 +3655,7 @@ const K3D = (function () {
     const m = /[#&]d=([A-Za-z0-9\-_]+)/.exec(hash);
     if (m) {
       let P;
-      try { P = CV.decodeProject(m[1]); } catch (e) { P = null; }
+      try { P = safeProject(CV.decodeProject(m[1])); } catch (e) { P = null; }
       if (!P) { document.body.innerHTML = "<p style='padding:40px;font-family:sans-serif;text-align:center'>الرابط مش سليم.</p>"; return; }
       qs("#studio").classList.remove("on");
       qs("#client").classList.add("on");
