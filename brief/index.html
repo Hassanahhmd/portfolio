@@ -982,6 +982,37 @@ function exampleRoom(i){
 }
 
 
+/* Client-facing design helper. It sends preference labels only; contact data and images stay local. */
+const aiHelperCopy={
+ ar:{button:'مساعد التصميم ✨',title:'مساعد التصميم',hint:'اسألني عن الستايل أو الخامات أو أي سؤال في الشيت.',placeholder:'مثال: ما الفرق بين الخشب الطبيعي وHPL؟',send:'اسأل المساعد',busy:'جاري التفكير…',offline:'المساعد متاح داخل الموقع المنشور فقط.',error:'تعذر الحصول على إجابة الآن. جرّب مرة أخرى.',quick:['اشرح لي السؤال الحالي','اقترح اختيارًا متوازنًا','ما الذي يجب أن أسأل عنه المصمم؟']},
+ en:{button:'Design AI ✨',title:'Design assistant',hint:'Ask about styles, materials, or any question in the brief.',placeholder:'Example: What is the difference between natural wood and HPL?',send:'Ask assistant',busy:'Thinking…',offline:'The assistant is available on the hosted site only.',error:'No answer right now. Please try again.',quick:['Explain the current question','Suggest a balanced choice','What should I ask the designer?']},
+ fr:{button:'Assistant design ✨',title:'Assistant design',hint:'Posez vos questions sur les styles, matériaux ou le brief.',placeholder:'Exemple : bois naturel ou HPL ?',send:'Demander',busy:'Réflexion…',offline:'Assistant disponible sur le site publié uniquement.',error:'Réponse indisponible. Réessayez.',quick:['Expliquer la question actuelle','Suggérer un choix équilibré','Que demander au designer ?']},
+ de:{button:'Design-Assistent ✨',title:'Design-Assistent',hint:'Fragen Sie zu Stil, Materialien oder dem Brief.',placeholder:'Beispiel: Naturholz oder HPL?',send:'Fragen',busy:'Denke nach…',offline:'Der Assistent ist nur auf der veröffentlichten Website verfügbar.',error:'Keine Antwort. Bitte erneut versuchen.',quick:['Aktuelle Frage erklären','Ausgewogene Auswahl vorschlagen','Was sollte ich den Designer fragen?']}
+};
+function aiPreferenceContext(){
+ const keys=['unit','style','palette','materials','wall','layout','finish','wood','lightingUse','temperature','goal','performance','priority','storage','comfort'];
+ return keys.map(k=>{try{const v=caption(k);return v?`${k}: ${v}`:''}catch{return ''}}).filter(Boolean).join('\n').slice(0,5000)
+}
+function openAiHelper(pref=''){
+ const c=aiHelperCopy[lang]||aiHelperCopy.ar;
+ if(!document.querySelector('meta[name=ds-site]'))return toast(c.offline);
+ dialog(`<h2>${c.title}</h2><p>${c.hint}</p><div class="group aiQuick">${c.quick.map(x=>`<button class="soft" type="button">${x}</button>`).join('')}</div><textarea id="aiQuestion" rows="4" maxlength="1000" placeholder="${c.placeholder}">${safe(pref)}</textarea><p id="aiAnswer" role="status"></p><button id="aiAsk" class="primary" type="button">${c.send}</button>`,true);
+ const input=$('aiQuestion'),answerBox=$('aiAnswer'),ask=$('aiAsk');
+ all('.aiQuick button',$('modal')).forEach(b=>b.onclick=()=>{input.value=b.textContent;input.focus()});
+ ask.onclick=async()=>{
+  const question=input.value.trim();if(!question)return input.focus();ask.disabled=true;answerBox.textContent=c.busy;
+  try{
+   const res=await fetch('https://design-scape-brief-hl.kitchenforge.workers.dev/assist',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',body:JSON.stringify({lang,question,context:aiPreferenceContext(),current:heads[step]||''})});
+   if(!res.ok)throw Error();const body=await res.json();answerBox.textContent=body.text||c.error;
+  }catch{answerBox.textContent=c.error}finally{ask.disabled=false}
+ };
+}
+function mountAiHelper(){
+ const host=$('barActions');if(!host||host.querySelector('[data-ai-helper]'))return;
+ const b=document.createElement('button');b.type='button';b.dataset.aiHelper='1';b.className='soft';b.textContent=(aiHelperCopy[lang]||aiHelperCopy.ar).button;b.onclick=()=>openAiHelper();host.append(b)
+}
+setTimeout(mountAiHelper,0);
+
 language(lang);try{let i=Number(localStorage.getItem(key+'.step'));if(order().includes(i))step=i}catch{}render();save();
 if(document.querySelector('meta[name=ds-site]')&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
