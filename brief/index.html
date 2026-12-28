@@ -411,7 +411,7 @@ function empty(blank=false){
 function valid(s){return s?.v===3&&/^DS-R-\d{4}-\d+$/.test(s.number)&&Number.isSafeInteger(s.next)&&s.answers&&typeof s.answers==='object'&&Array.isArray(s.rooms)&&s.rooms.length&&s.rooms.length<=80&&s.rooms.every(r=>typeof r.name==='string'&&(!r.area||Number.isFinite(Number(r.area)))&&Number.isSafeInteger(r.id)&&r.id>0&&r.id<s.next&&Number.isInteger(r.type)&&r.type>=0&&r.type<12&&Array.isArray(r.bath)&&(!r.poly||Array.isArray(r.poly)&&r.poly.length>=3&&r.poly.length<=1000&&r.poly.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<1e5))))}
 try{lang=localStorage.getItem('ds.language')||'ar';data=JSON.parse(localStorage.getItem(key))}catch{}
 if(!valid(data))data=empty();
-const answer=k=>data.answers[k]??'',has=k=>Array.isArray(answer(k))?answer(k).length>0:String(answer(k)).trim()!=='',kitchen=()=>data.rooms.some(r=>r.type===5),office=()=>answer('unit')===4;
+const answer=k=>data.answers[k]??'',has=k=>Array.isArray(answer(k))?answer(k).length>0:String(answer(k)).trim()!=='',kitchen=()=>data.rooms.some(r=>r.type===5||r.furniture===5||Array.isArray(r.zones)&&r.zones.some(z=>z?.type===5)),office=()=>answer('unit')===4;
 function language(code){
  lang=langs.includes(code)?code:'ar';const index=langs.indexOf(lang);
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('lang').value=lang;
@@ -597,7 +597,7 @@ $('form').oninput=e=>{
  let prop=x.dataset.k;
  if(prop==='bath')r.bath=all('[name="'+k+'"]:checked').map(y=>+y.value);
  else r[prop]=x.tagName==='SELECT'&&x.value!==''?+x.value:x.type==='number'&&x.value!==''?String(Math.max(0,+x.value)):x.value;
- if(prop==='area'&&r.poly){if(!confirm(P[17]+'? '+P[21]+'?')){r.area=area(r.poly).toFixed(2);x.value=r.area;return}delete r.poly;delete r.openings}
+ if(prop==='area'&&r.poly){if(!confirm(P[17]+'? '+P[21]+'?')){r.area=area(r.poly).toFixed(2);x.value=r.area;return}delete r.poly;delete r.openings;delete r.zones}
  save();total();
  if(prop==='type'){let p=x.closest('section').id;render();$(p).querySelector('[data-toggle="'+r.id+'"]').parentElement.classList.add('unfold')}
  if(prop==='name')all('[data-toggle="'+r.id+'"]').forEach(b=>b.textContent='＋ '+nameOf(r));
@@ -721,16 +721,18 @@ function simplify(p,t){
  return [...simplify(p.slice(0,j+1),t).slice(0,-1),...simplify(p.slice(j),t)]
 }
 // Connected free space, outer contour tracing, simplification. No remote requests.
-function detect(){
+function detect(preview=false){
+ draft.preview=[];draft.dense=$('dense')?.checked
  let {image,scale}=draft,W=image.width,H=image.height,N=W*H;
  let raw=image.getContext('2d').getImageData(0,0,W,H).data,cut=+$('sensitivity').value,m=new Int32Array(N),q=new Int32Array(N),rooms=[],num=1;
- wallMask(raw,m,cut);draft.gaps=[]
- if($('bridge').checked)bridge(m,W,H,scale);for(let j=W+1;j<N-W-1;j++)if(m[j]===-1)for(let k of [j+1,j-1,j+W,j-W])if(!m[k])m[k]=-2;
+ if(preview)scale=(preview===2?76:24)/Math.max(W,H)
+ wallMask(raw,m,$('dense')?.checked?cut*.63:cut);draft.gaps=[];if($('dense')?.checked)isolateWalls(m,W,H,scale)
+ if($('bridge').checked){bridge(m,W,H,scale);if($('dense')?.checked)spanWindows(m,W,H,scale)}for(let j=W+1;j<N-W-1;j++)if(m[j]===-1)for(let k of [j+1,j-1,j+W,j-W])if(!m[k])m[k]=-2;
  for(let j=0;j<N;j++){
  if(m[j])continue;
  let a=0,n=1,edge=false;q[0]=j;m[j]=++num;
  while(a<n){let i=q[a++];if(i<W||i>=N-W||i%W===0||i%W===W-1){edge=true;continue}for(let k of [i-1,i+1,i-W,i+W])if(m[k]===0){q[n++]=k;m[k]=num}}
- if(edge||n<Math.max(150,N*.0012)||n*scale*scale<.65||n>N*.94)continue;
+ if(edge||n<Math.max(150,N*.00032)||n*scale*scale<.65||n>N*.94)continue;
  let next=new Map(),S=W+1;
  for(let k=0;k<n;k++){let i=q[k],z=i+Math.floor(i/W);
  if(m[i-W]!==num)next.set(z,z+1);
@@ -740,10 +742,12 @@ function detect(){
  let start=next.keys().next().value,i=start,pts=[];
  while(next.has(i)&&pts.length<30000){pts.push([i%S,Math.floor(i/S)]);let v=next.get(i);next.delete(i);i=v;if(i===start)break}
  if(i!==start||pts.length<4)continue;
- let mid=Math.floor(pts.length/2),tol=Math.max(2,W*.004),p=[...simplify(pts.slice(0,mid+1),tol).slice(0,-1),...simplify(pts.slice(mid).concat([pts[0]]),tol).slice(0,-1)];
+ let mid=Math.floor(pts.length/2),tol=Math.max(2,W*.0018),p=[...simplify(pts.slice(0,mid+1),tol).slice(0,-1),...simplify(pts.slice(mid).concat([pts[0]]),tol).slice(0,-1)];
  if(p.length>=3&&p.length<=70&&area(p)>n*.75&&area(p)<n*1.45)rooms.push({p,type:11,on:true});
  }
- draft.rooms=rooms.sort((a,b)=>area(b.p)-area(a.p)).slice(0,45);draft.mode='select';draft.points=[];planPaint();if(!rooms.length)$('planMsg').textContent=P[14]
+ if(preview===true&&!rooms.length&&draft.dense)return detect(2)
+ if(preview){draft.preview=rooms.sort((a,b)=>area(b.p)-area(a.p)).slice(0,80);draft.gaps=[];planPaint();return}
+ draft.rooms=rooms.sort((a,b)=>area(b.p)-area(a.p)).slice(0,80);draft.gaps=draft.gaps.filter(g=>draft.rooms.some(r=>{const a={poly:r.p.map(pt=>pt.map(v=>v*scale))};attachGaps(a,[{...g,kind:1}]);return a.openings.length}));applyNames();draft.mode='select';draft.points=[];planPaint();if(!rooms.length)$('planMsg').textContent=P[14]
 }
 // The hosted build adds this optional office-only action.
 async function officeAction(){
@@ -790,11 +794,11 @@ async function officeAction(){
 }
 
 function openPlan(){queueMicrotask(officeAction);
- dialog(`<h2>${P[0]}</h2><p>${P[18]}</p><label class="chip">＋ ${P[1]}<input type="file" id="planFile" name="planFile" accept="image/png,image/jpeg,image/webp" hidden></label><div id="workbench" hidden><div class="group"><input type="number" min=".01" step=".01" id="metres" name="metres" placeholder="${P[3]}"><button id="cal">${P[4]}</button><button id="auto">${P[5]}</button><label>${P[24]} <input id="sensitivity" name="sensitivity" type="range" min="45" max="225" value="145"></label></div><label><input type="checkbox" name="bridge" id="bridge" checked> ${L.extras[0]}</label><p id="planMsg"></p><canvas id="trace"></canvas><div class="group"><button id="pen">${P[6]}</button><button id="back">${ui[15]}</button><button id="finish">${P[8]}</button><button id="scaleAgain" class="soft">${P[15]}</button></div><div id="found"></div><small>${P[19]} · ${L.extras[6]}</small><div class="group"><button class="primary" id="use">${P[12]}</button><button id="append">${P[22]}</button></div></div>`,true);
- const rotate=document.createElement('button');rotate.textContent='↻ 90°';$('cal').before(rotate);rotate.onclick=()=>{if(draft.rooms.length&&!confirm(P[21]+'?'))return;const im=draft.image,n=document.createElement('canvas');n.width=im.height;n.height=im.width;const g=n.getContext('2d');g.translate(n.width,0);g.rotate(Math.PI/2);g.drawImage(im,0,0);draft={image:n,scale:0,mode:'scale',rooms:[],points:[]};planPaint()};
+ dialog(`<h2>${P[0]}</h2><p>${P[18]}</p><label class="chip">＋ PDF · ${P[1]}<input type="file" id="planFile" name="planFile" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" hidden></label><div id="workbench" hidden><div class="group"><input type="number" min=".01" step=".01" id="metres" name="metres" placeholder="${P[3]}"><button id="cal">${P[4]}</button><button id="auto">${P[5]}</button><label>${P[24]} <input id="sensitivity" name="sensitivity" type="range" min="45" max="225" value="145"></label></div><label><input type="checkbox" name="bridge" id="bridge" checked> ${L.extras[0]}</label><p id="planMsg"></p><canvas id="trace"></canvas><div class="group"><button id="pen">${P[6]}</button><button id="back">${ui[15]}</button><button id="finish">${P[8]}</button><button id="scaleAgain" class="soft">${P[15]}</button></div><div id="found"></div><small>${P[19]} · ${L.extras[6]}</small><div class="group"><button class="primary" id="use">${P[12]}</button><button id="append">${P[22]}</button></div></div>`,true);
+ planControls();const rotate=document.createElement('button');rotate.textContent='↻ 90°';$('cal').before(rotate);rotate.onclick=()=>{if(draft.rooms.length&&!confirm(P[21]+'?'))return;const im=draft.image,n=document.createElement('canvas');n.width=im.height;n.height=im.width;const g=n.getContext('2d');g.translate(n.width,0);g.rotate(Math.PI/2);g.drawImage(im,0,0);const {page,labels}=draft;planDraft(n,(labels||[]).map(o=>({...o,x:im.height-o.y,y:o.x})));draft.page=page;detect(true);if(!draft.labels.length)readNames()};
  $('bridge').onchange=()=>{if(draft?.scale&&(!draft.rooms.length||confirm(P[21]+'?')))detect()};$('planFile').onchange=async e=>{
  if(draft&&!confirm(P[26]))return;
- try{draft={image:await raster(e.target.files[0],1400),points:[],mode:'scale',scale:0,rooms:[]};$('metres').value='';planPaint()}catch{alert(ui[32])}
+ await loadDrawing(e.target.files[0]);e.target.value=""
  };
  $('cal').onclick=()=>{let [a,b]=draft.points,len=+$('metres').value;if(!a||!b||!Number.isFinite(len)||len<=0||len>10000||Math.hypot(a[0]-b[0],a[1]-b[1])<5)return alert(P[20]);draft.scale=len/Math.hypot(a[0]-b[0],a[1]-b[1]);draft.points=[];draft.mode='select';if(!draft.rooms.length)detect();else planPaint()};
  $('scaleAgain').onclick=()=>{draft.mode='scale';draft.points=[];draft.scale=0;planPaint()};
@@ -806,6 +810,7 @@ function openPlan(){queueMicrotask(officeAction);
  draft.rooms.push({p,type:draft.editType??11,on:true});draft.editType=11;draft.points=[];draft.mode='select';planPaint()
  };
  enableDrag();$('trace').onclick=e=>{if($('trace').ignoreClick)return;let b=e.target.getBoundingClientRect(),pt=[(e.clientX-b.left)*draft.image.width/b.width,(e.clientY-b.top)*draft.image.height/b.height];
+ if(draft.mode==='crop'){draft.points.push(pt);if(draft.points.length===2)return cropDraft();return planPaint()}
  if(draft.mode==='select'){let r=draft.rooms.slice().reverse().find(r=>contains(r.p,pt));if(r)r.on=!r.on}
  else{if(draft.mode==='scale'&&draft.points.length===2)draft.points=[];draft.points.push(pt)}
  planPaint()};
@@ -816,26 +821,28 @@ function planPaint(){
  let {image,rooms,points,mode,scale}=draft,c=$('trace'),g=c.getContext('2d');$('workbench').hidden=false;
  c.width=image.width;c.height=image.height;g.drawImage(image,0,0);let w=Math.max(c.width/400,1);
  function path(p,closed,color){g.beginPath();for(const [x,y] of p)g.lineTo(x,y);if(closed){g.closePath();g.fillStyle=color+'55';g.fill()}g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+ if(!scale)for(const r of draft.preview||[])path(r.p,true,'#538278')
  rooms.forEach((r,i)=>{path(r.p,true,r.on?'#65903f':'#999999');let [x,y,a,b]=bounds(r.p);g.fillStyle='#192c18';g.font='bold '+7*w+'px Arial';g.fillText(i+1,(a+x)/2,(b+y)/2)});
  path(points,mode==='draw'&&points.length>2,'#ff6810');for(const [x,y] of points){g.beginPath();g.arc(x,y,2*w,0,7);g.fillStyle='#ff6810';g.fill()}
  $('cal').disabled=mode!=='scale';$('auto').disabled=$('pen').disabled=!scale;$('finish').disabled=mode!=='draw'||points.length<3;
- $('use').disabled=$('append').disabled=!scale||!rooms.some(r=>r.on)||mode!=='select';
- $('planMsg').textContent=P[mode==='scale'?2:mode==='draw'?7:13]+(mode==='draw'?' · '+L.extras[1]:'');
+ $('directView').disabled=$('use').disabled=$('append').disabled=!scale||!rooms.some(r=>r.on)||mode!=='select';
+ $('planMsg').textContent=mode==='crop'?tr('حدد ركنين متقابلين|Choose opposite corners|Deux coins opposés|Gegenüberliegende Ecken wählen'):P[mode==='scale'?2:mode==='draw'?7:13]+(mode==='draw'?' · '+L.extras[1]:'');
+ if(!scale){$('found').textContent=(draft.preview?.length||0)+' · '+tr('حدود مبدئية فقط، أكّد القياس لتحديد المساحات|Preliminary outlines only. Calibrate for areas.|Contours provisoires. Étalonnez pour les surfaces.|Vorläufige Umrisse. Für Flächen kalibrieren.');return}
  const selected=rooms.filter(r=>r.on),quality=selected.length+' / '+rooms.length;
  const qText=scale?P[10]+' · '+digits(selected.reduce((a,r)=>a+area(r.p)*scale*scale,0))+' m² · '+T[11]+' × '+selected.filter(r=>r.type===11).length+' · '+P[19]:P[2];
  $('found').innerHTML=`<div class="planQuality"><b>${ui[25]} · ${quality}</b><small>${qText}</small></div>`+rooms.map((r,i)=>`<div class="group"><label class="chip"><input name="use${i}" id="use${i}" type="checkbox" ${r.on?'checked':''} onchange="draft.rooms[${i}].on=this.checked;planPaint()">${i+1} · ${digits((area(r.p)*scale*scale).toFixed(2))} m²</label><select aria-label="${ui[25]}" id="pt${i}" name="pt${i}" onchange="draft.rooms[${i}].type=+this.value;planPaint()">${options(T,r.type)}</select><button class="soft" onclick="editBoundary(${i})">${P[17]}</button></div>`).join('')
  reviewGaps(g,w)
 }
 function editBoundary(i){if(!draft.scale)return;let r=draft.rooms.splice(i,1)[0];draft.points=r.p.slice();draft.editType=r.type;draft.mode='draw';planPaint()}
-function transfer(append){
+function transfer(append,view=false){
  let list=draft.rooms.filter(r=>r.on);
  if(!list.length||list.length+(append?data.rooms.length:0)>80)return alert(ui[32]);
  if(!append&&!confirm(P[11]))return;
  if(!append)data.rooms=[];
  for(const item of list){
- let r=room(item.type,data.next++);r.poly=item.p.map(pt=>pt.map(x=>+((x*draft.scale).toFixed(4))));r.area=area(r.poly).toFixed(2);attachGaps(r);data.rooms.push(r)
+ let r=room(item.type,data.next++);r.poly=item.p.map(pt=>pt.map(x=>+((x*draft.scale).toFixed(4))));r.area=area(r.poly).toFixed(2);attachGaps(r);if([3,4,5].includes(r.type)){const zones=zonesFor(item);if(zones.length>1&&zones.some(z=>z.type===r.type))r.zones=zones}data.rooms.push(r)
  }
- closeBox();save();activeRoom=0;go(4)
+ closeBox();save();activeRoom=0;go(view?15:4)
 }
 
 
@@ -851,9 +858,9 @@ function bridge(m,W,H,scale){
  if(copy[idx]!==-1)continue;
  let k=j;while(k+1<len&&copy[idx+direction*(k+1-j)]===-1)k++;
  const gap=j-end-1
- if(end>=0&&gap<=max&&width>=6&&k-j>=6){
+ if(end>=0&&gap<=max&&width>=6&&k-j>=6&&(!$('dense')?.checked||gap*scale<.38||Math.max(width,k-j+1)*scale>.35)){
  for(let n=1;n<=gap;n++)m[idx-n*direction]=-1
- if(gap*scale>=.56&&Math.min(width,k-j+1)*scale>.11){
+ if(gap*scale>=.56&&Math.min(width,k-j+1)*scale>.07){
  const key=direction+':'+Math.round((j+end)/6)+':'+Math.round(gap/4)
  let run=recent.get(key)
  if(run&&run.row+run.count===r)run.count++
@@ -921,7 +928,7 @@ function paint(extract=false){
  p=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]];x+=w+.16;rowHeight=Math.max(rowHeight,d);count++}
  return {p,r}
  });
- if(extract)return [canvas,layouts,[cream,linen,accent,ink],oak,answer('layout'),evening];
+ if(extract)return [canvas,furnishedLayouts(layouts),[cream,linen,accent,ink],oak,answer('layout'),evening,{wall,light,finish:answer('finish'),style:answer('style')[0],devices:answer('devices')}];
  let [minX,minY,maxX,maxY]=bounds(layouts.flatMap(l=>l.p)),cx=(minX+maxX)/2,cy=(minY+maxY)/2;
  const depth=(x,y)=>(x-cx)*sin+(y-cy)*cos,high=solo?2.7:1.32;
  let coords=layouts.flatMap(l=>l.p.flatMap(([x,y])=>[0,high].map(z=>[(x-cx)*cos-(y-cy)*sin,depth(x,y)*top-z*rise])));
@@ -1063,9 +1070,9 @@ function gapCandidates(runs,scale){
  width:o.width,vertical:o.vertical,kind:0
  }))
 }
-function attachGaps(r){
+function attachGaps(r,gaps=draft.gaps||[]){
  r.openings=[]
- for(const gap of draft.gaps||[]){
+ for(const gap of gaps){
  if(!gap.kind)continue
  let best=null,dist=.32
  const x=gap.x*draft.scale,y=gap.y*draft.scale,width=gap.width*draft.scale
@@ -1095,6 +1102,259 @@ function reviewGaps(g,w){
  panel.append(row)
  })
  $('found').prepend(panel)
+}
+
+let pdfJob,planDoc=null,planTask=0,kitData,ocrRunning=false
+const kitURLs={}
+function kitAsset(name,bytes=false){
+ if(!$('planKit'))return new URL('assets/plan8/'+name,location.href).href
+ if(kitURLs[name])return kitURLs[name]
+ kitData??=JSON.parse($('planKit').textContent)
+ const data=Uint8Array.from(atob(kitData[name]),c=>c.charCodeAt(0))
+ return kitURLs[name]=URL.createObjectURL(new Blob([data],{type:bytes?'application/octet-stream':'text/javascript'}))
+}
+const readerStatus=t=>{if($('readStatus'))$('readStatus').textContent=t}
+function classifyLabel(text){
+ const patterns=[/master|principal|رئيسي|hauptschlaf/i,/bed(room)?\b|chambre|schlaf|نوم/i,/kids|طفل|اطفال|أطفال|kinder/i,/living|lounge|séjour|wohn|معيش|ريسبشن|صالة/i,/dining|essen|طعام|سفرة/i,/kitchen|cuisine|küche|مطبخ/i,/bath|wc\b|ensuite|حمام|toilet|douche|bad\b/i,/corridor|hall|entry|flur|ممر|مدخل/i,/balcony|terrace|balcon|balkon|بلكون|شرفة/i,/office|study|bureau|مكتب/i,/laundry|غسيل/i]
+ return patterns.findIndex(r=>r.test(text))
+}
+function applyNames(){
+ for(const r of draft.rooms){
+ const matches=(draft.labels||[]).filter(o=>contains(r.p,[o.x,o.y]))
+ if(matches.length&&r.type===11)r.type=matches[0].type
+ }
+}
+function planDraft(image,labels=[]){
+ draft={image,labels,points:[],mode:'scale',scale:0,rooms:[]}
+ $('metres').value='';$('dense').checked=!!planDoc;planPaint()
+}
+function planControls(){
+ const host=document.createElement('div');host.className='group';host.id='readBox'
+ host.innerHTML='<small role="status" id="readStatus"></small><select id="pdfPage" aria-label="PDF" hidden></select>'
+ $('workbench').before(host)
+ $('pdfPage').onchange=async e=>{
+ if(draft?.rooms.length&&!confirm(P[21]+'?')){e.target.value=draft.page;return}
+ try{await readPage(+e.target.value,++planTask)}catch{readerStatus(ui[32])}
+ }
+ const direct=document.createElement('button');direct.id='directView';direct.className='primary';direct.textContent=tr('اعتماد ومعاينة 3D|Import and view 3D|Importer en 3D|In 3D übernehmen')
+ direct.onclick=()=>transfer(false,true);$('use').before(direct)
+ const bar=document.createElement('div');bar.className='group'
+ bar.innerHTML='<button id="cropPlan">'+tr('قص جزء من البلان|Crop plan|Recadrer|Zuschneiden')+'</button><button id="readNames">OCR · '+tr('اقرأ أسماء الغرف|Read room names|Lire les noms|Raumnamen lesen')+'</button><label><input type="checkbox" id="dense">'+tr('عزل الحوائط|Isolate walls|Isoler les murs|Wände isolieren')+'</label>'
+ $('trace').before(bar)
+ $('cropPlan').onclick=()=>{if(draft.rooms.length&&!confirm(P[21]+'?'))return;draft.mode='crop';draft.points=[];planPaint()}
+ $('readNames').onclick=readNames
+ $('dense').onchange=()=>{if(draft.scale&&(!draft.rooms.length||confirm(P[21]+'?')))detect()}
+ if(planDoc)pageOptions(draft?.page||1)
+ if(draft)$('dense').checked=draft.dense??!!draft.page
+}
+function pageOptions(page){
+ $('pdfPage').hidden=false
+ $('pdfPage').innerHTML=Array.from({length:planDoc.numPages},(_,i)=>'<option value="'+(i+1)+'">PDF · '+(i+1)+' / '+planDoc.numPages+'</option>').join('')
+ $('pdfPage').value=page
+}
+async function pageImage(page,size){
+ const v=page.getViewport({scale:1}),view=page.getViewport({scale:size/Math.max(v.width,v.height)})
+ const c=document.createElement('canvas');c.width=Math.ceil(view.width);c.height=Math.ceil(view.height)
+ await page.render({canvasContext:c.getContext('2d'),viewport:view,annotationMode:0}).promise
+ return [c,view]
+}
+async function loadDrawing(file){
+ if(!file)return
+ const task=++planTask
+ try{
+ if(file.size>48*1024*1024)throw Error('48 MB')
+ if(planDoc){await pdfJob.destroy();planDoc=null}
+ draft=null;$('workbench').hidden=true
+ $('pdfPage').hidden=true
+ if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'){
+ const image=await raster(file,2100);if(task===planTask){planDraft(image);detect(true);readerStatus('')}return}
+ readerStatus('PDF …')
+ const lib=await import(kitAsset('pdf.js'))
+ lib.GlobalWorkerOptions.workerSrc=kitAsset('pdf-worker.js')
+ const loading=pdfJob=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useWasm:false,maxImageSize:32000000,enableXfa:false})
+ const doc=await loading.promise
+ if(task!==planTask){doc.destroy();return}
+ planDoc=doc
+ let best=-1,page=1
+ for(let n=1;n<=Math.min(12,doc.numPages)&&task===planTask;n++){
+ readerStatus('PDF · '+n+' / '+Math.min(12,doc.numPages))
+ try{
+ const sheet=await doc.getPage(n),[c]=await pageImage(sheet,300)
+ const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data
+ let lines=0,ink=0,white=0
+ for(let j=0;j<pixels.length;j+=4){
+ const v=pixels[j+1];if(v>235)white++;if(v<130)ink++
+ if(v<140&&pixels[j+5]>190)lines++
+ }
+ const score=(lines+Math.min(ink,2500)/15)*Math.pow(white*4/pixels.length,2)
+ if(score>best){best=score;page=n}
+ sheet.cleanup()
+ }catch{}
+ }
+ if(task!==planTask)return
+ pageOptions(page);await readPage(page,task)
+ }catch(err){console.warn(err);readerStatus(ui[32]+' · PDF / JPG / PNG · 48 MB')}
+}
+async function readPage(n,task){
+ readerStatus('PDF · '+n+' …')
+ const sheet=await planDoc.getPage(n),[c,view]=await pageImage(sheet,2200)
+ const labels=[],text=await sheet.getTextContent()
+ for(const obj of text.items){
+ const type=classifyLabel(obj.str);if(type<0)continue
+ const [x,y]=view.convertToViewportPoint(obj.transform[4]+obj.width/2,obj.transform[5]+obj.height/2)
+ labels.push({x,y,type})
+ }
+ if(task!==planTask||!$('trace'))return
+ planDraft(c,labels);draft.page=n
+ const scales=[...text.items.map(o=>o.str).join(' ').matchAll(/(?:scale|échelle|maßstab|مقياس)\s*:?\s*1\s*[:/]\s*(\d{2,3})\b/gi)]
+ const scale=scales.length===1?scales[0]:null
+ if(scale&&+scale[1]>=20&&+scale[1]<=500){
+ draft.scale=+scale[1]*.0254/72/view.scale;detect()
+ readerStatus('1:'+scale[1]+' · '+tr('راجع المقياس قبل النقل|Verify scale before transfer|Vérifiez l’échelle|Maßstab prüfen'))
+ }else readerStatus(tr('حدّد نقطتين لبعد معروف بالمتر|Pick two points of a known length in metres|Cote connue en mètres, deux points|Zwei Punkte einer bekannten Strecke in Metern wählen'))
+ if(!draft.scale)detect(true)
+ if(!labels.length)readNames()
+}
+function cropDraft(){
+ const [x,y,a,b]=bounds(draft.points).map(Math.round);draft.points=[]
+ if(a-x<40||b-y<40)return planPaint()
+ const c=document.createElement('canvas');c.width=a-x;c.height=b-y
+ c.getContext('2d').drawImage(draft.image,-x,-y)
+ const {page,scale,labels}=draft
+ planDraft(c,(labels||[]).map(o=>({...o,x:o.x-x,y:o.y-y})))
+ draft.page=page;draft.scale=scale
+ if(scale)detect();else detect(true)
+ if(!draft.labels.length)readNames()
+}
+async function readNames(){
+ if(!draft)return
+ if(ocrRunning){draft.requestOCR=true;return}
+ draft.requestOCR=false
+ ocrRunning=true
+ const target=draft,button=$('readNames');button.disabled=true;button.textContent='OCR …'
+ let worker
+ try{
+ if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.onload=ok;s.onerror=no;s.src=kitAsset('ocr.js');document.head.append(s)})
+ const langs=await Promise.all(['eng','ara'].map(async code=>({code,data:new Uint8Array(await (await fetch(kitAsset(code+'.bin',true))).arrayBuffer())})))
+ if(target!==draft)return
+ worker=await Tesseract.createWorker(langs,1,{workerPath:kitAsset('ocr-worker.js'),workerBlobURL:false,corePath:kitAsset('ocr.js'),cacheMethod:'none',errorHandler:console.warn})
+ if(target!==draft)return
+ await worker.setParameters({tessedit_pageseg_mode:'11'})
+ let scan=target.image
+ const factor=Math.min(3,Math.max(1,1750/Math.max(scan.width,scan.height)))
+ if(factor>1){scan=document.createElement('canvas');scan.width=target.image.width*factor;scan.height=target.image.height*factor;scan.getContext('2d').drawImage(target.image,0,0,scan.width,scan.height)}
+ const {data}=await worker.recognize(scan,{}, {tsv:true,text:true})
+ for(const line of data.tsv.split('\n')){
+ const t=line.split('\t'),type=classifyLabel(t[11]||'')
+ for(let j=6;j<=9;j++)t[j]=+t[j]/factor
+ if(type>=0&&+t[10]>35&&!target.labels.some(o=>o.type===type&&Math.abs(o.x-(+t[6]+t[8]/2))<4&&Math.abs(o.y-(+t[7]+t[9]/2))<4))target.labels.push({type,x:+t[6]+t[8]/2,y:+t[7]+t[9]/2})
+ }
+ if(target===draft&&$('trace')?.isConnected){applyNames();planPaint()}
+ button.textContent='OCR · '+target.labels.length+' ↻'
+ }catch(e){button.textContent='OCR ↻';console.warn(e)}
+ finally{worker?.terminate();ocrRunning=false;button.disabled=false;if(draft?.requestOCR&&$('readNames')?.isConnected)readNames()}
+}
+function isolateWalls(m,w,h,scale){
+ const n=m.length,keep=new Uint8Array(n),min=Math.max(7,Math.min(95,Math.round(.32/scale)))
+ for(const step of [1,w]){
+ const rows=step===1?h:w,len=step===1?w:h
+ for(let j=0;j<rows;j++){
+ let start=-1,base=step===1?j*w:j
+ for(let i=0;i<=len;i++){
+ if(i<len&&m[base+i*step]===-1){if(start<0)start=i}
+ else if(start>=0){if(i-start>=min)for(let k=start;k<i;k++)keep[base+k*step]=1;start=-1}
+ }
+ }
+ }
+ for(let i=w+1;i<n-w-1;i++)if(!keep[i]&&!(m[i-2]&&m[i+2]&&m[i+w*2]&&m[i-w*2]))m[i]=0
+}
+
+// Trace interrupted facades. Require continuous structural support beyond both ends.
+function spanWindows(m,w,h,s){
+ const src=m.slice(),reach=Math.min(400,Math.round(3.25/s)),support=Math.max(8,Math.round(.58/s))
+ for(const axis of [1,w]){
+ const length=axis===1?w:h,rows=axis===1?h:w,across=axis===1?w:1
+ for(let row=1;row<rows-1;row++){
+ const base=row*across
+ let prev=-1,run=0
+ for(let i=0;i<length;){
+ if(!src[base+i*axis]){i++;continue}
+ const start=i
+ while(i<length&&src[base+i*axis])i++
+ if(run>=support&&i-start>=support&&start-prev<reach&&start-prev>1.15/s){
+ const tx=Math.min(Math.floor(.25/s),row,rows-1-row)*across
+ const end=base+(prev-Math.floor(support/2))*axis,begin=base+(start+Math.floor(support/2))*axis
+ if(!(src[end-tx]&&src[end+tx])&&!(src[begin-tx]&&src[begin+tx]))for(let j=prev;j<start;j++)m[base+j*axis]=-1
+ }
+ prev=i;run=i-start
+ }
+ }
+ }
+ const step=Math.max(8,Math.min(40,Math.round(.28/s)))
+ function top(x){for(let y=0;y<h-3;y++)if(src[y*w+x]&&src[(y+2)*w+x])return y;return -1}
+ const ys=Array.from({length:w},(_,x)=>top(x))
+ for(let x=step;x<w-step;x++){
+ const y=ys[x],a=ys[x-step]
+ if(a<0||y<0||Math.abs(a-y)>.75*step||Math.abs(ys[x+4]-y)<5)continue
+ const slope=(y-a)/step
+ for(let u=x+step;u<Math.min(w-step,x+reach*1.65);u++){
+ const v=ys[u]
+ const chord=(v-y)/(u-x)
+ if(v<0||Math.abs(chord)>.65||Math.abs((slope-chord)*step)>6||(Math.abs(ys[u+step]-v-chord*step)>5&&!(ys[u+step]<0&&Math.abs(chord-slope)<.12&&Math.abs(chord)>.1)))continue
+ for(let j=x;j<=u;j++){const p=Math.round(y+(v-y)*(j-x)/(u-x))*w+j;m[p]=m[p+w]=-1}
+ break
+ }
+ }
+}
+
+function zonesFor(item){
+ const labels=(draft.labels||[]).filter(o=>[3,4,5].includes(o.type)&&contains(item.p,[o.x,o.y]))
+ const seen=new Set()
+ return labels.filter(o=>!seen.has(o.type)&&seen.add(o.type)).map(o=>({type:o.type,x:o.x*draft.scale,y:o.y*draft.scale}))
+}
+function furnishedLayouts(layouts){
+ const index=[3,4,0,1,2,5,6][answer('materials')[0]]
+ return layouts.flatMap(({p,r})=>{
+ const floor=Number.isInteger(r.floor)?r.floor:[5,6,8].includes(r.type)?1:index
+ const body={p,r:{...r,floor}}
+ if(r.furniture===11)return [{p,r:{...body.r,noFurniture:true}}]
+ if(Number.isInteger(r.furniture)&&r.furniture>=0&&r.furniture<=10)return [{p,r:{...body.r,furnishAs:r.furniture}}]
+ if(!Array.isArray(r.zones)||r.zones.length<2||r.zones.length>3||!r.zones.every(z=>z&&[3,4,5].includes(z.type)&&Number.isFinite(z.x)&&Number.isFinite(z.y)&&contains(p,[z.x,z.y])))return [body]
+ const parts=[]
+ for(const z of r.zones){
+ let polygon=p
+ for(const other of r.zones){
+ if(z===other)continue
+ const dist=t=>(t[0]-(z.x+other.x)/2)*(other.x-z.x)+(t[1]-(z.y+other.y)/2)*(other.y-z.y)
+ const part=[]
+ polygon.forEach((a,i)=>{
+ const b=polygon[(i+1)%polygon.length],u=dist(a),v=dist(b)
+ if(u<=0)part.push(a)
+ if((u>0)!==(v>0))part.push(a.map((n,j)=>n+(b[j]-n)*u/(u-v)))
+ })
+ polygon=part
+ }
+ if(polygon.length>2&&area(polygon)>.8)parts.push({p:polygon,r:{type:z.type,virtual:true,poly:polygon}})
+ }
+ return parts.length>1?[{p,r:{...body.r,noFurniture:true}},...parts]:[body]
+ })
+}
+function furnishingPanel(bar){
+ const pick=document.createElement('button')
+ pick.textContent=tr('فرش وخامات الغرف|Furniture & finishes|Mobilier et finitions|Möbel und Materialien')
+ pick.onclick=()=>{
+ const auto=tr('تلقائي|Automatic|Automatique|Automatisch')
+ const empty=tr('بدون أثاث|Unfurnished|Sans meubles|Leer')
+ const label=tr('توزيع الأثاث حسب نوع الغرفة|Furnish by room type|Mobilier par type de pièce|Möbel nach Raumtyp')
+ dialog('<h2>'+pick.textContent+'</h2><p>'+label+'</p>'+data.rooms.map((r,i)=>'<div class="group"><b>'+safe(nameOf(r))+'</b><label>'+label+' <select id="furn'+i+'"><option value="">'+auto+'</option>'+options([...T.slice(0,11),empty],r.furniture??'')+'</select></label><label>'+C[6]+' <select id="surf'+i+'"><option value="">'+auto+'</option>'+options(C.slice(18,26),r.floor??'')+'</select></label></div>').join('')+'<button class="primary" id="applyFurn">'+ui[14]+'</button>',true)
+ $('applyFurn').onclick=()=>{
+ data.rooms.forEach((r,i)=>{for(const [id,key] of [['furn','furniture'],['surf','floor']]){
+ const v=$(id+i).value;if(v==='')delete r[key];else r[key]=+v
+ }})
+ closeBox();save();render()
+ }
+ }
+ bar.append(pick)
 }
 
 /* Fast client design concierge: instant local guidance first, Gemini deep analysis second. */
@@ -1228,7 +1488,7 @@ async function mountScene(){
  $('roomView').onchange=e=>{activeRoom=+e.target.value;render()}
  reference()
  try{
- if(!window.startRoomView)await(viewLoad??=new Promise((ok,no)=>{let script=document.createElement('script');script.src='assets/room-v7.js';script.onload=ok;script.onerror=no;document.head.append(script)}))
+ if(!window.startRoomView)await(viewLoad??=new Promise((ok,no)=>{let script=document.createElement('script');script.src='assets/room-v8.js';script.onload=ok;script.onerror=no;document.head.append(script)}))
  if(!c.isConnected)return
  view3=window.startRoomView(...paint(true))
  bar.innerHTML='<button>'+V[3]+'</button><button>'+ui[29]+'</button><button>＋</button><button>−</button><button>☀ / ☾</button><button>'+ui[36]+'</button><select aria-label="'+C[6]+'"><option value="">'+C[6]+'</option>'+options(C.slice(18,26))+'</select>'
@@ -1236,6 +1496,8 @@ async function mountScene(){
  all('button',bar).forEach((b,i)=>b.onclick=actions[i])
  const eye=document.createElement('button');eye.textContent=tr('من الداخل · أول غرفة|Inside first room|Dans la première pièce|Im ersten Raum');eye.onclick=()=>view3.inside();bar.prepend(eye)
  bar.querySelector('select').onchange=e=>{if(e.target.value!=='')view3.finish(['#bf895b','#ddd8ca','#f4eee5','#b58c65','#bda98c','#d7c6a9','#aca6a0','#998976'][+e.target.value],+e.target.value);else render()}
+ const cut=document.createElement('button');cut.textContent=tr('ارتفاع الحوائط|Wall height|Hauteur des murs|Wandhöhe');cut.onclick=()=>view3.cut();bar.append(cut)
+ furnishingPanel(bar)
  }catch{viewLoad=null;if(c.isConnected){c.replaceWith(c.cloneNode());mountFlat()}}
 }
 
