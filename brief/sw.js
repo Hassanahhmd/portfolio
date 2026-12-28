@@ -1,6 +1,6 @@
 const scopeURL=self.registration.scope;
 const prefix='design-scape:'+scopeURL+':';
-const version=prefix+'1573497113524b71a62d6c8d92a1fb9d';
+const version=prefix+'b4e25549cc5444e1aefcaf85621f210d';
 const page=new URL('index.html',scopeURL).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const result=await fetch(page,{cache:'reload'});
@@ -16,12 +16,12 @@ self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
  const url=new URL(req.url);url.search='';url.hash='';
- if(url.href!==scopeURL&&url.href!==page&&!url.pathname.includes('/assets/'))return;
+ if(url.href!==scopeURL&&url.href!==page&&!url.href.startsWith(scopeURL+'assets/'))return;
  event.respondWith((async()=>{
   const cache=await caches.open(version);
   if(url.pathname.includes('/assets/')){
    const cached=await cache.match(req);if(cached)return cached;
-   const response=await fetch(req);if(response.ok)cache.put(req,response.clone());return response
+   const response=await fetch(req);if(response.ok)await cache.put(req,response.clone()).catch(()=>{});return response
   }
   try{const response=await fetch(req);if(response.ok)return response}catch{}
   return (await cache.match(page))||Response.error()

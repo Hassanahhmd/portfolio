@@ -377,6 +377,17 @@ body.printing #p14 .printed{min-height:34px}
 #modal .group select{flex:1;min-width:116px}
 .aiReview,.aiCard{background:#f3eee3;border:1px solid #dfd4c3;border-radius:12px;padding:10px 12px;margin:10px 0}.aiReview b,.aiCard b{display:block;color:#3f5737}.aiReview small{display:block;margin-top:3px}.aiCard p,#aiAnswer{white-space:pre-wrap;line-height:1.8}
 .planQuality{background:#eef2e9;border:1px solid #cbd8c3;border-radius:12px;padding:9px 12px;margin:8px 0}.planQuality b{display:block;color:#405e3d}.planQuality small{display:block;margin-top:3px}
+.studioTools,.roomSetup,.duel{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.studioTools button:only-child{grid-column:1/-1;justify-self:start}
+.duel img{width:100%;display:block;aspect-ratio:1.35;object-fit:cover;border-radius:12px;margin:8px 0}
+.duel select,.roomSetup input,#aiQuestion{width:100%;min-width:0}
+#modal .duel button{padding:8px;background:#eee9df;color:#263423}
+#modal .duel .primary{box-shadow:inset 0 0 0 3px #dd762c}
+#modal button{margin-block:3px}
+#modal .aiReview button,#advice button{width:auto;margin-inline:4px}
+@media screen{.actions{flex-wrap:wrap}.bar{flex-wrap:wrap}#scene{background:#ede9df;aspect-ratio:10/7}#modal{max-height:90dvh;overflow:auto}#aiQuestion{margin:10px auto}}
+@media screen and (max-width:740px){#tools .actions{width:100%;justify-content:center}#tools .actions button{font-size:11px}#modal.large{width:97vw}#quicklinks{margin-bottom:4px}}
+
 
 </style></head><body>
 <header id="tools"><div class="bar">
@@ -390,12 +401,12 @@ body.printing #p14 .printed{min-height:34px}
 'use strict';
 const CONTENT="ui متطلبات التصميم/التالي/السابق/طباعة/ملخص العميل/حفظ/استرجاع/جديد/تحقّق/إغلاق/إضافة/حذف/الكل/رجوع/تطبيق/تراجع/تعديل/مشاركة/نسخة فارغة/إجاباتي/المزيد/صفحة/من/محفوظ محليًا/احفظ نسخة/غرفة/تخطّي/اختيار/اختياري/إعادة ضبط/تأكيد/استبدال البيانات الحالية؟/ملف غير صالح/الأساسيات مكتملة/راجع الخانات المحددة/أساسيات/احفظ الصورة/قسم واحد/تفاصيل إضافية/اختار بحد أقصى صورتين|Design brief/Next/Back/Print/Client summary/Save/Import/New/Check/Close/Add/Delete/All/Return/Apply/Undo/Edit/Share/Blank copy/My answers/More/Page/of/Saved locally/Save a copy/Room/Skip/Select/Optional/Reset/Confirm/Replace current data?/Invalid file/Essentials complete/Review marked fields/Essentials/Save image/One section/More details/Choose up to two looks|Cahier des charges/Suivant/Précédent/Imprimer/Résumé client/Enregistrer/Importer/Nouveau/Vérifier/Fermer/Ajouter/Supprimer/Tout/Retour/Appliquer/Annuler/Modifier/Partager/Copie vierge/Mes réponses/Plus/Page/sur/Enregistré localement/Sauvegarder/Pièce/Passer/Choisir/Facultatif/Réinitialiser/Confirmer/Remplacer les données ?/Fichier invalide/Essentiel complété/Vérifiez les champs/Essentiel/Enregistrer l’image/Une section/Plus de détails/Deux styles maximum|Projektbrief/Weiter/Zurück/Drucken/Kundenübersicht/Speichern/Import/Neu/Prüfen/Schließen/Hinzufügen/Löschen/Alle/Zurück/Übernehmen/Rückgängig/Bearbeiten/Teilen/Leerkopie/Meine Antworten/Mehr/Seite/von/Lokal gespeichert/Kopie speichern/Raum/Überspringen/Wählen/Optional/Zurücksetzen/Bestätigen/Daten ersetzen?/Ungültige Datei/Basis vollständig/Markierte Felder prüfen/Basis/Bild speichern/Ein Abschnitt/Mehr Details/Maximal zwei Stile\ntypes نوم رئيسية/غرفة نوم/غرفة أطفال/معيشة/سفرة/مطبخ/حمام/طرقة/بلكونة/مكتب/غسيل/أخرى|Main bedroom/Bedroom/Children’s room/Living room/Dining room/Kitchen/Bathroom/Hall/Balcony/Office/Laundry/Other|Suite/Chambre/Chambre enfants/Séjour/Salle à manger/Cuisine/Salle de bains/Couloir/Balcon/Bureau/Buanderie/Autre|Hauptschlafzimmer/Schlafzimmer/Kinderzimmer/Wohnzimmer/Esszimmer/Küche/Bad/Flur/Balkon/Büro/Waschraum/Sonstiges\ncols الغرفة/م²/المستخدم/المطلوب/تغيير الدواليب/الأولوية/الأرضية/ملاحظات/السقف/الإضاءة/نقاط الكهرباء/عالية/متوسطة/منخفضة/نعم/لا/الإجمالي/للغرف الجافة الفارغة فقط/باركيه/بورسلين/رخام/HDF/SPC/تيرازو/إيبوكسي/موكيت/دش/بانيو/تخزين/مساند/دش بدون عتبة/تهوية|Room/m²/User/Needs/Change closets/Priority/Floor/Notes/Ceiling/Lighting/Outlets/High/Medium/Low/Yes/No/Total/Empty dry rooms only/Parquet/Porcelain/Marble/HDF/SPC/Terrazzo/Epoxy/Carpet/Shower/Tub/Storage/Rails/Level shower/Ventilation|Pièce/m²/Usager/Besoins/Placards à changer/Priorité/Sol/Notes/Plafond/Éclairage/Prises/Haute/Moyenne/Basse/Oui/Non/Total/Pièces sèches non définies/Parquet/Grès/Marbre/HDF/SPC/Terrazzo/Époxy/Moquette/Douche/Bain/Rangement/Barres/Douche de plain-pied/Ventilation|Raum/m²/Nutzer/Bedarf/Schrank ändern/Priorität/Boden/Notizen/Decke/Licht/Steckdosen/Hoch/Mittel/Niedrig/Ja/Nein/Gesamt/Nur leere Trockenräume/Parkett/Fliesen/Marmor/HDF/SPC/Terrazzo/Epoxid/Teppich/Dusche/Wanne/Stauraum/Griffe/Ebene Dusche/Lüftung\ntips عرّفنا بالمكان وموعدك المناسب/خلّي التصميم مريح لكل شخص/حدّد مين هنرجع له قبل أي تعديل/غيّر نوع الغرفة لتحديث التجهيزات والمعاينة/إيه اللي بيفرق معاك كل يوم؟/اختار البنود الأهم حتى لو المبلغ مش نهائي/ابدأ بالصورة اللي نفسك تعيش فيها. ممكن تغيّر رأيك في أي وقت/جرّب لوحة وشوفها مع الستايل اللي اخترته/الصور للإلهام. راجع العينات الفعلية قبل الاعتماد/اختار خامة واحدة لكل مساحة/ركّز على الملمس والقطع اللي هتتعلّق/سيب الأعداد غير المعروفة للمعاينة/اختار التوزيع الأقرب لطريقة استخدامك/التوقيع لتأكيد المتطلبات فقط|Tell us about the site and timing/Make room for everyone/Who signs off changes?/Change room types to update fittings and views/What matters every day?/Prioritise even before a final quote/Start with a place you would love to live in. Change it anytime/See your palette alongside your chosen style/Illustrative images. Check physical samples before approval/Choose one finish per space/Consider texture and mounted items/Leave unknown counts for the survey/Choose the layout that suits your routine/Sign-off confirms the brief only|Précisez le lieu et les délais/Un espace pour chacun/Qui valide les changements ?/Le type de pièce adapte les équipements et les vues/Qu’est-ce qui compte au quotidien ?/Vos priorités avant le devis/Choisissez un lieu qui vous ressemble. Vous pourrez changer/Associez une palette à votre style/Images indicatives. Vérifiez les échantillons réels/Un sol par pièce/Textures et objets à fixer/Laissez les quantités inconnues au technicien/Quel plan convient à vos habitudes ?/La signature confirme uniquement les besoins|Ort und Termine angeben/Platz für alle/Wer genehmigt Änderungen?/Raumtyp bestimmt Ausstattung und Ansicht/Was zählt im Alltag?/Prioritäten vor dem Angebot/Beginnen Sie mit Ihrem Lieblingsbild. Änderungen sind jederzeit möglich/Farben und Stil kombinieren/Beispielbilder. Originalmuster vor Freigabe prüfen/Ein Belag pro Raum/Oberflächen und Befestigungen beachten/Unbekannte Zahlen offen lassen/Welche Form passt zu Ihrem Alltag?/Unterschrift bestätigt nur die Anforderungen\nplan البلان/تحميل صورة/حدّد طرفي مسافة معروفة ثم اكتب طولها بالمتر/المسافة بالمتر/معايرة/كشف الغرف/رسم يدوي/اضغط على الأركان بالترتيب ثم أغلق الحدود/إغلاق الحدود/تحديد/المساحة التقديرية/استبدال جدول الغرف بالحدود المحددة؟/استخدم الغرف المحددة/اختار الغرف وراجع حدودها ونوعها قبل النقل/الصورة غير واضحة. ارسم الحدود يدويًا/غيّر المقياس/المخطط المعتمد/تعديل الحدود/صورة مستقيمة بخطوط داكنة. للـ PDF استخدم لقطة واضحة. المعالجة على جهازك/الأبعاد تقريبية وتحتاج معاينة/اختر نقطتين مختلفتين وطولًا موجبًا/حذف الحدود/إضافة للجدول/تجاهل/حساسية الكشف/اضغط داخل الغرفة لتحديدها/استبدال البلان الحالي؟|Floor plan/Upload image/Tap two ends of a known length and enter metres/Distance in metres/Calibrate/Detect rooms/Draw manually/Tap corners in sequence then close the outline/Close outline/Select/Estimated area/Replace the room schedule with selected outlines?/Use selected rooms/Review outlines and room types before importing/No clear rooms. Trace manually/Change scale/Applied plan/Edit outline/Straight dark lines on white. For PDF use a clear screenshot. Processed on device/Approximate dimensions. Verify on site/Choose distinct points and a positive length/Delete outlines/Append to schedule/Ignore/Detection sensitivity/Tap inside a room to select it/Replace current plan?|Plan/Importer une image/Touchez les deux extrémités d’une longueur connue puis indiquez les mètres/Distance en mètres/Étalonner/Détecter les pièces/Tracer manuellement/Touchez les angles dans l’ordre puis fermez le contour/Fermer le contour/Sélection/Surface estimée/Remplacer le tableau par la sélection ?/Utiliser la sélection/Vérifiez contours et types avant import/Aucune pièce nette. Tracez les contours/Modifier l’échelle/Plan appliqué/Modifier le contour/Traits sombres sur fond blanc. Pour un PDF utilisez une capture nette. Traitement local/Dimensions indicatives à vérifier sur place/Deux points distincts et une longueur positive/Effacer les contours/Ajouter au tableau/Ignorer/Sensibilité/Touchez une pièce pour la sélectionner/Remplacer le plan ?|Grundriss/Bild laden/Zwei Endpunkte einer bekannten Strecke antippen und Meter eingeben/Länge in Metern/Kalibrieren/Räume erkennen/Manuell zeichnen/Ecken nacheinander antippen und Umriss schließen/Umriss schließen/Auswählen/Geschätzte Fläche/Raumliste durch Auswahl ersetzen?/Auswahl übernehmen/Konturen und Raumarten vor Import prüfen/Keine klaren Räume. Manuell zeichnen/Maßstab ändern/Übernommener Plan/Kontur ändern/Dunkle Linien auf Weiß. Bei PDF einen klaren Screenshot nutzen. Lokale Verarbeitung/Maße vor Ort prüfen/Zwei verschiedene Punkte und positive Länge wählen/Konturen löschen/An Liste anhängen/Ignorieren/Empfindlichkeit/Raum antippen zum Auswählen/Grundriss ersetzen?\nview لوحة اختياراتك/معاينة 3D/الوحدة/من أعلى/اسحب لتدوير المشهد/صورة إلهام مستقلة عن أبعاد البلان/أثاث ومواقع فتحات توضيحية. الغرف غير المرسومة بتوزيع افتراضي/اقتراح ألوان/استخدم الاقتراح/الغرف المرتبطة بالبلان/صور توضيحية مولّدة/المعاينة للمكتب/راجع المقاسات والمناسيب والفتحات/راجع العزل والصرف والتهوية/طابق مقاسات الأجهزة والتغذية ومسار الشفاط/راجع أحمال الحوائط والتدعيم/نسّق الأثاث والإضاءة ونقاط الكهرباء/راجع عرض الممرات وسهولة الوصول/شارك الملف بنفسك بعد مراجعة بياناتك. لا يتم الإرسال تلقائيًا/تخصيص الصور/تحميل القالب/مافيش مطبخ في جدول الغرف/ابدأ من الصور أو انتقل لبيانات المشروع/تفاصيل الغرفة/رجوع للصورة الأصلية|Your moodboard/3D preview/Unit/Top view/Drag to orbit/Inspiration independent of plan dimensions/Illustrative furniture and openings. Untraced rooms use a sample layout/Suggested palette/Use suggestion/Rooms linked to plan/AI reference images/Site checklist/Verify dimensions, levels and openings/Check waterproofing, drainage and ventilation/Confirm appliance dimensions, utilities and extraction/Verify wall loads and supports/Coordinate furniture, lighting and sockets/Check routes and accessibility/Review before sharing. No automatic submission/Customise photos/Download template/No kitchen in room schedule/Start with photos or go to project details/Room details/Restore original|Votre sélection/Aperçu 3D/Ensemble/Vue de dessus/Glissez pour pivoter/Inspiration indépendante des dimensions/Mobilier et ouvertures indicatifs. Disposition fictive sans tracé/Palette suggérée/Appliquer/Pièces liées au plan/Images générées par IA/Visite technique/Vérifier dimensions, niveaux et ouvertures/Vérifier étanchéité, évacuation et ventilation/Vérifier appareils, raccordements et hotte/Vérifier charges et renforts/Coordonner meubles, éclairage et prises/Vérifier circulation et accès/Vérifiez avant partage. Aucun envoi automatique/Personnaliser les photos/Télécharger le modèle/Aucune cuisine dans la liste/Commencez par les photos ou passez au projet/Détails de la pièce/Restaurer l’original|Ihre Auswahl/3D-Vorschau/Gesamt/Draufsicht/Ziehen zum Drehen/Inspiration unabhängig von den Planmaßen/Möbel und Öffnungen beispielhaft. Ohne Umriss gilt ein Musterlayout/Farbvorschlag/Übernehmen/Räume im Plan/KI-Beispielbilder/Vor-Ort-Prüfung/Maße, Höhen und Öffnungen prüfen/Abdichtung, Abfluss und Lüftung prüfen/Geräte, Anschlüsse und Abluft prüfen/Wandlasten und Verstärkung prüfen/Möbel, Licht und Steckdosen abstimmen/Wege und Zugänglichkeit prüfen/Vor dem Teilen prüfen. Kein automatischer Versand/Bilder ändern/Vorlage laden/Keine Küche in der Liste/Mit Bildern oder Projektdaten starten/Raumdetails/Original wiederherstellen\nextras سد فتحات الأبواب تجريبيًا/اسحب الأركان لتعديلها/مثال مفروش تفاعلي/اضغط على النقاط لاكتشاف الغرف/غرفتي/أقرب اختيار لذوقك/للرجوع للبلان بعد الإغلاق احتفظ بالصورة. النسخة المحفوظة تشمل الحدود المعتمدة فقط./للملفات القديمة سيتم نقل الحقول المتطابقة فقط. راجع باقي الإجابات./اضغط على النقاط في المثال أو اختار غرفة من القائمة|Bridge door gaps experimentally/Drag corners to adjust/Furnished example/Tap the dots to explore/My room/Your closest match/Keep the source image to edit later. Only applied outlines are saved./Older file. Only matching fields will transfer. Review the remaining answers./Tap a dot or choose a room from the list|Fermer les ouvertures à titre indicatif/Déplacez les sommets/Exemple meublé/Touchez les points pour explorer/Ma pièce/Votre choix/Conservez l’image pour modifier le plan. Seuls les contours appliqués sont sauvegardés./Ancien fichier. Seuls les champs compatibles seront repris. Vérifiez les autres réponses./Touchez un point ou choisissez une pièce|Türlücken versuchsweise schließen/Ecken zum Anpassen ziehen/Möbliertes Beispiel/Punkte antippen zum Erkunden/Mein Raum/Ihre Auswahl/Originalbild zum Bearbeiten behalten. Nur übernommene Konturen werden gespeichert./Alte Datei. Nur passende Felder werden übernommen. Restliche Antworten prüfen./Punkt antippen oder Raum wählen\n\n@1 بيانات المشروع|Project details|Le projet|Projektdaten\nclient* اسم العميل|Client name|Nom du client|Name\nphone* الموبايل|Phone|Téléphone|Telefon\nemail البريد الإلكتروني|Email|E-mail|E-Mail\naddress عنوان الوحدة|Address|Adresse|Adresse\nunit* نوع الوحدة/شقة/دوبلكس/بنتهاوس/فيلا/مكتب/أخرى|Property/Apartment/Duplex/Penthouse/Villa/Office/Other|Bien/Appartement/Duplex/Penthouse/Villa/Bureau/Autre|Objekt/Wohnung/Maisonette/Penthouse/Villa/Büro/Sonstiges\nsize المساحة التقريبية م²/أقل من 100/100–149/150–250/أكثر من 250|Approx. area m²/Under 100/100–149/150–250/Over 250|Surface m²/Moins de 100/100–149/150–250/Plus de 250|Fläche m²/Unter 100/100–149/150–250/Über 250\ncondition الحالة/طوب/نصف تشطيب/جاهزة للتأثيث/مفروشة|Condition/Shell/Part finished/Ready to furnish/Furnished|État/Brut/Partiel/À meubler/Meublé|Zustand/Rohbau/Teilausbau/Bezugsfertig/Möbliert\nvisit:date المعاينة|Site visit|Visite|Besichtigung\ndeadline:date التسليم المطلوب|Target handover|Livraison souhaitée|Wunschtermin\nreason سبب الموعد|Reason for date|Motif de la date|Grund für den Termin\narrival الدور والمصعد ودخول الأثاث|Level, lift and access|Étage, ascenseur et accès|Etage, Aufzug und Zugang\nsource? عرفت عنّا منين؟/تيك توك/إنستجرام/يوتيوب/صديق/جوجل/أخرى|Found us via/TikTok/Instagram/YouTube/Friend/Google/Other|Découverte/TikTok/Instagram/YouTube/Ami/Google/Autre|Gefunden über/TikTok/Instagram/YouTube/Freunde/Google/Sonstiges\n@2 مين هيستخدم المكان؟|Who uses the space?|Qui utilise les lieux ?|Wer nutzt die Räume?\nadults الكبار/1/2/3/4+|Adults/1/2/3/4+|Adultes/1/2/3/4+|Erwachsene/1/2/3/4+\nchildren الأطفال/0/1/2/3/4+|Children/0/1/2/3/4+|Enfants/0/1/2/3/4+|Kinder/0/1/2/3/4+\nages+ الأعمار/أقل من 3/3–5/6–12/13+|Ages/Under 3/3–5/6–12/13+|Âges/Moins de 3/3–5/6–12/13+|Alter/Unter 3/3–5/6–12/13+\nelders كبار السن/لا يوجد/والدين/أجداد/الاتنين|Older adults/None/Parents/Grandparents/Both|Aînés/Aucun/Parents/Grands-parents/Les deux|Senioren/Keine/Eltern/Großeltern/Beide\nteamSize:number عدد الموظفين والزوار وقت الذروة|Peak occupancy|Effectif maximal|Maximale Belegung\naccess+ تسهيلات الحركة/كرسي متحرك/مصعد/بدون عتبات/مساند/لا يوجد|Access/Wheelchair/Lift/Step-free/Grab rails/None|Accès/Fauteuil roulant/Ascenseur/Sans marche/Barres d’appui/Aucun|Zugang/Rollstuhl/Aufzug/Stufenlos/Haltegriffe/Keine\npets+ الحيوانات/قطة/كلب/أخرى/لا يوجد|Pets/Cat/Dog/Other/None|Animaux/Chat/Chien/Autre/Aucun|Haustiere/Katze/Hund/Sonstige/Keine\ncare:3 أي حساسية أو احتياجات نراعيها في التصميم؟|Allergies or design needs|Allergies ou besoins spécifiques|Allergien oder besondere Anforderungen\nchanges? تغييرات متوقعة|Future changes|Évolutions prévues|Künftige Änderungen\n@3 مين بياخد القرار؟|Decisions|Décisions|Entscheidungen\ndecision صاحب القرار/أنا/شريكي/مع بعض/شخص آخر|Decision maker/Me/Partner/Together/Other|Décision/Moi/Partenaire/Ensemble/Autre|Entscheidung/Ich/Partner/Gemeinsam/Andere\ncontact نتواصل إزاي؟/واتساب/مكالمة/إيميل/اجتماع|Preferred contact/WhatsApp/Call/Email/Meeting|Contact/WhatsApp/Appel/E-mail/Réunion|Kontakt/WhatsApp/Anruf/E-Mail/Treffen\napproval مين بيعتمد التصميم؟|Design sign-off|Validation du projet|Designfreigabe\npayBy مسؤول الدفع|Payment by|Payeur|Zahlung durch\nconsult مين نستشيره كمان؟|Also consult|Autres avis|Weitere Beteiligte\napprovalPath طريقة اعتماد التعديلات|Change approval method|Validation des modifications|Freigabe von Änderungen\nlandlord+ موافقات مطلوبة/المالك/الإدارة/جهة أخرى/لا يوجد|Permissions/Owner/Management/Authority/None|Accords/Propriétaire/Gestion/Autorité/Aucun|Zustimmung/Eigentümer/Verwaltung/Behörde/Keine\ndecisionNote:4 ملاحظات|Notes|Notes|Notizen\n@4 الغرف والاحتياجات|Room schedule|Programme des pièces|Raumprogramm\nroomNote:2 دمج أو فصل مساحات|Rooms to connect or divide|Espaces à réunir ou séparer|Räume verbinden oder teilen\nlaundry الغسيل/غرفة مستقلة/المطبخ/الحمام/البلكونة|Laundry/Separate/Kitchen/Bathroom/Balcony|Buanderie/Séparée/Cuisine/Salle de bains/Balcon|Wäsche/Separat/Küche/Bad/Balkon\n@5 يومك المثالي|Your ideal day|Votre journée idéale|Ihr idealer Tag\ncook الطبخ/يومي/أحيانًا/قليل|Cooking/Daily/Sometimes/Rarely|Cuisine/Chaque jour/Parfois/Rarement|Kochen/Täglich/Manchmal/Selten\nhosting الضيوف/كتير/مناسبات/نادرًا|Hosting/Often/Occasions/Rarely|Invités/Souvent/Occasions/Rarement|Besuch/Oft/Anlässe/Selten\nguests:number عدد الضيوف|Guest count|Nombre d’invités|Gästezahl\nfavorite أكتر مكان بتقعد فيه؟|Favourite room|Pièce préférée|Lieblingsraum\nwork الشغل/بدون مكتب/غرفة مستقلة/ركن في الصالة|Work/No desk/Separate room/Living area|Travail/Sans bureau/Pièce dédiée/Séjour|Arbeit/Kein Tisch/Eigener Raum/Wohnbereich\nstorage التخزين/قليل/متوسط/كتير|Storage/Low/Medium/High|Rangement/Peu/Moyen/Beaucoup|Stauraum/Wenig/Mittel/Viel\nbulky قطع كبيرة محتاجة تخزين|Large items|Objets encombrants|Sperrige Dinge\nroutine وقت النشاط/صبح/ليل/الاتنين|Active/Morning/Night/Both|Activité/Matin/Soir/Les deux|Aktiv/Morgens/Abends/Beides\ncomfort+ إيه اللي نحسّنه؟/خصوصية/ضوضاء/تهوية/روائح/ضوء النهار/حرارة|Improve/Privacy/Noise/Airflow/Odours/Daylight/Heat|Améliorer/Intimité/Bruit/Aération/Odeurs/Lumière/Chaleur|Verbessern/Privatsphäre/Lärm/Lüftung/Gerüche/Tageslicht/Hitze\navoid:3 إيه اللي مش عايز تكرره في المكان الجديد؟|What should we avoid?|Que faut-il éviter ?|Was möchten Sie vermeiden?\n@6 الميزانية والأولويات|Scope and budget|Budget et priorités|Umfang und Budget\nscope+* المطلوب/تصميم/تصميم وتنفيذ/تنفيذ تصميم جاهز/أثاث وأجهزة|Scope/Design/Design and build/Build from plans/Furnishing|Mission/Conception/Projet complet/Exécution sur plans/Ameublement|Leistung/Planung/Planung und Bau/Ausführung/Möblierung\nbudget الميزانية بألف جنيه مصري/أقل من 100/100–149/150–250/أكثر من 250/لسه هنحدد/عملة أخرى|Budget in EGP thousands/Under 100/100–149/150–250/Over 250/Undecided/Other currency|Milliers de livres égyptiennes/Moins de 100/100–149/150–250/Plus de 250/À définir/Autre devise|Budget in Tsd. EGP/Unter 100/100–149/150–250/Über 250/Offen/Andere Währung\namount المبلغ والعملة|Amount and currency|Montant et devise|Betrag und Währung\nreserve احتياطي التغييرات|Contingency|Réserve|Reserve\npriority+ أولوية الصرف/المطبخ/الحمام/الصالة/النوم/الديكور|Priorities/Kitchen/Bathroom/Living/Bedroom/Decor|Priorités/Cuisine/Bain/Séjour/Chambre/Décor|Prioritäten/Küche/Bad/Wohnen/Schlafen/Dekor\nincluded+ مشمول في المبلغ/تصميم/تشطيب/أثاث/أجهزة/نقل وتركيب/ضرائب|Included/Design/Finishes/Furniture/Appliances/Delivery and fitting/Tax|Inclus/Conception/Finitions/Meubles/Appareils/Livraison et pose/Taxes|Enthalten/Planung/Ausbau/Möbel/Geräte/Lieferung und Montage/Steuern\npayment الدفع/دفعة واحدة/مراحل|Payment/Once/Stages|Paiement/Unique/Échelonné|Zahlung/Einmal/Raten\nstages:number عدد المراحل|Stages|Étapes|Ratenzahl\nexclude:3 إيه اللي ممكن يتأجل؟|What can wait?|Que peut-on reporter ?|Was kann warten?\n@7 اختار صورة أو اتنين|Pick one or two looks|Un ou deux styles|Ein oder zwei Stile\nstyle+* الطابع/مودرن دافي/مودرن فاتح/مودرن فخم/مودرن ريفي/مينيمال/جاباندي/كلاسيك كريمي/كلاسيك دافي/ترابي ونحاسي/أبيض وأسود/معاصر/صناعي/وابي سابي/إسكندنافي/متوسطي/آرت ديكو/منتصف القرن/عربي معاصر|Style/Warm modern/Light modern/Luxe modern/Rustic modern/Minimal/Japandi/Cream classic/Warm classic/Earth & copper/Monochrome/Contemporary/Industrial/Wabi-sabi/Scandinavian/Mediterranean/Art Deco/Mid-century/Arabesque|Style/Moderne chaud/Moderne clair/Luxe moderne/Rustique chic/Minimaliste/Japandi/Classique crème/Classique chaud/Terre et cuivre/Noir et blanc/Contemporain/Industriel/Wabi-sabi/Scandinave/Méditerranéen/Art déco/Années 50/Arabesque|Stil/Warm modern/Hell modern/Luxuriös/Landhaus/Minimalistisch/Japandi/Klassisch hell/Klassisch warm/Erde und Kupfer/Schwarzweiß/Zeitgenössisch/Industriell/Wabi-Sabi/Skandinavisch/Mediterran/Art déco/Mid-Century/Arabesk\nstyleNote أكتر تفصيلة عجبتك|Favourite detail|Détail préféré|Lieblingsdetail\ninspiration رابط إلهام اختياري|Inspiration link|Lien d’inspiration|Inspirationslink\n@8 ألوانك|Your colours|Vos couleurs|Ihre Farben\npalette* لوحة الألوان/رمل وكتان/بستان زيتون/طين محروق/نسيم البحر/حجر وضباب/قهوة وحليب/ورد مجفف/حبر وعاج/غابة عميقة/ليل وذهب/شمس الصبح/موف رمادي|Palette/Sand & linen/Olive grove/Terracotta/Sea breeze/Mist & stone/Latte/Dried rose/Ink & ivory/Forest/Night & gold/Sunrise/Mauve|Palette/Sable et lin/Oliviers/Terre cuite/Brise marine/Pierre et brume/Latte/Rose séchée/Encre et ivoire/Forêt/Nuit et or/Aurore/Mauve|Palette/Sand und Leinen/Olivenhain/Terrakotta/Meeresbrise/Stein und Nebel/Milchkaffee/Altrosa/Tinte und Elfenbein/Wald/Nacht und Gold/Morgensonne/Mauve\ntone الدرجة/فاتح/متوسط/غامق|Tone/Light/Medium/Dark|Tonalité/Claire/Moyenne/Foncée|Ton/Hell/Mittel/Dunkel\nunify التوزيع/موحّد/لكل غرفة|Scheme/Unified/By room|Harmonie/Unifiée/Par pièce|Konzept/Einheitlich/Je Raum\nsunlight ضوء النهار/ضعيف/متوازن/مباشر|Daylight/Low/Balanced/Direct|Lumière naturelle/Faible/Équilibrée/Directe|Tageslicht/Wenig/Ausgewogen/Direkt\nforbidden:2 ألوان أو خامات ممنوعة|Colours or materials to avoid|Couleurs ou matières à éviter|Unerwünschte Farben und Materialien\n@9 الخامات|Materials|Matériaux|Materialien\nmaterials+ خامات/HDF/SPC/باركيه/بورسلين/رخام/تيرازو/ميكروسمنت|Materials/HDF/SPC/Parquet/Porcelain/Marble/Terrazzo/Microcement|Matériaux/HDF/SPC/Parquet/Grès cérame/Marbre/Terrazzo/Béton ciré|Materialien/HDF/SPC/Parkett/Feinsteinzeug/Marmor/Terrazzo/Mikrozement\nwood الخشب/فاتح/متوسط/غامق|Wood/Light/Medium/Dark|Bois/Clair/Moyen/Foncé|Holz/Hell/Mittel/Dunkel\nfinish اللمعة/مطفي/نصف لامع/لامع|Sheen/Matte/Satin/Gloss|Aspect/Mat/Satiné/Brillant|Glanz/Matt/Seidenmatt/Glänzend\nshutters واجهات الدواليب/MDF/HDF/خشب طبيعي/ألومنيوم|Cabinet fronts/MDF/HDF/Solid wood/Aluminium|Façades/MDF/HDF/Bois massif/Aluminium|Fronten/MDF/HDF/Massivholz/Aluminium\nperformance+ الأولوية/تنظيف سهل/مقاومة خدوش/رطوبة/انبعاثات منخفضة/سهولة إصلاح|Priorities/Easy cleaning/Scratch resistance/Moisture resistance/Low emissions/Repairable|Priorités/Entretien/Rayures/Humidité/Faibles émissions/Réparation|Prioritäten/Pflege/Kratzfestigkeit/Feuchteschutz/Emissionsarm/Reparatur\nmatNote:2 أماكن الخامات والعينات|Samples and locations|Échantillons et emplacements|Muster und Einsatzorte\n@10 أرضية كل غرفة|Floor finishes|Sols par pièce|Bodenbeläge\nexistingFloor الأرضية الحالية/تبقى/تغيير كامل/جزئي/بعد المعاينة|Existing floor/Keep/Replace/Partial/After survey|Sol actuel/Garder/Remplacer/Partiel/Après visite|Bestand/Behalten/Ersetzen/Teilweise/Nach Prüfung\nfloorConcerns+ مشاكل حالية/مناسيب/انزلاق/رطوبة/بلاط مفكوك/لا يوجد|Issues/Level changes/Slippery/Damp/Loose tiles/None|Problèmes/Niveaux/Glissance/Humidité/Carreaux décollés/Aucun|Probleme/Höhen/Glätte/Feuchte/Lose Fliesen/Keine\ntransition:2 الفواصل والوزرات|Transitions and skirting|Seuils et plinthes|Übergänge und Sockel\n@11 تشطيبات الحوائط|Wall finishes|Finitions murales|Wandgestaltung\nwall+ الحوائط/دهان/ورق حائط/بانوهات/شرائح خشب/تجليد خشب/بديل رخام/حجر/ميكروسمنت|Walls/Paint/Wallpaper/Mouldings/Timber slats/Veneer/Marble effect/Stone/Microcement|Murs/Peinture/Papier peint/Moulures/Tasseaux/Placage/Effet marbre/Pierre/Béton ciré|Wände/Farbe/Tapete/Leisten/Holzlamellen/Furnier/Marmoroptik/Stein/Mikrozement\npaint الدهان/مطفي/نصف لامع/لامع|Paint/Matte/Satin/Gloss|Peinture/Mat/Satiné/Brillant|Anstrich/Matt/Seidenmatt/Glänzend\nwallTone اللون/فاتح/متوسط/غامق/موحّد|Tone/Light/Medium/Dark/Unified|Ton/Clair/Moyen/Foncé/Uni|Farbe/Hell/Mittel/Dunkel/Einheitlich\nmounted+ أحمال الحوائط/شاشة/مكتبة/وحدات معلّقة/مراية/سخان/تكييف|Wall loads/TV/Shelves/Cabinets/Mirror/Heater/AC|Charges/TV/Étagères/Meubles/Miroir/Chauffe-eau/Climatisation|Wandlasten/TV/Regale/Schränke/Spiegel/Boiler/Klimaanlage\nwallNote:3 أماكن التشطيب وأي شروخ أو تسريب|Locations, cracks or leaks|Emplacements, fissures ou fuites|Bereiche, Risse oder Lecks\n@12 السقف والإضاءة والكهرباء|Ceiling, light and power|Plafond, lumière et électricité|Decke, Licht und Strom\ntemperature حرارة اللون/دافي 3000K/محايد 4000K/بارد 6000K|Light/Warm 3000K/Neutral 4000K/Cool 6000K|Lumière/Chaud 3000K/Neutre 4000K/Froid 6000K|Licht/Warm 3000K/Neutral 4000K/Kalt 6000K\nroof السقف/جبس عادي/مخفي/بدون جبس/حسب الغرفة|Ceiling/Board/Cove/Exposed/By room|Plafond/Plâtre/Gorge/Brut/Par pièce|Decke/Gips/Indirekt/Offen/Je Raum\nextra+ تجهيزات/مفاتيح/ديمر/USB/لا يوجد|Controls/Switches/Dimmer/USB/None|Commandes/Interrupteurs/Variateur/USB/Aucun|Steuerung/Schalter/Dimmer/USB/Keine\nlightingUse+ إضاءة خاصة/قراءة/طبخ/مرايات/شاشات/مسار ليلي|Task light/Reading/Cooking/Mirrors/Screens/Night path|Éclairage/Lecture/Cuisine/Miroirs/Écrans/Nuit|Lichtzonen/Lesen/Kochen/Spiegel/Bildschirm/Nacht\nsystems+ أنظمة/سبليت/تكييف مخفي/شبكة/كاميرات/بيت ذكي/سخان|Systems/Split AC/Ducted AC/Data/CCTV/Smart home/Heater|Systèmes/Split/Gainable/Réseau/Caméras/Domotique/Chauffe-eau|Technik/Split-Klima/Kanalklima/Netzwerk/Kameras/Smart Home/Boiler\n@13 المطبخ|Kitchen|Cuisine|Küche\nlayout التوزيع/خط واحد/حرف L/حرف U/جزيرة/جزيرة وسفرة/مفتوح|Layout/One wall/L shape/U shape/Island/Island & dining/Open plan|Plan/Linéaire/En L/En U/Îlot/Îlot et table/Ouvert|Form/Zeile/L-Form/U-Form/Insel/Insel mit Tisch/Offen\ndoors+ الأبواب/مفصلية/سحب/رفع/بدون مقابض|Doors/Hinged/Sliding/Lift/Handleless|Portes/Battantes/Coulissantes/Relevables/Sans poignées|Türen/Drehen/Schieben/Heben/Grifflos\ndoorMaterial خامة الدرف|Front material|Façades|Frontmaterial\ncounter سطح العمل|Worktop|Plan de travail|Arbeitsplatte\ndevices+ الأجهزة/فرن/ميكروويف/غسالة أطباق/فلتر/شفاط/ثلاجة/بوتاجاز/مسطح/فريزر|Appliances/Oven/Microwave/Dishwasher/Filter/Hood/Fridge/Range/Hob/Freezer|Appareils/Four/Micro-ondes/Lave-vaisselle/Filtre/Hotte/Frigo/Cuisinière/Plaque/Congélateur|Geräte/Ofen/Mikrowelle/Spüler/Filter/Abzug/Kühlschrank/Herd/Kochfeld/Gefrierschrank\nenergy الطبخ/غاز/كهرباء/الاتنين|Cooking/Gas/Electric/Both|Cuisson/Gaz/Électrique/Mixte|Kochen/Gas/Strom/Beides\nextract مخرج الشفاط/موجود/غير موجود/معاينة|Exhaust route/Yes/No/Check on site|Évacuation/Oui/Non/À vérifier|Abluft/Ja/Nein/Prüfen\nkNote:2 موديلات ومقاسات الأجهزة|Models and sizes|Modèles et dimensions|Modelle und Maße\n@14 القيود والتوقيع|Constraints and sign-off|Contraintes et signatures|Vorgaben und Unterschrift\nkeep+ هنحتفظ بإيه؟/كنبة/سفرة/أجهزة/سجاد/ديكورات/لا يوجد|Retain/Sofa/Dining set/Appliances/Rugs/Decor/None|Garder/Canapé/Table/Appareils/Tapis/Décor/Aucun|Behalten/Sofa/Essgruppe/Geräte/Teppiche/Deko/Nichts\nlimits+ قيود/مساحة/تكييف/سباكة/كهرباء/جيران/إشراف هندسي/لا يوجد|Constraints/Space/AC/Plumbing/Power/Neighbours/Supervision/None|Contraintes/Espace/Climatisation/Plomberie/Électricité/Voisins/Suivi/Aucune|Vorgaben/Platz/Klima/Sanitär/Strom/Nachbarn/Bauleitung/Keine\nfiles+ مرفقات منفصلة/بلان/صور/فيديو/قائمة أجهزة/لا يوجد|Separate files/Plan/Photos/Video/Appliances/None|Pièces jointes/Plan/Photos/Vidéo/Appareils/Aucune|Anlagen/Plan/Fotos/Video/Geräteliste/Keine\nworkRules مواعيد العمل والموافقات|Hours and permits|Horaires et accords|Zeiten und Genehmigungen\nretained مقاسات القطع الباقية|Retained item sizes|Dimensions à conserver|Bestandsmaße\nnotes:8 ملاحظات إضافية|Additional notes|Autres notes|Weitere Notizen\nprepare:2 المطلوب تجهيزه قبل التسليم|Before handover|Avant livraison|Vor Übergabe\nsignClient توقيع العميل|Client signature|Signature client|Unterschrift Kunde\nsignOffice توقيع المكتب|Studio signature|Signature studio|Unterschrift Büro\nsignDate:date التاريخ|Date|Date|Datum\nfollowup:date المتابعة|Follow-up|Suivi|Folgetermin\n";
 const $=id=>document.getElementById(id),all=(s,e=document)=>Array.from(e.querySelectorAll(s)),safe=x=>String(x??'').replace(/[<>"'&]/g,c=>'&#'+c.charCodeAt(0)+';'),digits=n=>Number(n).toLocaleString(lang,{maximumFractionDigits:2,useGrouping:false});
-const langs=['ar','en','fr','de'],key='DS.studio.3:'+location.pathname,author='Eng.Hassan lasheen',brand='<div class="brand"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 39V5h12a17 17 0 0 1 0 34H5Zm7 0V12h5a10 10 0 0 1 0 20h-5"/><path stroke="#FF8F3A" d="M40 5H23q-10 0-10 9t10 9h7q9 0 9 8t-9 8H20"/></svg>Design Scape</div>',pal=[["#f4ebd9", "#d9c4a3", "#a77e58", "#624b38"], ["#f2ecdf", "#bcc0a1", "#626e47", "#a5744d"], ["#f5e7db", "#dbb392", "#b66444", "#623e34"], ["#eff2ed", "#c1d4d5", "#597f8d", "#263f50"], ["#f2f1ed", "#d6d5cd", "#93968d", "#494e4a"], ["#f6ecde", "#d5bda2", "#895d45", "#432f27"], ["#fff4ef", "#e7c4b8", "#a66e68", "#634949"], ["#fcf9f1", "#d3cfc3", "#666761", "#232421"], ["#e6e2ce", "#a8ac92", "#284c40", "#b88452"], ["#f3ead9", "#c3aa78", "#233348", "#141e30"], ["#fff1d8", "#f4cb98", "#ce8b38", "#8b5033"], ["#f6f1ed", "#d4cbd3", "#94849a", "#514859"]],images=JSON.parse($('assets').textContent),baseImages={...images},source='<!doctype html>'+document.documentElement.outerHTML;
+const langs=['ar','en','fr','de'],key='DS.studio.3:'+location.pathname,author='Eng.Hassan lasheen',brand='<div class="brand"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 39V5h12a17 17 0 0 1 0 34H5Zm7 0V12h5a10 10 0 0 1 0 20h-5"/><path stroke="#FF8F3A" d="M40 5H23q-10 0-10 9t10 9h7q9 0 9 8t-9 8H20"/></svg>Design Scape</div>',pal=[["#f4ebd9", "#d9c4a3", "#a77e58", "#624b38"], ["#f2ecdf", "#bcc0a1", "#626e47", "#a5744d"], ["#f5e7db", "#dbb392", "#b66444", "#623e34"], ["#eff2ed", "#c1d4d5", "#597f8d", "#263f50"], ["#f2f1ed", "#d6d5cd", "#93968d", "#494e4a"], ["#f6ecde", "#d5bda2", "#895d45", "#432f27"], ["#fff4ef", "#e7c4b8", "#a66e68", "#634949"], ["#fcf9f1", "#d3cfc3", "#666761", "#232421"], ["#e6e2ce", "#a8ac92", "#284c40", "#b88452"], ["#f3ead9", "#c3aa78", "#233348", "#141e30"], ["#fff1d8", "#f4cb98", "#ce8b38", "#8b5033"], ["#f6f1ed", "#d4cbd3", "#94849a", "#514859"]],images=JSON.parse($('assets').textContent),baseImages={...images},source=document.querySelector('meta[name=ds-site]')?'':'<!doctype html>'+document.documentElement.outerHTML;
 let lang='ar',data,step=7,whole=false,timer,activeRoom=0,angle=-.54,tilt=.77,zoom=1,printing=false,fast=false,photoKey='',pageList=[],D={},heads={},L,ui,T,C,P,V,openMore=false;
 function room(type,id){return {type,id,name:'',area:'',bath:[]}}
 function empty(blank=false){
  let num=1;try{num=Number(localStorage.getItem(key+'.seq')||0)+1;if(!blank)localStorage.setItem(key+'.seq',num)}catch{}
- return {v:3,number:'DS-R-'+new Date().getFullYear()+'-'+String(num).padStart(4,'0'),answers:{},rooms:[0,1,2,3,4,5,6,6,7,8].map((t,i)=>room(t,i+1)),next:11}
+ return {v:3,number:'DS-R-'+new Date().getFullYear()+'-'+String(num).padStart(4,'0'),answers:{},rooms:(blank?[0,1,2,3,4,5,6,6,7,8]:[11]).map((t,i)=>room(t,i+1)),next:11}
 }
 function valid(s){return s?.v===3&&/^DS-R-\d{4}-\d+$/.test(s.number)&&Number.isSafeInteger(s.next)&&s.answers&&typeof s.answers==='object'&&Array.isArray(s.rooms)&&s.rooms.length&&s.rooms.length<=80&&s.rooms.every(r=>typeof r.name==='string'&&(!r.area||Number.isFinite(Number(r.area)))&&Number.isSafeInteger(r.id)&&r.id>0&&r.id<s.next&&Number.isInteger(r.type)&&r.type>=0&&r.type<12&&Array.isArray(r.bath)&&(!r.poly||Array.isArray(r.poly)&&r.poly.length>=3&&r.poly.length<=1000&&r.poly.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<1e5))))}
 try{lang=localStorage.getItem('ds.language')||'ar';data=JSON.parse(localStorage.getItem(key))}catch{}
@@ -424,6 +435,7 @@ function relevant(k,blank=false){
  if(k==='stages')return answer('payment')===1;
  if(k==='guests')return has('hosting')&&answer('hosting')!==2;
  if(k==='retained')return has('keep')&&!answer('keep').includes(5);
+ if(office()&&['hosting','guests','work'].includes(k))return false;
  if(k==='cook'||D[k].page===13)return kitchen();
  return true
 }
@@ -448,7 +460,7 @@ function options(items,selected='',base=0){return items.map((x,i)=>`<option valu
 const rkeys={4:['name','area','user','needs','closet','rank'],10:['name','floor','floorNote'],12:['name','ceiling','lighting','points','powerNote']},labels={4:[0,1,2,3,4,5],10:[0,6,7],12:[0,8,9,10,7]};
 function roomTable(p){
  let titles=labels[p].map(i=>C[i]);
- let top=p===4?`<div class="status"><b id="total"></b><button onclick="addRoom()">＋ ${ui[10]}</button><button class="primary" onclick="openPlan()">${P[0]} ↗</button></div>`:p===10&&!printing?`<div class="bulk"><select id="batch" name="batch" aria-label="${C[6]}">${options(C.slice(18,26))}</select><button onclick="applyFloor()">${ui[14]} · ${C[17]}</button></div>`:p===13&&!printing?`<div class="status"><button class="soft" onclick="kitchenAdvisor()">✦ ${lang==='ar'?'مساعد المطبخ':lang==='fr'?'Conseiller cuisine':lang==='de'?'Küchenberater':'Kitchen advisor'}</button></div>`:'';
+ let top=p===4?`<div class="status"><b id="total"></b><button onclick="addRoom()">＋ ${ui[10]}</button><button class="primary" onclick="openPlan()">${P[0]} ↗</button></div>`:p===10&&!printing?`<div class="bulk"><select id="batch" name="batch" aria-label="${C[6]}">${options(C.slice(18,26))}</select><button onclick="applyFloor()">${ui[14]} · ${C[17]}</button></div>`:'';
  if(p===10&&printing)titles=[C[0],...C.slice(18,26),C[7]];
  return top+`<div class="matrix m${p}"><div class="row head">${titles.map(t=>'<b>'+t+'</b>').join('')}</div>`+data.rooms.map(r=>{
  let cells=rkeys[p].map((k,j)=>{
@@ -465,7 +477,7 @@ function roomTable(p){
  return `<div class="row"><button class="roomToggle" onclick="this.parentElement.classList.toggle('unfold')" data-toggle="${r.id}">＋ ${safe(nameOf(r))}</button>${cells}</div>`
  }).join('')+'</div>'+(p===4?data.rooms.filter(r=>r.type===6).map(r=>`<div class="bath group"><b>${safe(nameOf(r))}</b>${C.slice(26).map((x,i)=>`<label class="chip"><input type="checkbox" id="bath${r.id}_${i}" name="bath${r.id}" data-r="${r.id}" data-k="bath" value="${i}" ${r.bath.includes(i)?'checked':''}>${x}</label>`).join('')}</div>`).join(''):'')
 }
-function kitchenAdvisor(){
+function oldKitchenAdvisor(){
  const a=[];
  if(!has('layout'))a.push('اختار توزيع المطبخ بعد تحديد مكان الحوض والثلاجة والطبخ.');
  if(!has('devices'))a.push('جهّز قائمة الأجهزة وموديلاتها أو مقاساتها قبل اعتماد الوحدات.');
@@ -487,11 +499,11 @@ function board(){
  return `<div class="board">${(has('style')?answer('style'):[0]).map(n=>photo('style'+n,D.style.opts[n])).join('')}<div><b>${V[0]}</b> <button class="screen" onclick="saveBoard()">↓ ${ui[36]}</button><small>${safe(caption('style'))}</small>${swatches(i)}${has('palette')?D.palette.opts[i]:`<button onclick="data.answers.palette=${i};save();render()">${V[8]} · ${D.palette.opts[i]}</button>`}</div></div>`
 }
 function sheet(p,blank=false){
- const list=Object.values(D).filter(f=>f.page===p&&relevant(f.name,blank));
+ const list=Object.values(D).filter(f=>f.page===p&&relevant(f.name,blank)&&(printing||whole||!data.quick||shortFields.includes(f.name)));
  return `<section class="sheet" id="p${p}"><div class="content"><div class="mast"><div>${brand}<b dir="ltr" class="author">${author}</b></div><div>${ui[0]}<div class="serial" dir="ltr">${data.number}</div></div></div>
  <div class="banner"><b class="num">${String(printing||whole?p:order().indexOf(p)+1).padStart(2,'0')}</b><div><h2>${heads[p]}</h2><p>${L.tips[p-1]}</p></div></div>
  ${p===1?`<div class="hero"><div><h1>${ui[0]}</h1><small dir="ltr">${author}</small></div>${photo('cover','Design Scape')}</div>`:''}
- ${p===7&&!printing?`<div class="between intro"><button class="soft" onclick="go(1)">${heads[1]} ↗</button></div>`:''}
+ ${!printing&&!whole?studioTools(p):""}
  ${[7,8].includes(p)&&!printing?'<div class="mood">'+board()+'</div>':''}
  ${p===13&&!printing?`<div class="status"><button class="soft" onclick="kitchenAdvisor()">✦ ${lang==='ar'?'مساعد المطبخ':lang==='fr'?'Conseiller cuisine':lang==='de'?'Küchenberater':'Kitchen advisor'}</button></div>`:''}
  ${rkeys[p]?roomTable(p):''}
@@ -504,10 +516,10 @@ function summary(){
  let review=typeof briefReview==='function'?briefReview():{score:0,issues:[]};
  let notes=[12,16];if(data.rooms.some(r=>r.type===6))notes.push(13);if(kitchen())notes.push(14);if(has('mounted'))notes.push(15);if(has('access')&&!answer('access').includes(4))notes.push(17);
  const reviewTitle={ar:'مراجعة البريف',en:'Brief review',fr:'Revue du brief',de:'Brief-Prüfung'}[lang]||'Brief review',reviewEmpty={ar:'الاختيارات الأساسية متماسكة مبدئيًا',en:'Core choices are consistent so far',fr:'Les choix principaux sont cohérents pour le moment',de:'Die Grundauswahl ist bisher stimmig'}[lang]||'';
- return `<div class="extra" id="summary">${brand}<b dir="ltr">${author} · ${data.number}</b><h2>${ui[4]}</h2>${board()}<div class="aiReview"><b>${reviewTitle} · ${review.score}%</b><small>${review.issues.length?review.issues.join(' · '):reviewEmpty}</small></div><div class="summaryItem">${lines}</div>${data.rooms.map(r=>'<div class="summaryItem"><b>'+safe(nameOf(r))+'</b> · '+[r.area?r.area+' m²':'',r.user,r.needs,C[14+r.closet],C[11+r.rank],C[18+r.floor],r.floorNote,r.ceiling,r.lighting,r.points?C[10]+' '+r.points:'',r.powerNote,...r.bath.map(i=>C[26+i])].filter(Boolean).map(safe).join(' · ')+'</div>').join('')}<div class="note"><b>${V[11]}</b><ul>${notes.map(i=>'<li>'+V[i]+'</li>').join('')}</ul></div><div class="screen">${V[18]}<br><button class="primary" onclick="deliver()">${wording[lang][0]}</button> <button onclick="share()">${ui[17]}</button> <button onclick="out(2)">${ui[3]}</button></div></div>`
+ return `<div class="extra" id="summary">${brand}<b dir="ltr">${author} · ${data.number}</b><h2>${ui[4]}</h2>${board()}${projectReport()}<div class="aiReview"><b>${reviewTitle} · ${review.score}%</b><small>${review.issues.length?review.issues.map(safe).join(' · '):reviewEmpty}</small></div><div class="summaryItem">${lines}</div>${data.rooms.map(r=>'<div class="summaryItem"><b>'+safe(nameOf(r))+'</b> · '+[r.area?r.area+' m²':'',r.user,r.needs,C[14+r.closet],C[11+r.rank],C[18+r.floor],r.floorNote,r.ceiling,r.lighting,r.points?C[10]+' '+r.points:'',r.powerNote,...r.bath.map(i=>C[26+i])].filter(Boolean).map(safe).join(' · ')+'</div>').join('')}<div class="note"><b>${V[11]}</b><ul>${notes.map(i=>'<li>'+V[i]+'</li>').join('')}</ul></div><div class="screen">${V[18]}<br><button class="primary" onclick="deliver()">${wording[lang][0]}</button> <button onclick="share()">${ui[17]}</button> <button onclick="out(2)">${ui[3]}</button></div></div>`
 }
 
-const order=()=>[7,8,9,1,2,3,4,5,6,10,11,12,...(kitchen()?[13]:[]),14,15,16];
+const order=()=>data.quick?[7,1,4,8,6,16]:[7,1,4,2,5,8,9,6,10,11,12,...(kitchen()?[13]:[]),3,14,15,16];
 const api='https://design-scape-brief-hl.kitchenforge.workers.dev';
 const whatsappTarget='201096978258';
 const wording={
@@ -549,8 +561,10 @@ async function deliver(){
 }
 
 function move(n){let i=order().indexOf(step);if(i+n===order().length)return location.protocol==="https:"?deliver():share();go(order()[i+n]||7)}
-function go(p){step=p;try{localStorage.setItem(key+'.step',String(p))}catch{}whole=false;render();window.scrollTo(0,0)}
+function go(p){if(!order().includes(p)){data.quick=false;save()}step=p;try{localStorage.setItem(key+'.step',String(p))}catch{}whole=false;render();window.scrollTo(0,0)}
 function render(){
+ view3?.dispose();view3=null;
+ if(!data.rooms.some(r=>r.id===activeRoom))activeRoom=0;
  const ids=order();if(!ids.includes(step))step=14;
  let j=ids.indexOf(step);
  $('form').dir=lang==='ar'?'rtl':'ltr';
@@ -561,11 +575,12 @@ function render(){
  $('wizard').hidden=whole;
  $('quicklinks').innerHTML='<button onclick="go(7)">'+D.style.label+'</button><button onclick="openPlan()">'+P[0]+' ＋</button><button onclick="go(15)">'+V[1]+'</button><button onclick="go(16)">'+ui[4]+'</button>';
  progress();total();
+ mountAiHelper();
  if(!whole&&step===15)mountScene();
  if(innerWidth<=1010)$('dots').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'center'});
 }
 function progress(){
- let needs=Object.values(D).filter(f=>f.req&&relevant(f.name)),missing=needs.filter(f=>!has(f.name));
+ let needs=essentials(),missing=needs.filter(f=>!has(f.name));
  let pct=Math.round(100*(1-missing.length/needs.length));
  $('percent').textContent=ui[35]+' '+digits(pct)+'%';$('fill').style.width=pct+'%';all('#dots button').forEach((b,i)=>b.classList.toggle('done',Object.values(D).some(f=>f.page===order()[i]&&relevant(f.name)&&has(f.name))));
  return missing
@@ -574,7 +589,7 @@ function check(){
  let f=progress()[0],k=f?.name;
  if(!k&&has('email')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(answer('email')))k='email';
  if(!k&&answer('visit')&&answer('deadline')&&answer('deadline')<answer('visit'))k='deadline';
- if(!k)return toast(ui[33]);go(D[k].page);let node=document.querySelector('[data-field="'+k+'"]');node.classList.add('invalid');node.scrollIntoView({block:'center'});toast(ui[34])
+ if(!k)return toast(ui[33]);data.quick=false;go(D[k].page);let node=document.querySelector('[data-field="'+k+'"]');node.classList.add('invalid');node.scrollIntoView({block:'center'});toast(ui[34])
 }
 $('form').oninput=e=>{
  const x=e.target,k=x.name,f=D[k],r=data.rooms.find(t=>t.id===+x.dataset.r);
@@ -631,7 +646,7 @@ function studio(){
  const preview=()=>$('sample').innerHTML=photo($('pic').value,'');preview();$('pic').onchange=preview;
  $('revert').onclick=()=>{images[$('pic').value]=baseImages[$('pic').value];preview();render()};
  $('upload').onchange=async e=>{let canvas=await raster(e.target.files[0],1400);images[$('pic').value]=canvas.toDataURL('image/jpeg',.89);preview();render()};
- $('template').onclick=()=>download(new Blob([source.replace(/(<script id="assets" type="application\/json">)[^<]*/,(_,a)=>a+JSON.stringify(images)).replace('<meta name="ds-site" content="1">','')],{type:'text/html'}),'Design-Scape.html')
+ $('template').onclick=async()=>{const template=source||await fetch("./Design-Scape.html").then(r=>{if(!r.ok)throw Error();return r.text()});let content=template;if(!source){const map=JSON.parse(new DOMParser().parseFromString(template,"text/html").getElementById("assets").textContent);for(const k in images)if(images[k].startsWith("data:"))map[k]=images[k];content=template.replace(/(<script id="assets" type="application\/json">)[^<]*/,(_,a)=>a+JSON.stringify(map))}download(new Blob([source?source.replace(/(<script id="assets" type="application\/json">)[^<]*/,(_,a)=>a+JSON.stringify(images)).replace('<meta name="ds-site" content="1">',''):content],{type:'text/html'}),'Design-Scape.html')}
 }
 function printMenu(){dialog([ui[19],ui[18],ui[4]].map((t,i)=>`<button onclick="out(${i})">${t} · PDF</button>`).join(''))}
 let oldScroll;
@@ -639,6 +654,7 @@ async function prepare(mode=0){
  if(printing)return;printing=true;oldScroll=scrollY;
  let orig=data;if(mode===1)data={...empty(true),number:'DS-R-____-____'};document.body.classList.toggle('brief',mode===2);$('form').innerHTML=mode===2?summary():Array.from({length:14},(_,i)=>sheet(i+1,mode===1)).join('');total();data=orig;
  document.body.classList.add('printing');$('mobileCSS').media='not all';$('printCSS').media='all';
+ all('main img').forEach(i=>i.loading='eager');
  const fit=()=>all('.content').forEach(w=>{let z=1;w.style.zoom=1;while(w.offsetHeight*z>985&&z>.09){z-=.02;w.style.zoom=z.toFixed(2)}});
  fit();await document.fonts.ready;await Promise.all(all('main img').map(img=>img.decode().catch(()=>{})));fit()
 }
@@ -775,11 +791,12 @@ async function officeAction(){
 
 function openPlan(){queueMicrotask(officeAction);
  dialog(`<h2>${P[0]}</h2><p>${P[18]}</p><label class="chip">＋ ${P[1]}<input type="file" id="planFile" name="planFile" accept="image/png,image/jpeg,image/webp" hidden></label><div id="workbench" hidden><div class="group"><input type="number" min=".01" step=".01" id="metres" name="metres" placeholder="${P[3]}"><button id="cal">${P[4]}</button><button id="auto">${P[5]}</button><label>${P[24]} <input id="sensitivity" name="sensitivity" type="range" min="45" max="225" value="145"></label></div><label><input type="checkbox" name="bridge" id="bridge"> ${L.extras[0]}</label><p id="planMsg"></p><canvas id="trace"></canvas><div class="group"><button id="pen">${P[6]}</button><button id="back">${ui[15]}</button><button id="finish">${P[8]}</button><button id="scaleAgain" class="soft">${P[15]}</button></div><div id="found"></div><small>${P[19]} · ${L.extras[6]}</small><div class="group"><button class="primary" id="use">${P[12]}</button><button id="append">${P[22]}</button></div></div>`,true);
+ const rotate=document.createElement('button');rotate.textContent='↻ 90°';$('cal').before(rotate);rotate.onclick=()=>{if(draft.rooms.length&&!confirm(P[21]+'?'))return;const im=draft.image,n=document.createElement('canvas');n.width=im.height;n.height=im.width;const g=n.getContext('2d');g.translate(n.width,0);g.rotate(Math.PI/2);g.drawImage(im,0,0);draft={image:n,scale:0,mode:'scale',rooms:[],points:[]};planPaint()};
  $('bridge').onchange=()=>{if(draft?.scale&&(!draft.rooms.length||confirm(P[21]+'?')))detect()};$('planFile').onchange=async e=>{
  if(draft&&!confirm(P[26]))return;
  try{draft={image:await raster(e.target.files[0],1400),points:[],mode:'scale',scale:0,rooms:[]};$('metres').value='';planPaint()}catch{alert(ui[32])}
  };
- $('cal').onclick=()=>{let [a,b]=draft.points,len=+$('metres').value;if(!a||!b||len<=0||len>10000||Math.hypot(a[0]-b[0],a[1]-b[1])<5)return alert(P[20]);draft.scale=len/Math.hypot(a[0]-b[0],a[1]-b[1]);draft.points=[];draft.mode='select';if(!draft.rooms.length)detect();else planPaint()};
+ $('cal').onclick=()=>{let [a,b]=draft.points,len=+$('metres').value;if(!a||!b||!Number.isFinite(len)||len<=0||len>10000||Math.hypot(a[0]-b[0],a[1]-b[1])<5)return alert(P[20]);draft.scale=len/Math.hypot(a[0]-b[0],a[1]-b[1]);draft.points=[];draft.mode='select';if(!draft.rooms.length)detect();else planPaint()};
  $('scaleAgain').onclick=()=>{draft.mode='scale';draft.points=[];draft.scale=0;planPaint()};
  $('auto').onclick=()=>{if(!draft.rooms.length||confirm(P[21]+'?'))detect()};
  $('pen').onclick=()=>{draft.points=[];draft.mode='draw';planPaint()};
@@ -804,9 +821,9 @@ function planPaint(){
  $('cal').disabled=mode!=='scale';$('auto').disabled=$('pen').disabled=!scale;$('finish').disabled=mode!=='draw'||points.length<3;
  $('use').disabled=$('append').disabled=!scale||!rooms.some(r=>r.on)||mode!=='select';
  $('planMsg').textContent=P[mode==='scale'?2:mode==='draw'?7:13]+(mode==='draw'?' · '+L.extras[1]:'');
- const quality=rooms.length?Math.max(35,Math.min(98,78+Math.min(15,rooms.length)-rooms.filter(r=>area(r.p)<40).length*3)):(mode==='select'?20:0);
- const qText=rooms.length?(rooms.some(r=>area(r.p)<40)?'فيه غرف صغيرة أو حدود تحتاج مراجعة يدوية قبل النقل.':'الحدود المكتشفة قابلة للمراجعة. راجع نوع كل غرفة والمقياس قبل النقل.'):'بعد المعايرة اضغط كشف الغرف أو ارسم الحدود يدويًا.';
- $('found').innerHTML=`<div class="planQuality"><b>${lang==='ar'?'جودة قراءة البلان':'Plan reading quality'} · ${quality}%</b><small>${qText}</small></div>`+rooms.map((r,i)=>`<div class="group"><label class="chip"><input name="use${i}" id="use${i}" type="checkbox" ${r.on?'checked':''} onchange="draft.rooms[${i}].on=this.checked;planPaint()">${i+1} · ${digits((area(r.p)*scale*scale).toFixed(2))} m²</label><select aria-label="${ui[25]}" id="pt${i}" name="pt${i}" onchange="draft.rooms[${i}].type=+this.value">${options(T,r.type)}</select><button class="soft" onclick="editBoundary(${i})">${P[17]}</button></div>`).join('')
+ const selected=rooms.filter(r=>r.on),quality=selected.length+' / '+rooms.length;
+ const qText=scale?P[10]+' · '+digits(selected.reduce((a,r)=>a+area(r.p)*scale*scale,0))+' m² · '+T[11]+' × '+selected.filter(r=>r.type===11).length+' · '+P[19]:P[2];
+ $('found').innerHTML=`<div class="planQuality"><b>${ui[25]} · ${quality}</b><small>${qText}</small></div>`+rooms.map((r,i)=>`<div class="group"><label class="chip"><input name="use${i}" id="use${i}" type="checkbox" ${r.on?'checked':''} onchange="draft.rooms[${i}].on=this.checked;planPaint()">${i+1} · ${digits((area(r.p)*scale*scale).toFixed(2))} m²</label><select aria-label="${ui[25]}" id="pt${i}" name="pt${i}" onchange="draft.rooms[${i}].type=+this.value;planPaint()">${options(T,r.type)}</select><button class="soft" onclick="editBoundary(${i})">${P[17]}</button></div>`).join('')
 }
 function editBoundary(i){if(!draft.scale)return;let r=draft.rooms.splice(i,1)[0];draft.points=r.p.slice();draft.editType=r.type;draft.mode='draw';planPaint()}
 function transfer(append){
@@ -853,7 +870,7 @@ function enableDrag(){
 }
 
 
-const surfaceImages=Array.from({length:7},(_,i)=>{let img=new Image();img.src=images['materials'+i];return img});
+let surfaceImages=[],view3,viewLoad,evening=false
 function sceneUI(){
  return `<div class="extra"><div class="between">${brand}<b dir="ltr">${author}</b></div><h2>${V[1]}</h2>${!activeRoom&&!data.rooms.some(r=>r.poly)?showcase():""}<div class="group"><select id="roomView" name="roomView" aria-label="${ui[25]}"><option value="0">${V[2]}</option>${data.rooms.map(r=>`<option value="${r.id}" ${r.id===activeRoom?'selected':''}>${safe(nameOf(r))}</option>`).join('')}</select><button onclick="openPlan()">${P[0]} ＋</button></div>
  <canvas id="scene" width="1440" height="1010"></canvas><div class="group"><button onclick="resetView();tilt=Math.PI/2;angle=0;paint()">${V[3]}</button><button class="soft" onclick="resetView()">${ui[29]}</button><button class="soft" onclick="zoom=Math.min(4,zoom*1.18);paint()">＋</button><button class="soft" onclick="zoom=Math.max(.6,zoom/1.18);paint()">−</button><button class="soft" onclick="$('scene').toBlob(b=>download(b,'Design-Scape.png'))">${ui[36]}</button></div>
@@ -861,7 +878,8 @@ function sceneUI(){
 }
 let panX=0,panY=0;
 function resetView(){angle=-.52;tilt=activeRoom ? .65 : .97;zoom=1;panX=panY=0;paint()}
-function mountScene(){
+function mountFlat(){
+ if(!surfaceImages.length)surfaceImages=Array.from({length:7},(_,i)=>{let img=new Image();img.onload=()=>{if($('scene')&&!view3)paint()};img.src=images['materials'+i];return img});
  let c=$('scene'),start;
  c.onpointerdown=e=>{start=[e.clientX,e.clientY,angle,tilt,panX,panY];c.setPointerCapture(e.pointerId)};
  c.onpointerup=c.onpointercancel=()=>start=null;
@@ -869,15 +887,15 @@ function mountScene(){
  $('roomView').onchange=e=>{activeRoom=+e.target.value;render();$('roomView').scrollIntoView({block:'center'})};resetView();reference()
 }
 function reference(){
- let r=data.rooms.find(x=>x.id===activeRoom),k=r?['room0','room0','room1','style'+(answer('style')[0]??0),'room2','layout'+(answer('layout')||0),'room3','room4','room5','room6','room7','cover'][r.type]:'cover';
+ if(activeRoom&&!data.rooms.some(x=>x.id===activeRoom))activeRoom=0;let r=data.rooms.find(x=>x.id===activeRoom),k=r?['room0','room0','room1','style'+(answer('style')[0]??0),'room2','layout'+(answer('layout')||0),'room3','room4','room5','room6','room7','cover'][r.type]:'cover';
  $('reference').innerHTML=`<h3>${r?safe(nameOf(r))+' · '+(r.area||'—')+' m²':V[9]+' · '+data.rooms.filter(x=>x.poly).length}</h3><small>${V[5]}</small>${photo(k,V[10])}${r?'':'<div class="miniRef">'+data.rooms.map(t=>'<div onclick="activeRoom='+t.id+';render()" style="cursor:pointer">'+photo(['room0','room0','room1','style'+(answer('style')[0]??0),'room2','layout'+(answer('layout')||0),'room3','room4','room5','room6','room7','cover'][t.type],nameOf(t))+'<b>'+safe(nameOf(t))+'</b></div>').join('')+'</div>'}`
 }
 function tint(hex,f){
  let n=parseInt(hex.slice(1),16);return 'rgb('+[16,8,0].map(k=>Math.min(255,Math.max(0,Math.round(((n>>k)&255)*f)))).join(',')+')'
 }
-function paint(){
+function paint(extract=false){
  const canvas=$('scene');if(!canvas)return;
- let g=canvas.getContext('2d'),W=canvas.width,H=canvas.height,rooms=data.rooms.filter(r=>!activeRoom||r.id===activeRoom),solo=rooms.length===1;
+ let g=extract?null:canvas.getContext('2d'),W=canvas.width,H=canvas.height,rooms=data.rooms.filter(r=>!activeRoom||r.id===activeRoom),solo=rooms.length===1;
  let [cream,linen,accent,ink]=pal[answer('palette')===''?suggestion():answer('palette')];
  let light=answer('temperature')===2?'#ecf6ff':'#fff2cc',oak=['#dfbd91','#ae8057','#694832'][answer('wood')]||'#a47751';
  let wall=[cream,linen,accent,cream][answer('wallTone')]||cream,wallKind=answer('wall')[0];
@@ -892,6 +910,7 @@ function paint(){
  p=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]];x+=w+.16;rowHeight=Math.max(rowHeight,d);count++}
  return {p,r}
  });
+ if(extract)return [canvas,layouts,[cream,linen,accent,ink],oak,answer('layout'),evening];
  let [minX,minY,maxX,maxY]=bounds(layouts.flatMap(l=>l.p)),cx=(minX+maxX)/2,cy=(minY+maxY)/2;
  const depth=(x,y)=>(x-cx)*sin+(y-cy)*cos,high=solo?2.7:1.32;
  let coords=layouts.flatMap(l=>l.p.flatMap(([x,y])=>[0,high].map(z=>[(x-cx)*cos-(y-cy)*sin,depth(x,y)*top-z*rise])));
@@ -978,7 +997,7 @@ function paint(){
  }else if(r.type===5||r.type===10){
  for(let i=0;i<6;i++)item(.1+i*.15,.17,()=>{let u=.04+i*.153;B(u,.05,0,.15,.22,.88,oak);B(u,.05,.88,.152,.23,.07,cream);B(u,.06,1.52,.15,.12,.67,linen);B(u+.02,.272,.68,.1,.006,.03,ink);if(i===1||i===4)B(u+.01,.09,.96,.13,.14,.01,i===1?'#a5aaa7':'#282927')});
  if([1,2].includes(answer('layout')))for(let u of (answer('layout')===2?[.04,.78]:[.04]))item(u,.55,()=>{B(u,.28,0,.18,.58,.9,oak);B(u,.28,.9,.18,.58,.045,cream)});
- if([3,4,5].includes(answer('layout')))item(.5,.64,()=>{B(.24,.55,0,.53,.24,.91,accent);B(.22,.53,.91,.57,.28,.09,cream)});
+ if([3,4].includes(answer('layout')))item(.5,.64,()=>{B(.24,.55,0,.53,.24,.91,accent);B(.22,.53,.91,.57,.28,.09,cream)});
  }else if(r.type===6){item(.25,.2,()=>{B(.07,.04,0,.45,.23,.83,oak);B(.06,.04,.83,.47,.24,.085,cream);O(.3,.16,.92,.37,'#ffffff');O(.3,.16,.93,.28,'#bbc6c8')});item(.77,.33,()=>{B(.6,.04,0,.35,.5,.08,'#e8e4da');B(.6,.04,.08,.014,.49,1.9,'#afced5');B(.61,.05,1.95,.14,.09,.05,ink)});item(.27,.74,()=>{B(.13,.63,0,.25,.3,.44,'#fffaf5');O(.26,.75,.46,.29,'#bbbeb7')})
  }else if(r.type===7){B(.3,.07,0,.4,.86,.03,linen);table(.08,.12,.15,.41,.76);plant(.83,.84)}
  else if(r.type===4){rug();table(.2,.33,.6,.34,.78);for(let i=0;i<3;i++){seat(.23+i*.21,.14);seat(.23+i*.21,.73)}}
@@ -1007,46 +1026,137 @@ const aiHelperCopy={
  fr:{button:'Conseiller design ✨',title:'Votre conseiller design',hint:'Conseil instantané basé sur vos choix, puis analyse IA approfondie.',placeholder:'Matériaux, couleurs, plan, éclairage ou budget…',send:'Analyse IA approfondie',instant:'Conseil instantané',busy:'Analyse…',offline:'Le conseiller fonctionne sur le site publié.',error:'Analyse indisponible ; utilisez le conseil instantané.',quick:['Expliquer la question actuelle','Comparer les matériaux','Revoir mes choix','Checklist pour le rendez-vous','Suggérer un éclairage','Économiser sans perdre la qualité ?']},
  de:{button:'Design-Berater ✨',title:'Ihr Design-Berater',hint:'Sofortige Hinweise aus Ihren Auswahlfeldern und eine tiefere KI-Analyse.',placeholder:'Material, Farben, Grundriss, Licht oder Budget…',send:'Tiefe KI-Analyse',instant:'Sofort-Hinweis',busy:'Analyse…',offline:'Der Berater funktioniert auf der veröffentlichten Website.',error:'Analyse nicht verfügbar; nutzen Sie den Sofort-Hinweis.',quick:['Aktuelle Frage erklären','Materialien vergleichen','Meine Auswahl prüfen','Checkliste für das Designer-Gespräch','Passende Beleuchtung','Sparen ohne Qualitätsverlust?']}
 };
-function aiPreferenceContext(){const keys=['unit','style','palette','materials','wall','layout','finish','wood','lightingUse','temperature','goal','performance','priority','storage','comfort'];return keys.map(k=>{try{const v=caption(k);return v?`${k}: ${v}`:''}catch{return ''}}).filter(Boolean).join('\n').slice(0,5000)}
+function aiPreferenceContext(){const keys=['unit','style','palette','materials','wall','layout','finish','wood','lightingUse','temperature','goal','performance','priority','storage','comfort'];return keys.map(k=>{try{const v=D[k]?.opts.length&&relevant(k)&&has(k)?caption(k):'';return v?`${D[k].label}: ${v}`:''}catch{return ''}}).filter(Boolean).join('\n').slice(0,5000)}
 function briefReview(){
- const issues=[],answers=data.answers||{};
- if(!has('style'))issues.push('اختيار طابع بصري');
- if(!has('palette'))issues.push('لوحة ألوان');
- if(kitchen()&&!has('extract'))issues.push('مسار شفاط المطبخ');
- if(kitchen()&&!has('counter'))issues.push('خامة سطح العمل');
- if(kitchen()&&!has('devices'))issues.push('قائمة أجهزة المطبخ');
- if(has('children')&&+answer('children')>0&&!has('access'))issues.push('مراجعة أمان الأطفال والحركة');
- if(has('budget')&&!has('scope'))issues.push('تحديد ما تشمله الميزانية');
- if(has('layout')&&!has('lightingUse'))issues.push('ربط التوزيع بالإضاءة الوظيفية');
- const measured=data.rooms.filter(r=>r.poly||r.area);if(measured.length&&measured.some(r=>!r.area))issues.push('مساحات بعض الغرف تحتاج معايرة');
- const score=Math.max(0,100-issues.length*9);return {score,issues};
+ const fields=essentials(),missing=fields.filter(f=>!has(f.name))
+ return {score:Math.round(100*(fields.length-missing.length)/fields.length),issues:missing.map(f=>f.label).concat(checks()),missing}
 }
-function aiInstant(question){
- const q=(question||'').toLowerCase(),c=aiHelperCopy[lang]||aiHelperCopy.ar,ctx=aiPreferenceContext();
- if(lang==='ar'){
-  if(/hpl|لامينيت|خامة|رخام|كوارتز|خشب/.test(q))return 'للاستخدام اليومي: قارن مقاومة الخامة للماء والحرارة والخدش وسهولة التنظيف. HPL عملي واقتصادي نسبيًا، والخشب الطبيعي أدفأ بصريًا لكنه يحتاج عناية، والكوارتز مناسب لسطح عمل متين. القرار النهائي يعتمد على الاستخدام والموقع والمورد.';
-  if(/إضاءة|نور|lighting/.test(q))return 'ابدأ بثلاث طبقات: إضاءة عامة مريحة، إضاءة عمل فوق الأسطح، وإضاءة إبراز للحوائط أو الوحدات. اطلب تحديد أماكن المفاتيح والصيانة قبل اعتماد السقف.';
-  if(/ميزانية|أوفر|توفير|سعر|budget|save/.test(q))return 'وفّر في العناصر القابلة للتغيير لاحقًا مثل الإكسسوارات والديكور، ولا تقلل من جودة العزل والمفصلات والأسطح ونقاط الكهرباء. اطلب بديلًا اقتصاديًا لكل خامة بدل حذف بند كامل.';
-  if(/قائمة|تجهيز|checklist/.test(q))return 'قبل اجتماع المصمم جهّز: البلان أو المقاسات المتاحة، صور الحالة الحالية، قائمة الأجهزة، قطع الأثاث التي ستحتفظ بها، أولويات الميزانية، وأي صور إلهام. اترك المقاسات غير المؤكدة للمعاينة.';
-  if(/راجع|مراجعة|review/.test(q)){const r=briefReview();return `درجة اكتمال البريف ${r.score}%. ${r.issues.length?'النقاط المقترح استكمالها: '+r.issues.join('، ')+'.':'اختياراتك الأساسية متماسكة مبدئيًا.'} المقاسات النهائية تعتمد على المعاينة.`}
-  if(/اشرح|شرح|explain/.test(q))return `السؤال الحالي مرتبط بقرار تصميمي. اختَر الإجابة الأقرب لاستخدامك اليومي، واكتب ملاحظة قصيرة إذا كان عندك قيد أو استثناء. المقاسات النهائية تعتمد على المعاينة.`;
-  if(/مقارنة|قارن|compare/.test(q))return 'المقارنة الصحيحة تكون على أربعة محاور: الشكل، التحمل، الصيانة، والتكلفة الكلية. احتفظ بنفس اللون والمقاس عند مقارنة بديلين حتى تكون النتيجة عادلة.';
-  return `اختياراتك الحالية: ${ctx||'لم تحدد تفضيلات كثيرة بعد'}. أكمل الأساسيات، ثم اطلب تثبيت المقاسات ونقاط الكهرباء والخامات في جدول اعتماد واضح.`;
+const consultCache=new Map()
+function openAiHelper(){
+ const c=aiHelperCopy[lang],r=briefReview()
+ const fields=Object.values(D).filter(f=>f.page===step&&relevant(f.name))
+ const remote=location.origin==='https://hassanlasheen.net'
+ dialog('<h2>'+c.title+'</h2><div class="aiReview"><b>'+ui[35]+' · '+r.score+'%</b>'+r.missing.map(f=>'<button class="soft" onclick="jumpField(\''+f.name+'\')">'+f.label+'</button>').join('')+'</div><div class="group aiQuick">'+c.quick.map(t=>'<button class="soft">'+t+'</button>').join('')+'</div><div id="advice" class="aiCard"></div>'+(remote?'<small>'+tr('يُرسل السؤال والاختيارات المحددة إلى Cloudflare أو Google. تجنّب أي بيانات شخصية.|Question and selected preferences go to Cloudflare or Google. Omit personal details.|Question et préférences envoyées à Cloudflare ou Google. Évitez les données privées.|Frage und Auswahl gehen an Cloudflare oder Google. Keine persönlichen Angaben.')+'</small><textarea maxlength="1000" rows="2" id="aiQuestion" placeholder="'+c.placeholder+'"></textarea><button class="primary" id="aiAsk">'+c.send+'</button><p role="status" id="aiAnswer"></p>':''),true)
+ let controller
+ function cancel(){controller?.abort();if(remote){$('aiAnswer').textContent='';$('aiAsk').disabled=false}}
+ function show(i){
+ cancel()
+ if(remote)$('aiQuestion').value=c.quick[i]
+ const tips=[L.tips[step-1]||V[6],D.performance.label,r.issues.join(' · ')||ui[33],[P[0],D.devices.label,D.retained.label,D.priority.label,V[12]].join(' · '),tr('قسّم الإضاءة إلى عامة، ومباشرة للعمل، وإبراز للخامات. جرّب عينة مساءً.|Layer ambient, task and accent lights. Test at night.|Combinez éclairage général, fonctionnel et décoratif. Testez le soir.|Grundlicht, Arbeitslicht und Akzente abends testen.'),tr('اختار أهم بندين للصرف وقارن عرضين بنفس نطاق التنفيذ والخامات.|Pick two priorities and compare quotes with matching scope and finishes.|Fixez deux priorités et comparez des devis à prestations identiques.|Zwei Prioritäten setzen und Angebote mit gleichem Umfang vergleichen.')]
+ $('advice').innerHTML='<b>'+heads[step]+'</b><p>'+safe(tips[i])+'</p>'
+ if(i===0)for(const f of fields.filter(f=>!has(f.name)).slice(0,3)){const b=document.createElement('button');b.textContent=f.label+' ↗';b.onclick=()=>jumpField(f.name);$('advice').append(b)}
+ if(i===1){
+ const tips=tr('راجع حواف الألواح والتعامل مع البلل/افحص استواء القاعدة ومتطلبات التركيب/اطلب عينة للتشطيب وإمكانية التجديد/قارن ملمس السطح والفواصل/اسأل عن البقع والعناية/اختبر كثافة الحبيبات بعينة كبيرة/راجع طبقة الحماية وإصلاح الشروخ|Check edges and spills/Check substrate flatness and fitting/Test finish and refinishing options/Compare surface grip and grout/Ask about stains and care/Check chip density on a large sample/Check sealing and crack repair|Vérifiez les chants et les éclaboussures/Vérifiez planéité et pose/Testez la finition et la rénovation/Comparez texture et joints/Vérifiez entretien et taches/Voyez un grand échantillon/Vérifiez protection et réparation|Kanten und Nässe prüfen/Untergrund und Verlegung prüfen/Oberfläche und Renovierung prüfen/Struktur und Fugen vergleichen/Flecken und Pflege prüfen/Großes Muster ansehen/Versiegelung und Reparatur prüfen').split('/')
+ $('advice').innerHTML+='<div class="duel">'+[0,1].map((n)=>'<div><select aria-label="'+D.materials.label+' '+(n+1)+'">'+options(D.materials.opts,answer('materials')[n]??(n?3:0))+'</select><div></div></div>').join('')+'</div>'
+ const update=()=>{const names=[];for(const el of all('#advice select')){names.push(D.materials.opts[el.value]);el.nextElementSibling.innerHTML=photo('materials'+el.value,names.at(-1))+tips[el.value]}cancel();if(remote)$('aiQuestion').value=c.quick[1]+' · '+names.join(' / ')}
+ all('#advice select').forEach(e=>e.onchange=update);update()
  }
- return `${c.instant}: ${ctx||'Complete a few preference fields first'}. Compare durability, maintenance, total cost, and site constraints before approving any material or dimension.`
-}
-function openAiHelper(pref=''){
- const c=aiHelperCopy[lang]||aiHelperCopy.ar;if(!document.querySelector('meta[name=ds-site]'))return toast(c.offline);
- const review=briefReview();dialog(`<h2>${c.title}</h2><p>${c.hint}</p><div class="aiReview"><b>مراجعة البريف · ${review.score}%</b><small>${review.issues.length?review.issues.slice(0,3).join(' · '):'الاختيارات الأساسية متماسكة مبدئيًا'}</small></div><div class="group aiQuick">${c.quick.map(x=>`<button class="soft" type="button">${x}</button>`).join('')}</div><textarea id="aiQuestion" rows="3" maxlength="1000" placeholder="${c.placeholder}">${safe(pref)}</textarea><div class="aiCard"><b>${c.instant}</b><p id="aiInstant" role="status"></p></div><p id="aiAnswer" role="status"></p><div class="group"><button id="aiInstantBtn" class="soft" type="button">${c.instant}</button><button id="aiAsk" class="primary" type="button">${c.send}</button></div>`,true);
- const input=$('aiQuestion'),instant=$('aiInstant'),answerBox=$('aiAnswer'),ask=$('aiAsk');
- const showInstant=()=>{instant.textContent=aiInstant(input.value);try{localStorage.setItem('DS.ai.last',input.value)}catch{}};
- all('.aiQuick button',$('modal')).forEach(b=>b.onclick=()=>{input.value=b.textContent;showInstant();input.focus()});input.oninput=showInstant;$('aiInstantBtn').onclick=showInstant;showInstant();
- ask.onclick=async()=>{const question=input.value.trim();if(!question)return input.focus();const cacheKey='DS.ai.cache:'+lang+':'+btoa(unescape(encodeURIComponent(question+'|'+aiPreferenceContext()))).slice(0,80);try{const old=localStorage.getItem(cacheKey);if(old){answerBox.textContent=old;return}}catch{}ask.disabled=true;answerBox.textContent=c.busy;
-  try{const res=await fetch('https://design-scape-brief-hl.kitchenforge.workers.dev/assist',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',body:JSON.stringify({lang,question,context:aiPreferenceContext(),current:heads[step]||''}),signal:AbortSignal.timeout(9000)});if(!res.ok)throw Error();const body=await res.json();answerBox.textContent=body.text||c.error;try{localStorage.setItem(cacheKey,answerBox.textContent)}catch{}}catch{answerBox.textContent=c.error}finally{ask.disabled=false}
- };
+ }
+ all('.aiQuick button').forEach((b,i)=>b.onclick=()=>show(i));show(0)
+ if(!remote)return
+ const input=$('aiQuestion'),ask=$('aiAsk'),box=$('aiAnswer')
+ input.oninput=cancel
+ $('modal').addEventListener('close',()=>controller?.abort(),{once:true})
+ ask.onclick=async()=>{
+ const question=input.value.trim()
+ if(!question||/@|(?:\d[\s-]*){8}/.test(question)){input.focus();box.textContent=tr('اكتب سؤالًا بدون بيانات تواصل|Ask without contact details|Question sans coordonnées|Frage ohne Kontaktdaten');return}
+ const body=JSON.stringify({lang,question,context:aiPreferenceContext(),current:heads[step]})
+ if(consultCache.has(body)){box.textContent=consultCache.get(body);return}
+ const ctrl=controller=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000)
+ ask.disabled=true;box.textContent=c.busy
+ try{const res=await fetch(api+'/assist',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:ctrl.signal,credentials:'omit',redirect:'error'})
+ if(!res.ok)throw Error()
+ const result=await res.json()
+ if(!result.text||result.text.startsWith('ابدأ بالاختيار الأكثر ملاءمة'))throw Error()
+ if(controller!==ctrl)return
+ box.textContent=result.text.replaceAll('**','')
+ if(consultCache.size>=20)consultCache.delete(consultCache.keys().next().value)
+ consultCache.set(body,box.textContent)
+ }catch{if(controller===ctrl)box.textContent=c.error}finally{clearTimeout(timer);if(controller===ctrl)ask.disabled=false}
+ }
 }
 function mountAiHelper(){const host=$('barActions');if(!host||host.querySelector('[data-ai-helper]'))return;const b=document.createElement('button');b.type='button';b.dataset.aiHelper='1';b.className='soft';b.textContent=(aiHelperCopy[lang]||aiHelperCopy.ar).button;b.onclick=()=>openAiHelper();host.append(b)}
-setTimeout(mountAiHelper,0);
+
+const tr=s=>s.split('|')[langs.indexOf(lang)]
+const shortFields='style styleNote unit condition size client phone palette scope amount priority budget roomNote'.split(' ')
+const essentials=()=>Object.values(D).filter(f=>f.req&&relevant(f.name))
+const guided=()=>tr('جولة سريعة|Quick tour|Parcours rapide|Kurzmodus')
+const complete=()=>tr('كل التفاصيل|Full brief|Tout le projet|Alle Details')
+function studioTools(p){
+ const mode=data.quick?complete():guided()
+ return '<div class="studioTools"><button onclick="toggleRoute()">'+mode+' ↗</button>'+
+ (p===7?'<button class="primary" onclick="duel()">✦ '+tr('اكتشف ذوقك بالصور|Find your style|Trouvez votre style|Stil entdecken')+'</button>':'')+
+ ([1,4].includes(p)?'<button class="primary" onclick="schedule()">'+tr('كوّن غرف مشروعك|Set up rooms|Créer les pièces|Räume planen')+'</button>':'')+'</div>'
+}
+function toggleRoute(){data.quick=!data.quick;save();go(order().includes(step)?step:7)}
+function schedule(){
+ const types=office()?[9,7,6,5,11]:[0,1,2,3,4,5,6,7,8,9,10,11]
+ const initial=office()?[9,6]:[0,3,5,6]
+ const fresh=data.rooms.length===1&&data.rooms[0].type===11&&!data.rooms[0].name&&!data.rooms[0].area&&!data.rooms[0].poly
+ dialog('<h2>'+heads[4]+'</h2><div class="roomSetup">'+types.map(i=>'<label>'+T[i]+'<input type="number" min="0" max="80" value="'+(fresh?+initial.includes(i):data.rooms.filter(r=>r.type===i).length)+'" id="qty'+i+'"></label>').join('')+'</div><button class="primary" id="applyRooms">'+ui[14]+'</button>')
+ $('applyRooms').onclick=()=>{
+ const nums=types.map(i=>$('qty'+i).valueAsNumber),n=nums.reduce((a,b)=>a+b,0)
+ if(!n||n>80||nums.some(x=>!Number.isInteger(x)||x<0))return alert('1 – 80')
+ const list=[],pool=data.rooms.slice()
+ for(const [j,type] of types.entries())for(let k=0;k<nums[j];k++){
+ const i=pool.findIndex(r=>r.type===type);list.push(i<0?room(type,data.next++):pool.splice(i,1)[0])
+ }
+ if(pool.length&&!confirm(ui[31]+'\n'+pool.map(nameOf).join(' · ')))return
+ data.rooms=list;activeRoom=0;closeBox();save();go(4)
+ }
+}
+function duel(){
+ const pairs=[[0,6],[5,15],[13,11],[14,17],[2,12]]
+ let selected=[],round=0
+ function show(){
+ const finish=round===pairs.length,ids=finish?selected:pairs[round]
+ dialog('<h2>'+D.style.label+' · '+Math.min(round+1,5)+' / 5</h2><p>'+heads[7]+'</p><div class="duel">'+ids.map(i=>'<button data-pick="'+i+'">'+photo('style'+i,D.style.opts[i])+D.style.opts[i]+'</button>').join('')+'</div><button id="duelNext">'+(finish?ui[14]:ui[26])+'</button>',true)
+ const picked=[]
+ all('[data-pick]').forEach(b=>b.onclick=()=>{let i=+b.dataset.pick;if(!finish){selected.push(i);round++;show();return}
+ if(picked.includes(i))picked.splice(picked.indexOf(i),1);else if(picked.length<2)picked.push(i);b.classList.toggle('primary',picked.includes(i))})
+ $('duelNext').onclick=()=>{if(!finish){round++;show();return}if(picked.length){data.answers.style=picked;save();render()}closeBox()}
+ }
+ show()
+}
+function checks(){
+ let a=[],add=(test,t)=>{if(test)a.push(tr(t))}
+ add(answer('sunlight')===0&&answer('tone')===2,'جرّب عينة اللون الغامق في أضعف ضوء بالنهار.|Test dark paint in the weakest daylight.|Testez la teinte foncée en faible lumière.|Dunkle Farbe bei wenig Tageslicht prüfen.')
+ add(has('keep')&&!answer('keep').includes(5)&&!has('retained'),D.retained.label+'|'+D.retained.label+'|'+D.retained.label+'|'+D.retained.label)
+ add(data.rooms.some(r=>r.type===11),'حدّد استخدام الغرف غير المصنفة|Identify unassigned rooms|Précisez les pièces sans usage|Raumnutzung ergänzen')
+ add(data.rooms.some(r=>r.poly)&&data.rooms.some(r=>!r.poly),'بعض الغرف خارج البلان المرسوم|Some rooms are untraced|Certaines pièces sont sans tracé|Einige Räume ohne Kontur')
+ add(has('visit')&&answer('deadline')&&answer('visit')>answer('deadline'),'التسليم قبل المعاينة|Delivery precedes visit|Livraison avant visite|Lieferung vor Besichtigung')
+ if(kitchen()){
+ add(answer('cook')===0&&answer('extract')===1,'طبخ يومي بلا مخرج شفاط، راجع التهوية مع المختص.|Daily cooking without an outlet. Review ventilation.|Cuisine quotidienne sans sortie. Vérifiez la ventilation.|Tägliches Kochen ohne Abluft. Lüftung prüfen.')
+ add([3,4].includes(answer('layout')),'راجع الممرات وفتح الأجهزة حول الجزيرة بالمقاسات.|Check aisles and appliance swings around the island.|Vérifiez passages et ouvertures autour de l’îlot.|Wege und Türen um die Insel prüfen.')
+ if(has('devices')&&!has('kNote'))a.push(D.kNote.label)
+ }
+ if(has('mounted'))a.push(V[15])
+ if(has('access')&&!answer('access').includes(4))a.push(V[17])
+ return a
+}
+function projectReport(){
+ let rooms=data.rooms.filter(r=>+r.area>0)
+ return '<div class="aiReview"><b>'+C[16]+' · '+rooms.length+' / '+data.rooms.length+' '+ui[25]+' · '+digits(rooms.reduce((s,r)=>s+Number(r.area),0))+' m²</b>'+checks().map(t=>'<p>○ '+safe(t)+'</p>').join('')+'</div>'
+}
+function kitchenAdvisor(){
+ let missing=['layout','devices','extract','counter','energy','doorMaterial'].filter(k=>!has(k))
+ dialog('<h2>'+heads[13]+'</h2><p>'+V[14]+'</p>'+checks().map(t=>'<p>'+safe(t)+'</p>').join('')+'<div class="group">'+missing.map(k=>'<button onclick="jumpField(\''+k+'\')">＋ '+D[k].label+'</button>').join('')+'</div><button onclick="closeBox();go(12)">'+heads[12]+'</button>')
+}
+function jumpField(k){closeBox();data.quick=false;go(D[k].page);document.querySelector('[data-field="'+k+'"]')?.scrollIntoView({block:'center'})}
+async function mountScene(){
+ const c=$('scene'),bar=c.nextElementSibling
+ $('roomView').onchange=e=>{activeRoom=+e.target.value;render()}
+ reference()
+ try{
+ if(!window.startRoomView)await(viewLoad??=new Promise((ok,no)=>{let script=document.createElement('script');script.src='assets/room-v6.js';script.onload=ok;script.onerror=no;document.head.append(script)}))
+ if(!c.isConnected)return
+ view3=window.startRoomView(...paint(true))
+ bar.innerHTML='<button>'+V[3]+'</button><button>'+ui[29]+'</button><button>＋</button><button>−</button><button>☀ / ☾</button><button>'+ui[36]+'</button><select aria-label="'+C[6]+'"><option value="">'+C[6]+'</option>'+options(C.slice(18,26))+'</select>'
+ const actions=[()=>view3.home(true),()=>view3.home(),()=>view3.zoom(.82),()=>view3.zoom(1.22),()=>{evening=!evening;render()},()=>c.toBlob(b=>download(b,'Design-Scape.png'))]
+ all('button',bar).forEach((b,i)=>b.onclick=actions[i])
+ bar.querySelector('select').onchange=e=>{if(e.target.value!=='')view3.finish(['#bf895b','#ddd8ca','#f4eee5','#b58c65','#bda98c','#d7c6a9','#aca6a0','#998976'][+e.target.value]);else render()}
+ }catch{viewLoad=null;if(c.isConnected){c.replaceWith(c.cloneNode());mountFlat()}}
+}
 
 language(lang);try{let i=Number(localStorage.getItem(key+'.step'));if(order().includes(i))step=i}catch{}render();save();
 if(document.querySelector('meta[name=ds-site]')&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
