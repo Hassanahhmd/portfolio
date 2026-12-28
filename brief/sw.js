@@ -1,6 +1,6 @@
 const scopeURL=self.registration.scope;
 const prefix='design-scape:'+scopeURL+':';
-const version=prefix+'b6ad3f01591a4b4f82a112a6a2408e41';
+const version=prefix+'105d1ec98fdb4ad18c384caec41391a7';
 const page=new URL('index.html',scopeURL).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const result=await fetch(page,{cache:'reload'});

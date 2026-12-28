@@ -493,12 +493,18 @@ function summary(){
 
 const order=()=>[7,8,9,1,2,3,4,5,6,10,11,12,...(kitchen()?[13]:[]),14,15,16];
 const api='https://design-scape-brief-hl.kitchenforge.workers.dev';
+const whatsappTarget='201096978258';
 const wording={
 ar:['إرسال للمكتب','أوافق على إرسال بيانات الاتصال وإجابات الشيت وحدود الغرف إلى مكتب Eng.Hassan lasheen عبر Cloudflare لتخزينها ومراجعة المشروع. صورة البلان الأصلية لا تُرسل.','اكتب الاسم والموبايل الأول.','وصل طلبك للمكتب. احتفظ برقم المتابعة','الإرسال لم يتأكد. احفظ نسخة أو حاول لاحقًا.','جاري الإرسال…','تم إرسال هذه النسخة بالفعل.'],
 en:['Send to studio','I agree to send my contact details, answers and room outlines to Eng.Hassan lasheen via Cloudflare for storage and project review. The original plan image is excluded.','Enter your name and phone first.','Received. Keep this reference','Delivery unconfirmed. Save a copy or retry later.','Sending…','This version was already sent.'],
 fr:['Envoyer au studio','J’accepte l’envoi de mes coordonnées, réponses et contours à Eng.Hassan lasheen via Cloudflare pour stockage et étude du projet. Le plan original est exclu.','Indiquez votre nom et téléphone.','Reçu. Gardez cette référence','Envoi non confirmé. Sauvegardez ou réessayez.','Envoi…','Version déjà envoyée.'],
 de:['Ans Büro senden','Ich stimme der Übermittlung meiner Kontaktdaten, Antworten und Raumkonturen an Eng.Hassan lasheen über Cloudflare zur Speicherung und Projektprüfung zu. Das Originalbild bleibt lokal.','Name und Telefon angeben.','Eingegangen. Referenz aufbewahren','Versand unbestätigt. Kopie speichern oder erneut versuchen.','Wird gesendet…','Bereits gesendet.']};
 let lastPayload='',receipt='',busy=false,loader;
+function whatsappMessage(){
+ const label=lang==='ar'?'طلب Design Scape جديد':lang==='fr'?'Nouvelle demande Design Scape':lang==='de'?'Neue Design-Scape-Anfrage':'New Design Scape request';
+ const lines=[label,'Eng.Hassan lasheen','Reference: '+receipt,'Client: '+answer('client'),'Phone: '+answer('phone'),'Property: '+caption('unit'),'Style: '+caption('style'),'Palette: '+caption('palette')].filter(Boolean);
+ return 'https://wa.me/'+whatsappTarget+'?text='+encodeURIComponent(lines.join('\\n'));
+}
 async function deliver(){
  if(location.protocol!=='https:')return share();if(busy)return;
  const [send,consent,missing,ok,error,wait,repeat]=wording[lang];
@@ -520,7 +526,7 @@ async function deliver(){
  try{
  const r=await fetch(api+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',body:JSON.stringify({brief:JSON.parse(payload),consent:permit.checked,challenge,website:$('hp').value,lang})});
  if(!r.ok)throw Error();
- const res=await r.json();receipt=res.id;lastPayload=payload;dialog('<h2>✓ '+ok+'</h2><p dir="ltr">'+safe(receipt)+'</p><button onclick="backup()">'+ui[5]+' JSON</button>')
+ const res=await r.json();receipt=res.id;lastPayload=payload;dialog('<h2>✓ '+ok+'</h2><p dir="ltr">'+safe(receipt)+'</p><div class="group"><button class="primary" onclick="window.open(whatsappMessage(),\'_blank\',\'noopener\')">WhatsApp · '+(lang==='ar'?'إرسال الملخص للمكتب':'Send summary to studio')+'</button><button class="soft" onclick="backup()">'+ui[5]+' JSON</button></div><small>'+(lang==='ar'?'سيفتح واتساب برسالة جاهزة، والعميل يضغط إرسال بنفسه.':'WhatsApp opens with a prepared message for the client to send.')+'</small>')
  }catch{info.textContent=error;challenge='';if(root.isConnected)turnstile.reset(handle)}finally{busy=false;toggle()}
  }
  }catch{info.textContent=error;loader=null}
