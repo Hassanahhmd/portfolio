@@ -982,35 +982,36 @@ function exampleRoom(i){
 }
 
 
-/* Client-facing design helper. It sends preference labels only; contact data and images stay local. */
+/* Fast client design concierge: instant local guidance first, Gemini deep analysis second. */
 const aiHelperCopy={
- ar:{button:'مساعد التصميم ✨',title:'مساعد التصميم',hint:'اسألني عن الستايل أو الخامات أو أي سؤال في الشيت.',placeholder:'مثال: ما الفرق بين الخشب الطبيعي وHPL؟',send:'اسأل المساعد',busy:'جاري التفكير…',offline:'المساعد متاح داخل الموقع المنشور فقط.',error:'تعذر الحصول على إجابة الآن. جرّب مرة أخرى.',quick:['اشرح لي السؤال الحالي','اقترح اختيارًا متوازنًا','ما الذي يجب أن أسأل عنه المصمم؟']},
- en:{button:'Design AI ✨',title:'Design assistant',hint:'Ask about styles, materials, or any question in the brief.',placeholder:'Example: What is the difference between natural wood and HPL?',send:'Ask assistant',busy:'Thinking…',offline:'The assistant is available on the hosted site only.',error:'No answer right now. Please try again.',quick:['Explain the current question','Suggest a balanced choice','What should I ask the designer?']},
- fr:{button:'Assistant design ✨',title:'Assistant design',hint:'Posez vos questions sur les styles, matériaux ou le brief.',placeholder:'Exemple : bois naturel ou HPL ?',send:'Demander',busy:'Réflexion…',offline:'Assistant disponible sur le site publié uniquement.',error:'Réponse indisponible. Réessayez.',quick:['Expliquer la question actuelle','Suggérer un choix équilibré','Que demander au designer ?']},
- de:{button:'Design-Assistent ✨',title:'Design-Assistent',hint:'Fragen Sie zu Stil, Materialien oder dem Brief.',placeholder:'Beispiel: Naturholz oder HPL?',send:'Fragen',busy:'Denke nach…',offline:'Der Assistent ist nur auf der veröffentlichten Website verfügbar.',error:'Keine Antwort. Bitte erneut versuchen.',quick:['Aktuelle Frage erklären','Ausgewogene Auswahl vorschlagen','Was sollte ich den Designer fragen?']}
+ ar:{button:'مستشار التصميم ✨',title:'مستشار تصميمك',hint:'إجابة فورية من اختياراتك، وتحليل أعمق عند الطلب.',placeholder:'اكتب سؤالك: خامة، لون، توزيع، إضاءة أو ميزانية…',send:'تحليل أعمق بالـ AI',instant:'إجابة فورية',busy:'جاري التحليل…',offline:'المستشار يعمل داخل الموقع المنشور.',error:'تعذر التحليل الآن؛ استخدم الإرشاد الفوري.',quick:['اشرح السؤال الحالي','قارن الخامات','راجع اختياراتي','اعمل قائمة تجهيز للمصمم','اقترح إضاءة مناسبة','كيف أوفر بدون التضحية بالجودة؟']},
+ en:{button:'Design concierge ✨',title:'Your design concierge',hint:'Instant guidance from your choices, plus deeper AI analysis when needed.',placeholder:'Ask about materials, colors, layout, lighting, or budget…',send:'Deep AI analysis',instant:'Instant guidance',busy:'Analyzing…',offline:'The concierge works on the hosted site.',error:'Deep analysis is unavailable; use the instant guidance.',quick:['Explain the current question','Compare materials','Review my choices','Make a designer-meeting checklist','Suggest suitable lighting','How can I save without losing quality?']},
+ fr:{button:'Conseiller design ✨',title:'Votre conseiller design',hint:'Conseil instantané basé sur vos choix, puis analyse IA approfondie.',placeholder:'Matériaux, couleurs, plan, éclairage ou budget…',send:'Analyse IA approfondie',instant:'Conseil instantané',busy:'Analyse…',offline:'Le conseiller fonctionne sur le site publié.',error:'Analyse indisponible ; utilisez le conseil instantané.',quick:['Expliquer la question actuelle','Comparer les matériaux','Revoir mes choix','Checklist pour le rendez-vous','Suggérer un éclairage','Économiser sans perdre la qualité ?']},
+ de:{button:'Design-Berater ✨',title:'Ihr Design-Berater',hint:'Sofortige Hinweise aus Ihren Auswahlfeldern und eine tiefere KI-Analyse.',placeholder:'Material, Farben, Grundriss, Licht oder Budget…',send:'Tiefe KI-Analyse',instant:'Sofort-Hinweis',busy:'Analyse…',offline:'Der Berater funktioniert auf der veröffentlichten Website.',error:'Analyse nicht verfügbar; nutzen Sie den Sofort-Hinweis.',quick:['Aktuelle Frage erklären','Materialien vergleichen','Meine Auswahl prüfen','Checkliste für das Designer-Gespräch','Passende Beleuchtung','Sparen ohne Qualitätsverlust?']}
 };
-function aiPreferenceContext(){
- const keys=['unit','style','palette','materials','wall','layout','finish','wood','lightingUse','temperature','goal','performance','priority','storage','comfort'];
- return keys.map(k=>{try{const v=caption(k);return v?`${k}: ${v}`:''}catch{return ''}}).filter(Boolean).join('\n').slice(0,5000)
+function aiPreferenceContext(){const keys=['unit','style','palette','materials','wall','layout','finish','wood','lightingUse','temperature','goal','performance','priority','storage','comfort'];return keys.map(k=>{try{const v=caption(k);return v?`${k}: ${v}`:''}catch{return ''}}).filter(Boolean).join('\n').slice(0,5000)}
+function aiInstant(question){
+ const q=(question||'').toLowerCase(),c=aiHelperCopy[lang]||aiHelperCopy.ar,ctx=aiPreferenceContext();
+ if(lang==='ar'){
+  if(/hpl|لامينيت|خامة|رخام|كوارتز|خشب/.test(q))return 'للاستخدام اليومي: قارن مقاومة الخامة للماء والحرارة والخدش وسهولة التنظيف. HPL عملي واقتصادي نسبيًا، والخشب الطبيعي أدفأ بصريًا لكنه يحتاج عناية، والكوارتز مناسب لسطح عمل متين. القرار النهائي يعتمد على الاستخدام والموقع والمورد.';
+  if(/إضاءة|نور|lighting/.test(q))return 'ابدأ بثلاث طبقات: إضاءة عامة مريحة، إضاءة عمل فوق الأسطح، وإضاءة إبراز للحوائط أو الوحدات. اطلب تحديد أماكن المفاتيح والصيانة قبل اعتماد السقف.';
+  if(/ميزانية|أوفر|توفير|سعر|budget|save/.test(q))return 'وفّر في العناصر القابلة للتغيير لاحقًا مثل الإكسسوارات والديكور، ولا تقلل من جودة العزل والمفصلات والأسطح ونقاط الكهرباء. اطلب بديلًا اقتصاديًا لكل خامة بدل حذف بند كامل.';
+  if(/مقارنة|قارن|compare/.test(q))return 'المقارنة الصحيحة تكون على أربعة محاور: الشكل، التحمل، الصيانة، والتكلفة الكلية. احتفظ بنفس اللون والمقاس عند مقارنة بديلين حتى تكون النتيجة عادلة.';
+  return `اختياراتك الحالية: ${ctx||'لم تحدد تفضيلات كثيرة بعد'}. أكمل الأساسيات، ثم اطلب تثبيت المقاسات ونقاط الكهرباء والخامات في جدول اعتماد واضح.`;
+ }
+ return `${c.instant}: ${ctx||'Complete a few preference fields first'}. Compare durability, maintenance, total cost, and site constraints before approving any material or dimension.`
 }
 function openAiHelper(pref=''){
- const c=aiHelperCopy[lang]||aiHelperCopy.ar;
- if(!document.querySelector('meta[name=ds-site]'))return toast(c.offline);
- dialog(`<h2>${c.title}</h2><p>${c.hint}</p><div class="group aiQuick">${c.quick.map(x=>`<button class="soft" type="button">${x}</button>`).join('')}</div><textarea id="aiQuestion" rows="4" maxlength="1000" placeholder="${c.placeholder}">${safe(pref)}</textarea><p id="aiAnswer" role="status"></p><button id="aiAsk" class="primary" type="button">${c.send}</button>`,true);
- const input=$('aiQuestion'),answerBox=$('aiAnswer'),ask=$('aiAsk');
- all('.aiQuick button',$('modal')).forEach(b=>b.onclick=()=>{input.value=b.textContent;input.focus()});
- ask.onclick=async()=>{
-  const question=input.value.trim();if(!question)return input.focus();ask.disabled=true;answerBox.textContent=c.busy;
-  try{
-   const res=await fetch('https://design-scape-brief-hl.kitchenforge.workers.dev/assist',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',body:JSON.stringify({lang,question,context:aiPreferenceContext(),current:heads[step]||''})});
-   if(!res.ok)throw Error();const body=await res.json();answerBox.textContent=body.text||c.error;
-  }catch{answerBox.textContent=c.error}finally{ask.disabled=false}
+ const c=aiHelperCopy[lang]||aiHelperCopy.ar;if(!document.querySelector('meta[name=ds-site]'))return toast(c.offline);
+ dialog(`<h2>${c.title}</h2><p>${c.hint}</p><div class="group aiQuick">${c.quick.map(x=>`<button class="soft" type="button">${x}</button>`).join('')}</div><textarea id="aiQuestion" rows="3" maxlength="1000" placeholder="${c.placeholder}">${safe(pref)}</textarea><div class="aiCard"><b>${c.instant}</b><p id="aiInstant" role="status"></p></div><p id="aiAnswer" role="status"></p><div class="group"><button id="aiInstantBtn" class="soft" type="button">${c.instant}</button><button id="aiAsk" class="primary" type="button">${c.send}</button></div>`,true);
+ const input=$('aiQuestion'),instant=$('aiInstant'),answerBox=$('aiAnswer'),ask=$('aiAsk');
+ const showInstant=()=>{instant.textContent=aiInstant(input.value);try{localStorage.setItem('DS.ai.last',input.value)}catch{}};
+ all('.aiQuick button',$('modal')).forEach(b=>b.onclick=()=>{input.value=b.textContent;showInstant();input.focus()});input.oninput=showInstant;$('aiInstantBtn').onclick=showInstant;showInstant();
+ ask.onclick=async()=>{const question=input.value.trim();if(!question)return input.focus();const cacheKey='DS.ai.cache:'+lang+':'+btoa(unescape(encodeURIComponent(question+'|'+aiPreferenceContext()))).slice(0,80);try{const old=localStorage.getItem(cacheKey);if(old){answerBox.textContent=old;return}}catch{}ask.disabled=true;answerBox.textContent=c.busy;
+  try{const res=await fetch('https://design-scape-brief-hl.kitchenforge.workers.dev/assist',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',body:JSON.stringify({lang,question,context:aiPreferenceContext(),current:heads[step]||''}),signal:AbortSignal.timeout(9000)});if(!res.ok)throw Error();const body=await res.json();answerBox.textContent=body.text||c.error;try{localStorage.setItem(cacheKey,answerBox.textContent)}catch{}}catch{answerBox.textContent=c.error}finally{ask.disabled=false}
  };
 }
-function mountAiHelper(){
- const host=$('barActions');if(!host||host.querySelector('[data-ai-helper]'))return;
- const b=document.createElement('button');b.type='button';b.dataset.aiHelper='1';b.className='soft';b.textContent=(aiHelperCopy[lang]||aiHelperCopy.ar).button;b.onclick=()=>openAiHelper();host.append(b)
-}
+function mountAiHelper(){const host=$('barActions');if(!host||host.querySelector('[data-ai-helper]'))return;const b=document.createElement('button');b.type='button';b.dataset.aiHelper='1';b.className='soft';b.textContent=(aiHelperCopy[lang]||aiHelperCopy.ar).button;b.onclick=()=>openAiHelper();host.append(b)}
 setTimeout(mountAiHelper,0);
 
 language(lang);try{let i=Number(localStorage.getItem(key+'.step'));if(order().includes(i))step=i}catch{}render();save();
