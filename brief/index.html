@@ -375,6 +375,7 @@ body.printing #p14 .printed{min-height:34px}
 #planMsg{font-weight:bold}
 #modal .group input[type=checkbox]{margin-inline-end:5px}
 #modal .group select{flex:1;min-width:116px}
+.aiReview,.aiCard{background:#f3eee3;border:1px solid #dfd4c3;border-radius:12px;padding:10px 12px;margin:10px 0}.aiReview b,.aiCard b{display:block;color:#3f5737}.aiReview small{display:block;margin-top:3px}.aiCard p,#aiAnswer{white-space:pre-wrap;line-height:1.8}
 
 </style></head><body>
 <header id="tools"><div class="bar">
@@ -426,7 +427,7 @@ function relevant(k,blank=false){
  return true
 }
 const caption=k=>{let f=D[k],v=answer(k);return f.opts.length?[v].flat().map(i=>f.opts[i]).join(' · '):v};
-const photo=(k,t)=>`<img class="customImage" alt="${safe(t)}" src="${images[k]}">`;
+const photo=(k,t)=>`<img class="customImage" loading="lazy" decoding="async" alt="${safe(t)}" src="${images[k]}">`;
 const swatches=i=>`<div class="swatch">${pal[i].map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
 const cardKeys=['style','palette','materials','wall','layout'];
 function field(f,blank){
@@ -487,8 +488,10 @@ function sheet(p,blank=false){
 }
 function summary(){
  let lines=Object.values(D).filter(f=>has(f.name)&&relevant(f.name)).map(f=>`<div><b>${f.label}</b> · ${safe(caption(f.name))}</div>`).join('');
+ let review=typeof briefReview==='function'?briefReview():{score:0,issues:[]};
  let notes=[12,16];if(data.rooms.some(r=>r.type===6))notes.push(13);if(kitchen())notes.push(14);if(has('mounted'))notes.push(15);if(has('access')&&!answer('access').includes(4))notes.push(17);
- return `<div class="extra" id="summary">${brand}<b dir="ltr">${author} · ${data.number}</b><h2>${ui[4]}</h2>${board()}<div class="summaryItem">${lines}</div>${data.rooms.map(r=>'<div class="summaryItem"><b>'+safe(nameOf(r))+'</b> · '+[r.area?r.area+' m²':'',r.user,r.needs,C[14+r.closet],C[11+r.rank],C[18+r.floor],r.floorNote,r.ceiling,r.lighting,r.points?C[10]+' '+r.points:'',r.powerNote,...r.bath.map(i=>C[26+i])].filter(Boolean).map(safe).join(' · ')+'</div>').join('')}<div class="note"><b>${V[11]}</b><ul>${notes.map(i=>'<li>'+V[i]+'</li>').join('')}</ul></div><div class="screen">${V[18]}<br><button class="primary" onclick="deliver()">${wording[lang][0]}</button> <button onclick="share()">${ui[17]}</button> <button onclick="out(2)">${ui[3]}</button></div></div>`
+ const reviewTitle={ar:'مراجعة البريف',en:'Brief review',fr:'Revue du brief',de:'Brief-Prüfung'}[lang]||'Brief review',reviewEmpty={ar:'الاختيارات الأساسية متماسكة مبدئيًا',en:'Core choices are consistent so far',fr:'Les choix principaux sont cohérents pour le moment',de:'Die Grundauswahl ist bisher stimmig'}[lang]||'';
+ return `<div class="extra" id="summary">${brand}<b dir="ltr">${author} · ${data.number}</b><h2>${ui[4]}</h2>${board()}<div class="aiReview"><b>${reviewTitle} · ${review.score}%</b><small>${review.issues.length?review.issues.join(' · '):reviewEmpty}</small></div><div class="summaryItem">${lines}</div>${data.rooms.map(r=>'<div class="summaryItem"><b>'+safe(nameOf(r))+'</b> · '+[r.area?r.area+' m²':'',r.user,r.needs,C[14+r.closet],C[11+r.rank],C[18+r.floor],r.floorNote,r.ceiling,r.lighting,r.points?C[10]+' '+r.points:'',r.powerNote,...r.bath.map(i=>C[26+i])].filter(Boolean).map(safe).join(' · ')+'</div>').join('')}<div class="note"><b>${V[11]}</b><ul>${notes.map(i=>'<li>'+V[i]+'</li>').join('')}</ul></div><div class="screen">${V[18]}<br><button class="primary" onclick="deliver()">${wording[lang][0]}</button> <button onclick="share()">${ui[17]}</button> <button onclick="out(2)">${ui[3]}</button></div></div>`
 }
 
 const order=()=>[7,8,9,1,2,3,4,5,6,10,11,12,...(kitchen()?[13]:[]),14,15,16];
@@ -990,6 +993,19 @@ const aiHelperCopy={
  de:{button:'Design-Berater ✨',title:'Ihr Design-Berater',hint:'Sofortige Hinweise aus Ihren Auswahlfeldern und eine tiefere KI-Analyse.',placeholder:'Material, Farben, Grundriss, Licht oder Budget…',send:'Tiefe KI-Analyse',instant:'Sofort-Hinweis',busy:'Analyse…',offline:'Der Berater funktioniert auf der veröffentlichten Website.',error:'Analyse nicht verfügbar; nutzen Sie den Sofort-Hinweis.',quick:['Aktuelle Frage erklären','Materialien vergleichen','Meine Auswahl prüfen','Checkliste für das Designer-Gespräch','Passende Beleuchtung','Sparen ohne Qualitätsverlust?']}
 };
 function aiPreferenceContext(){const keys=['unit','style','palette','materials','wall','layout','finish','wood','lightingUse','temperature','goal','performance','priority','storage','comfort'];return keys.map(k=>{try{const v=caption(k);return v?`${k}: ${v}`:''}catch{return ''}}).filter(Boolean).join('\n').slice(0,5000)}
+function briefReview(){
+ const issues=[],answers=data.answers||{};
+ if(!has('style'))issues.push('اختيار طابع بصري');
+ if(!has('palette'))issues.push('لوحة ألوان');
+ if(kitchen()&&!has('extract'))issues.push('مسار شفاط المطبخ');
+ if(kitchen()&&!has('counter'))issues.push('خامة سطح العمل');
+ if(kitchen()&&!has('devices'))issues.push('قائمة أجهزة المطبخ');
+ if(has('children')&&+answer('children')>0&&!has('access'))issues.push('مراجعة أمان الأطفال والحركة');
+ if(has('budget')&&!has('scope'))issues.push('تحديد ما تشمله الميزانية');
+ if(has('layout')&&!has('lightingUse'))issues.push('ربط التوزيع بالإضاءة الوظيفية');
+ const measured=data.rooms.filter(r=>r.poly||r.area);if(measured.length&&measured.some(r=>!r.area))issues.push('مساحات بعض الغرف تحتاج معايرة');
+ const score=Math.max(0,100-issues.length*9);return {score,issues};
+}
 function aiInstant(question){
  const q=(question||'').toLowerCase(),c=aiHelperCopy[lang]||aiHelperCopy.ar,ctx=aiPreferenceContext();
  if(lang==='ar'){
@@ -997,7 +1013,7 @@ function aiInstant(question){
   if(/إضاءة|نور|lighting/.test(q))return 'ابدأ بثلاث طبقات: إضاءة عامة مريحة، إضاءة عمل فوق الأسطح، وإضاءة إبراز للحوائط أو الوحدات. اطلب تحديد أماكن المفاتيح والصيانة قبل اعتماد السقف.';
   if(/ميزانية|أوفر|توفير|سعر|budget|save/.test(q))return 'وفّر في العناصر القابلة للتغيير لاحقًا مثل الإكسسوارات والديكور، ولا تقلل من جودة العزل والمفصلات والأسطح ونقاط الكهرباء. اطلب بديلًا اقتصاديًا لكل خامة بدل حذف بند كامل.';
   if(/قائمة|تجهيز|checklist/.test(q))return 'قبل اجتماع المصمم جهّز: البلان أو المقاسات المتاحة، صور الحالة الحالية، قائمة الأجهزة، قطع الأثاث التي ستحتفظ بها، أولويات الميزانية، وأي صور إلهام. اترك المقاسات غير المؤكدة للمعاينة.';
-  if(/راجع|مراجعة|review/.test(q))return `مراجعة سريعة لاختياراتك: ${ctx||'لم تُدخل تفضيلات كافية بعد'}. أكمل الاستخدام اليومي، الميزانية، الخامات، الإضاءة، والقيود. بعد ذلك نراجع التعارضات قبل إرسال البريف.`;
+  if(/راجع|مراجعة|review/.test(q)){const r=briefReview();return `درجة اكتمال البريف ${r.score}%. ${r.issues.length?'النقاط المقترح استكمالها: '+r.issues.join('، ')+'.':'اختياراتك الأساسية متماسكة مبدئيًا.'} المقاسات النهائية تعتمد على المعاينة.`}
   if(/اشرح|شرح|explain/.test(q))return `السؤال الحالي مرتبط بقرار تصميمي. اختَر الإجابة الأقرب لاستخدامك اليومي، واكتب ملاحظة قصيرة إذا كان عندك قيد أو استثناء. المقاسات النهائية تعتمد على المعاينة.`;
   if(/مقارنة|قارن|compare/.test(q))return 'المقارنة الصحيحة تكون على أربعة محاور: الشكل، التحمل، الصيانة، والتكلفة الكلية. احتفظ بنفس اللون والمقاس عند مقارنة بديلين حتى تكون النتيجة عادلة.';
   return `اختياراتك الحالية: ${ctx||'لم تحدد تفضيلات كثيرة بعد'}. أكمل الأساسيات، ثم اطلب تثبيت المقاسات ونقاط الكهرباء والخامات في جدول اعتماد واضح.`;
@@ -1006,7 +1022,7 @@ function aiInstant(question){
 }
 function openAiHelper(pref=''){
  const c=aiHelperCopy[lang]||aiHelperCopy.ar;if(!document.querySelector('meta[name=ds-site]'))return toast(c.offline);
- dialog(`<h2>${c.title}</h2><p>${c.hint}</p><div class="group aiQuick">${c.quick.map(x=>`<button class="soft" type="button">${x}</button>`).join('')}</div><textarea id="aiQuestion" rows="3" maxlength="1000" placeholder="${c.placeholder}">${safe(pref)}</textarea><div class="aiCard"><b>${c.instant}</b><p id="aiInstant" role="status"></p></div><p id="aiAnswer" role="status"></p><div class="group"><button id="aiInstantBtn" class="soft" type="button">${c.instant}</button><button id="aiAsk" class="primary" type="button">${c.send}</button></div>`,true);
+ const review=briefReview();dialog(`<h2>${c.title}</h2><p>${c.hint}</p><div class="aiReview"><b>مراجعة البريف · ${review.score}%</b><small>${review.issues.length?review.issues.slice(0,3).join(' · '):'الاختيارات الأساسية متماسكة مبدئيًا'}</small></div><div class="group aiQuick">${c.quick.map(x=>`<button class="soft" type="button">${x}</button>`).join('')}</div><textarea id="aiQuestion" rows="3" maxlength="1000" placeholder="${c.placeholder}">${safe(pref)}</textarea><div class="aiCard"><b>${c.instant}</b><p id="aiInstant" role="status"></p></div><p id="aiAnswer" role="status"></p><div class="group"><button id="aiInstantBtn" class="soft" type="button">${c.instant}</button><button id="aiAsk" class="primary" type="button">${c.send}</button></div>`,true);
  const input=$('aiQuestion'),instant=$('aiInstant'),answerBox=$('aiAnswer'),ask=$('aiAsk');
  const showInstant=()=>{instant.textContent=aiInstant(input.value);try{localStorage.setItem('DS.ai.last',input.value)}catch{}};
  all('.aiQuick button',$('modal')).forEach(b=>b.onclick=()=>{input.value=b.textContent;showInstant();input.focus()});input.oninput=showInstant;$('aiInstantBtn').onclick=showInstant;showInstant();
