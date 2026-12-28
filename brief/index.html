@@ -376,6 +376,7 @@ body.printing #p14 .printed{min-height:34px}
 #modal .group input[type=checkbox]{margin-inline-end:5px}
 #modal .group select{flex:1;min-width:116px}
 .aiReview,.aiCard{background:#f3eee3;border:1px solid #dfd4c3;border-radius:12px;padding:10px 12px;margin:10px 0}.aiReview b,.aiCard b{display:block;color:#3f5737}.aiReview small{display:block;margin-top:3px}.aiCard p,#aiAnswer{white-space:pre-wrap;line-height:1.8}
+.planQuality{background:#eef2e9;border:1px solid #cbd8c3;border-radius:12px;padding:9px 12px;margin:8px 0}.planQuality b{display:block;color:#405e3d}.planQuality small{display:block;margin-top:3px}
 
 </style></head><body>
 <header id="tools"><div class="bar">
@@ -447,7 +448,7 @@ function options(items,selected='',base=0){return items.map((x,i)=>`<option valu
 const rkeys={4:['name','area','user','needs','closet','rank'],10:['name','floor','floorNote'],12:['name','ceiling','lighting','points','powerNote']},labels={4:[0,1,2,3,4,5],10:[0,6,7],12:[0,8,9,10,7]};
 function roomTable(p){
  let titles=labels[p].map(i=>C[i]);
- let top=p===4?`<div class="status"><b id="total"></b><button onclick="addRoom()">＋ ${ui[10]}</button><button class="primary" onclick="openPlan()">${P[0]} ↗</button></div>`:p===10&&!printing?`<div class="bulk"><select id="batch" name="batch" aria-label="${C[6]}">${options(C.slice(18,26))}</select><button onclick="applyFloor()">${ui[14]} · ${C[17]}</button></div>`:'';
+ let top=p===4?`<div class="status"><b id="total"></b><button onclick="addRoom()">＋ ${ui[10]}</button><button class="primary" onclick="openPlan()">${P[0]} ↗</button></div>`:p===10&&!printing?`<div class="bulk"><select id="batch" name="batch" aria-label="${C[6]}">${options(C.slice(18,26))}</select><button onclick="applyFloor()">${ui[14]} · ${C[17]}</button></div>`:p===13&&!printing?`<div class="status"><button class="soft" onclick="kitchenAdvisor()">✦ ${lang==='ar'?'مساعد المطبخ':lang==='fr'?'Conseiller cuisine':lang==='de'?'Küchenberater':'Kitchen advisor'}</button></div>`:'';
  if(p===10&&printing)titles=[C[0],...C.slice(18,26),C[7]];
  return top+`<div class="matrix m${p}"><div class="row head">${titles.map(t=>'<b>'+t+'</b>').join('')}</div>`+data.rooms.map(r=>{
  let cells=rkeys[p].map((k,j)=>{
@@ -463,6 +464,17 @@ function roomTable(p){
  }).join('');
  return `<div class="row"><button class="roomToggle" onclick="this.parentElement.classList.toggle('unfold')" data-toggle="${r.id}">＋ ${safe(nameOf(r))}</button>${cells}</div>`
  }).join('')+'</div>'+(p===4?data.rooms.filter(r=>r.type===6).map(r=>`<div class="bath group"><b>${safe(nameOf(r))}</b>${C.slice(26).map((x,i)=>`<label class="chip"><input type="checkbox" id="bath${r.id}_${i}" name="bath${r.id}" data-r="${r.id}" data-k="bath" value="${i}" ${r.bath.includes(i)?'checked':''}>${x}</label>`).join('')}</div>`).join(''):'')
+}
+function kitchenAdvisor(){
+ const a=[];
+ if(!has('layout'))a.push('اختار توزيع المطبخ بعد تحديد مكان الحوض والثلاجة والطبخ.');
+ if(!has('devices'))a.push('جهّز قائمة الأجهزة وموديلاتها أو مقاساتها قبل اعتماد الوحدات.');
+ if(!has('extract'))a.push('ثبّت مسار الشفاط وخروجه قبل إغلاق السقف أو الحائط.');
+ if(!has('counter'))a.push('قارن سطح العمل على التحمل والتنظيف ومقاومة الحرارة، وليس الشكل فقط.');
+ if(!has('energy'))a.push('حدد مصدر الطبخ والخدمات المطلوبة قبل تصميم وحدات الأجهزة.');
+ const title=lang==='ar'?'مراجعة المطبخ':lang==='fr'?'Revue de la cuisine':lang==='de'?'Küchenprüfung':'Kitchen review';
+ const ready=a.length?`<ul>${a.map(x=>'<li>'+x+'</li>').join('')}</ul>`:'<p>اختيارات المطبخ الأساسية متماسكة مبدئيًا. راجع المقاسات ومسارات الخدمات في المعاينة.</p>';
+ dialog(`<h2>${title}</h2><p>${lang==='ar'?'نقاط عملية تساعدك قبل اعتماد تصميم المطبخ.':''}</p><div class="aiReview"><b>${a.length?('ينقصك '+a.length+' نقاط'): 'جاهز للمراجعة'}</b>${ready}</div><div class="group"><button class="soft" onclick="closeBox();go(12)">${D.lightingUse?.label||'الإضاءة والكهرباء'}</button><button class="primary" onclick="closeBox();go(13)">${heads[13]||'المطبخ'}</button></div>`,true)
 }
 function addRoom(){if(data.rooms.length>=80)return;let r=room(11,data.next++);data.rooms.push(r);save();render();let el=$('r'+r.id+'_name');el.closest('.row').classList.add('unfold');el.focus()}
 function removeRoom(id){if(data.rooms.length>1&&confirm(ui[11]+'?')){data.rooms=data.rooms.filter(r=>r.id!==id);save();render()}}
@@ -481,6 +493,7 @@ function sheet(p,blank=false){
  ${p===1?`<div class="hero"><div><h1>${ui[0]}</h1><small dir="ltr">${author}</small></div>${photo('cover','Design Scape')}</div>`:''}
  ${p===7&&!printing?`<div class="between intro"><button class="soft" onclick="go(1)">${heads[1]} ↗</button></div>`:''}
  ${[7,8].includes(p)&&!printing?'<div class="mood">'+board()+'</div>':''}
+ ${p===13&&!printing?`<div class="status"><button class="soft" onclick="kitchenAdvisor()">✦ ${lang==='ar'?'مساعد المطبخ':lang==='fr'?'Conseiller cuisine':lang==='de'?'Küchenberater':'Kitchen advisor'}</button></div>`:''}
  ${rkeys[p]?roomTable(p):''}
  ${!list.length?'<div class="note">'+V[21]+'</div>':''}
  <div class="grid">${list.map(f=>f.extra&&!printing?'<details class="wide"><summary>'+f.label+'</summary>'+field(f)+'</details>':field(f)).join('')}</div></div>
@@ -791,7 +804,9 @@ function planPaint(){
  $('cal').disabled=mode!=='scale';$('auto').disabled=$('pen').disabled=!scale;$('finish').disabled=mode!=='draw'||points.length<3;
  $('use').disabled=$('append').disabled=!scale||!rooms.some(r=>r.on)||mode!=='select';
  $('planMsg').textContent=P[mode==='scale'?2:mode==='draw'?7:13]+(mode==='draw'?' · '+L.extras[1]:'');
- $('found').innerHTML=rooms.map((r,i)=>`<div class="group"><label class="chip"><input name="use${i}" id="use${i}" type="checkbox" ${r.on?'checked':''} onchange="draft.rooms[${i}].on=this.checked;planPaint()">${i+1} · ${digits((area(r.p)*scale*scale).toFixed(2))} m²</label><select aria-label="${ui[25]}" id="pt${i}" name="pt${i}" onchange="draft.rooms[${i}].type=+this.value">${options(T,r.type)}</select><button class="soft" onclick="editBoundary(${i})">${P[17]}</button></div>`).join('')
+ const quality=rooms.length?Math.max(35,Math.min(98,78+Math.min(15,rooms.length)-rooms.filter(r=>area(r.p)<40).length*3)):(mode==='select'?20:0);
+ const qText=rooms.length?(rooms.some(r=>area(r.p)<40)?'فيه غرف صغيرة أو حدود تحتاج مراجعة يدوية قبل النقل.':'الحدود المكتشفة قابلة للمراجعة. راجع نوع كل غرفة والمقياس قبل النقل.'):'بعد المعايرة اضغط كشف الغرف أو ارسم الحدود يدويًا.';
+ $('found').innerHTML=`<div class="planQuality"><b>${lang==='ar'?'جودة قراءة البلان':'Plan reading quality'} · ${quality}%</b><small>${qText}</small></div>`+rooms.map((r,i)=>`<div class="group"><label class="chip"><input name="use${i}" id="use${i}" type="checkbox" ${r.on?'checked':''} onchange="draft.rooms[${i}].on=this.checked;planPaint()">${i+1} · ${digits((area(r.p)*scale*scale).toFixed(2))} m²</label><select aria-label="${ui[25]}" id="pt${i}" name="pt${i}" onchange="draft.rooms[${i}].type=+this.value">${options(T,r.type)}</select><button class="soft" onclick="editBoundary(${i})">${P[17]}</button></div>`).join('')
 }
 function editBoundary(i){if(!draft.scale)return;let r=draft.rooms.splice(i,1)[0];draft.points=r.p.slice();draft.editType=r.type;draft.mode='draw';planPaint()}
 function transfer(append){
