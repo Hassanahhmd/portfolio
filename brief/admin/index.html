@@ -5,7 +5,7 @@
 @media(max-width:780px){.split{display:block}#items{max-height:28vh}article{margin-top:10px}main{padding:10px;margin:0}.tile{font-size:12px}}@media print{header button,.screen,#stats,.split>aside,#msg,#notice{display:none}.split{display:block}body,header{background:white;color:#222}article{border:0}}
 </style></head>
 <body><header><div dir="ltr"><strong>Design Scape</strong><small>Eng.Hassan lasheen</small></div><button id="exit" hidden>خروج</button></header>
-<main><div id="msg" role="status"></div><form id="login"><h2>طلبات التصميم</h2><label>رمز المكتب الخاص<input id="pass" type="password" autocomplete="off" required></label><small>استخدم رمز المكتب فقط. لا تدخل مفتاح Google.</small><button class="hot">دخول</button></form>
+<main><div id="msg" role="status"></div><form id="login"><h2>طلبات التصميم</h2><label>رمز المكتب الخاص<input id="pass" type="password" autocomplete="off" required></label><small>يمكنك لصق الرمز وحده أو نسخ محتوى ملف Office-Access.txt كاملًا. لا تدخل مفتاح Google.</small><button class="hot">دخول</button></form>
 <div id="panel" hidden><div class="row screen"><button id="refresh">تحديث</button><a href="../">شيت العميل</a><a href="../#office" target="_blank" rel="noopener">تحليل بلان تجريبي</a></div><div id="stats"></div><div id="notice"></div>
 <div class="split"><aside><div class="row"><input id="search" placeholder="اسم أو رقم متابعة"><select id="filter"></select></div><div id="items"></div><button id="more" hidden>تحميل المزيد</button></aside>
 <article id="detail">اختار طلبًا لعرض التفاصيل.</article></div></div></main>
@@ -62,7 +62,7 @@ async function show(id){
  $('ask').onclick=async()=>{if(!confirm('إرسال الاختيارات غير السرية إلى Gemini؟'))return;let box=$('analysis'),b=$('ask');b.disabled=true;box.textContent='جاري التحليل…';try{let res=await call('analysis',{id});box.textContent=res.text;await refresh()}catch(e){box.textContent=e.message}finally{b.disabled=false}};
  if(innerWidth<780)$('detail').scrollIntoView()
 }
-$('login').onsubmit=async e=>{e.preventDefault();token=$('pass').value.trim();$('pass').value='';try{await refresh();$('login').hidden=true;$('panel').hidden=$('exit').hidden=false}catch(e){token='';alertMsg(e.message)}};
+$('login').onsubmit=async e=>{e.preventDefault();const raw=$('pass').value;const found=raw.match(/[a-f0-9]{48}/i);token=(found?found[0]:raw).trim();$('pass').value='';try{await refresh();$('login').hidden=true;$('panel').hidden=$('exit').hidden=false}catch(e){token='';alertMsg(e.message||'تعذر تسجيل الدخول. راجع رمز المكتب ثم أعد المحاولة.')}};
 $('refresh').onclick=()=>refresh().catch(e=>alertMsg(e.message));$('more').onclick=()=>refresh(true).catch(e=>alertMsg(e.message));
 $('exit').onclick=reset;$('search').oninput=$('filter').onchange=render;
 </script></body></html>
