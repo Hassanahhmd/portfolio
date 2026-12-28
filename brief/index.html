@@ -387,6 +387,23 @@ body.printing #p14 .printed{min-height:34px}
 #modal .aiReview button,#advice button{width:auto;margin-inline:4px}
 @media screen{.actions{flex-wrap:wrap}.bar{flex-wrap:wrap}#scene{background:#ede9df;aspect-ratio:10/7}#modal{max-height:90dvh;overflow:auto}#aiQuestion{margin:10px auto}}
 @media screen and (max-width:740px){#tools .actions{width:100%;justify-content:center}#tools .actions button{font-size:11px}#modal.large{width:97vw}#quicklinks{margin-bottom:4px}}
+.choicePair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+#studioAccess{max-width:880px;margin:auto;padding:7px 12px 10px}
+.choicePair button{display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:800;line-height:1.45;min-height:47px;min-width:0;padding:8px;border-radius:13px;transition:filter .15s}
+.choicePair button span{font-size:21px;line-height:1}
+.choicePair .routePick{background:#eef2df;color:#24321a;border:1px solid #cbd4b8}
+.choicePair .tastePick{background:#ff983f;color:#261705;border:1px solid #ffb676}
+.choicePair button:hover{filter:brightness(1.08)}
+.choicePair button:focus-visible,.extraChoices button:focus-visible{outline:3px solid #60aaf3;outline-offset:2px}
+#summary .extendBrief{padding:20px;margin:24px 0;border-radius:20px;background:#293322;color:#fffdf8;text-align:start}
+#summary .extendBrief h3{color:inherit;margin:0;font-size:20px}
+#summary .extendBrief p{color:#e6eadb;font-size:14px;margin:5px 0 14px}
+.extraChoices{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.extraChoices button{background:#414e34;color:#fff;border:1px solid #687959;font-size:13px;padding:6px 10px}
+@media(max-width:600px){#studioAccess{padding:6px 7px 8px}.choicePair{gap:6px;grid-template-columns:.92fr 1.08fr}.choicePair button{font-size:13px;gap:4px;padding:6px 3px;min-height:44px}.choicePair button span{font-size:16px}#summary .extendBrief{padding:14px}#summary .extendBrief .choicePair{grid-template-columns:1fr}.extraChoices button{font-size:12px}}
+@media(max-height:500px){#tools{top:calc(var(--accessShown,72px) - var(--accessHeight,72px))}}
+@media print{#studioAccess,.extendBrief{display:none!important}}
+body.printing #studioAccess,body.printing .extendBrief{display:none!important}
 
 
 </style></head><body>
@@ -516,7 +533,7 @@ function summary(){
  let review=typeof briefReview==='function'?briefReview():{score:0,issues:[]};
  let notes=[12,16];if(data.rooms.some(r=>r.type===6))notes.push(13);if(kitchen())notes.push(14);if(has('mounted'))notes.push(15);if(has('access')&&!answer('access').includes(4))notes.push(17);
  const reviewTitle={ar:'مراجعة البريف',en:'Brief review',fr:'Revue du brief',de:'Brief-Prüfung'}[lang]||'Brief review',reviewEmpty={ar:'الاختيارات الأساسية متماسكة مبدئيًا',en:'Core choices are consistent so far',fr:'Les choix principaux sont cohérents pour le moment',de:'Die Grundauswahl ist bisher stimmig'}[lang]||'';
- return `<div class="extra" id="summary">${brand}<b dir="ltr">${author} · ${data.number}</b><h2>${ui[4]}</h2>${board()}${projectReport()}<div class="aiReview"><b>${reviewTitle} · ${review.score}%</b><small>${review.issues.length?review.issues.map(safe).join(' · '):reviewEmpty}</small></div><div class="summaryItem">${lines}</div>${data.rooms.map(r=>'<div class="summaryItem"><b>'+safe(nameOf(r))+'</b> · '+[r.area?r.area+' m²':'',r.user,r.needs,C[14+r.closet],C[11+r.rank],C[18+r.floor],r.floorNote,r.ceiling,r.lighting,r.points?C[10]+' '+r.points:'',r.powerNote,...r.bath.map(i=>C[26+i])].filter(Boolean).map(safe).join(' · ')+'</div>').join('')}<div class="note"><b>${V[11]}</b><ul>${notes.map(i=>'<li>'+V[i]+'</li>').join('')}</ul></div><div class="screen">${V[18]}<br><button class="primary" onclick="deliver()">${wording[lang][0]}</button> <button onclick="share()">${ui[17]}</button> <button onclick="out(2)">${ui[3]}</button></div></div>`
+ return `<div class="extra" id="summary">${brand}<b dir="ltr">${author} · ${data.number}</b><h2>${ui[4]}</h2>${board()}${projectReport()}<div class="aiReview"><b>${reviewTitle} · ${review.score}%</b><small>${review.issues.length?review.issues.map(safe).join(' · '):reviewEmpty}</small></div><div class="summaryItem">${lines}</div>${data.rooms.map(r=>'<div class="summaryItem"><b>'+safe(nameOf(r))+'</b> · '+[r.area?r.area+' m²':'',r.user,r.needs,C[14+r.closet],C[11+r.rank],C[18+r.floor],r.floorNote,r.ceiling,r.lighting,r.points?C[10]+' '+r.points:'',r.powerNote,...r.bath.map(i=>C[26+i])].filter(Boolean).map(safe).join(' · ')+'</div>').join('')}<div class="note"><b>${V[11]}</b><ul>${notes.map(i=>'<li>'+V[i]+'</li>').join('')}</ul></div>${extendBrief()}<div class="screen">${V[18]}<br><button class="primary" onclick="deliver()">${wording[lang][0]}</button> <button onclick="share()">${ui[17]}</button> <button onclick="out(2)">${ui[3]}</button></div></div>`
 }
 
 const order=()=>data.quick?[7,1,4,8,6,16]:[7,1,4,2,5,8,9,6,10,11,12,...(kitchen()?[13]:[]),3,14,15,16];
@@ -565,7 +582,7 @@ function go(p){if(!order().includes(p)){data.quick=false;save()}step=p;try{local
 function render(){
  view3?.dispose();view3=null;
  if(!data.rooms.some(r=>r.id===activeRoom))activeRoom=0;
- const ids=order();if(!ids.includes(step))step=14;
+ const ids=order();if(!ids.includes(step))step=ids[0];
  let j=ids.indexOf(step);
  $('form').dir=lang==='ar'?'rtl':'ltr';
  $('form').innerHTML=whole?Array.from({length:14},(_,i)=>sheet(i+1)).join(''):step<=14?sheet(step):step===15?sceneUI():summary();
@@ -575,7 +592,7 @@ function render(){
  $('wizard').hidden=whole;
  $('quicklinks').innerHTML='<button onclick="go(7)">'+D.style.label+'</button><button onclick="openPlan()">'+P[0]+' ＋</button><button onclick="go(15)">'+V[1]+'</button><button onclick="go(16)">'+ui[4]+'</button>';
  progress();total();
- mountAiHelper();
+ mountAiHelper();mountAccess();
  if(!whole&&step===15)mountScene();
  if(innerWidth<=1010)$('dots').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -1357,6 +1374,35 @@ function furnishingPanel(bar){
  bar.append(pick)
 }
 
+const discoverText=()=>tr('اكتشف ذوقك بالصور|Find your style|Trouver mon style|Stil entdecken')
+const detailsText=()=>tr('كمّل التفاصيل|Add details|Ajouter des détails|Details ergänzen')
+function accessButtons(){
+ const action=data.quick?detailsText():tr('الجولة السريعة|Quick tour|Parcours rapide|Kurzmodus')
+ return '<button type="button" class="routePick" onclick="toggleRoute()"><span aria-hidden="true">'+(data.quick?'＋':'⚡︎')+'</span>'+action+'</button><button type="button" class="tastePick" onclick="duel()"><span aria-hidden="true">✦</span>'+discoverText()+'</button>'
+}
+function mountAccess(){
+ let node=$('studioAccess')
+ if(!node){node=document.createElement('div');node.id='studioAccess';node.className='choicePair screen';$('track').before(node)}
+ node.innerHTML=accessButtons()
+ if(!node.watcher){node.watcher=new ResizeObserver(()=>{const bar=$('tools');bar.style.setProperty('--accessHeight',bar.offsetHeight+'px');bar.style.setProperty('--accessShown',(node.offsetHeight+6)+'px')});node.watcher.observe($('tools'))}
+}
+function studioTools(p){
+ if(![1,4].includes(p))return ''
+ return '<div class="studioTools"><button class="primary" onclick="schedule()">＋ '+tr('كوّن غرف مشروعك|Set up rooms|Créer les pièces|Räume planen')+'</button></div>'
+}
+function addDetail(p){
+ data.quick=false;save();go(p)
+}
+function toggleRoute(){
+ if(data.quick)return addDetail(step===16||whole?2:step)
+ data.quick=true;save();go(order().includes(step)?step:7)
+}
+function extendBrief(){
+ if(printing||!data.quick)return ''
+ const pages=[2,5,9,10,11,12,...(kitchen()?[13]:[]),15]
+ return '<section class="extendBrief screen"><h3>'+tr('تحب تزود تفاصيل قبل الإرسال؟|Want to add anything before sending?|Envie de préciser votre projet ?|Noch etwas vor dem Senden ergänzen?')+'</h3><p>'+tr('إجاباتك هتفضل زي ما هي. اختار قسم، أو كمّل الجولة بالتفصيل.|Your answers stay in place. Pick a section or continue the full brief.|Vos réponses sont conservées. Choisissez une rubrique ou continuez le parcours complet.|Deine Antworten bleiben erhalten. Wähle einen Bereich oder mache ausführlich weiter.')+'</p><div class="choicePair">'+accessButtons()+'</div><div class="extraChoices">'+pages.map(n=>'<button type="button" onclick="addDetail('+n+')">＋ '+safe(heads[n])+'</button>').join('')+'</div></section>'
+}
+
 /* Fast client design concierge: instant local guidance first, Gemini deep analysis second. */
 const aiHelperCopy={
  ar:{button:'مستشار التصميم ✨',title:'مستشار تصميمك',hint:'إجابة فورية من اختياراتك، وتحليل أعمق عند الطلب.',placeholder:'اكتب سؤالك: خامة، لون، توزيع، إضاءة أو ميزانية…',send:'تحليل أعمق بالـ AI',instant:'إجابة فورية',busy:'جاري التحليل…',offline:'المستشار يعمل داخل الموقع المنشور.',error:'تعذر التحليل الآن؛ استخدم الإرشاد الفوري.',quick:['اشرح السؤال الحالي','قارن الخامات','راجع اختياراتي','اعمل قائمة تجهيز للمصمم','اقترح إضاءة مناسبة','كيف أوفر بدون التضحية بالجودة؟']},
@@ -1420,15 +1466,6 @@ function mountAiHelper(){const host=$('barActions');if(!host||host.querySelector
 const tr=s=>s.split('|')[langs.indexOf(lang)]
 const shortFields='style styleNote unit condition size client phone palette scope amount priority budget roomNote'.split(' ')
 const essentials=()=>Object.values(D).filter(f=>f.req&&relevant(f.name))
-const guided=()=>tr('جولة سريعة|Quick tour|Parcours rapide|Kurzmodus')
-const complete=()=>tr('كل التفاصيل|Full brief|Tout le projet|Alle Details')
-function studioTools(p){
- const mode=data.quick?complete():guided()
- return '<div class="studioTools"><button onclick="toggleRoute()">'+mode+' ↗</button>'+
- (p===7?'<button class="primary" onclick="duel()">✦ '+tr('اكتشف ذوقك بالصور|Find your style|Trouvez votre style|Stil entdecken')+'</button>':'')+
- ([1,4].includes(p)?'<button class="primary" onclick="schedule()">'+tr('كوّن غرف مشروعك|Set up rooms|Créer les pièces|Räume planen')+'</button>':'')+'</div>'
-}
-function toggleRoute(){data.quick=!data.quick;save();go(order().includes(step)?step:7)}
 function schedule(){
  const types=office()?[9,7,6,5,11]:[0,1,2,3,4,5,6,7,8,9,10,11]
  const initial=office()?[9,6]:[0,3,5,6]
