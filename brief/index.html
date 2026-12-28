@@ -597,7 +597,7 @@ $('form').oninput=e=>{
  let prop=x.dataset.k;
  if(prop==='bath')r.bath=all('[name="'+k+'"]:checked').map(y=>+y.value);
  else r[prop]=x.tagName==='SELECT'&&x.value!==''?+x.value:x.type==='number'&&x.value!==''?String(Math.max(0,+x.value)):x.value;
- if(prop==='area'&&r.poly){if(!confirm(P[17]+'? '+P[21]+'?')){r.area=area(r.poly).toFixed(2);x.value=r.area;return}delete r.poly}
+ if(prop==='area'&&r.poly){if(!confirm(P[17]+'? '+P[21]+'?')){r.area=area(r.poly).toFixed(2);x.value=r.area;return}delete r.poly;delete r.openings}
  save();total();
  if(prop==='type'){let p=x.closest('section').id;render();$(p).querySelector('[data-toggle="'+r.id+'"]').parentElement.classList.add('unfold')}
  if(prop==='name')all('[data-toggle="'+r.id+'"]').forEach(b=>b.textContent='＋ '+nameOf(r));
@@ -724,7 +724,7 @@ function simplify(p,t){
 function detect(){
  let {image,scale}=draft,W=image.width,H=image.height,N=W*H;
  let raw=image.getContext('2d').getImageData(0,0,W,H).data,cut=+$('sensitivity').value,m=new Int32Array(N),q=new Int32Array(N),rooms=[],num=1;
- for(let j=0;j<N;j++)if((raw[j*4]+raw[j*4+1]+raw[j*4+2])/3<cut)m[j]=-1;
+ wallMask(raw,m,cut);draft.gaps=[]
  if($('bridge').checked)bridge(m,W,H,scale);for(let j=W+1;j<N-W-1;j++)if(m[j]===-1)for(let k of [j+1,j-1,j+W,j-W])if(!m[k])m[k]=-2;
  for(let j=0;j<N;j++){
  if(m[j])continue;
@@ -790,7 +790,7 @@ async function officeAction(){
 }
 
 function openPlan(){queueMicrotask(officeAction);
- dialog(`<h2>${P[0]}</h2><p>${P[18]}</p><label class="chip">＋ ${P[1]}<input type="file" id="planFile" name="planFile" accept="image/png,image/jpeg,image/webp" hidden></label><div id="workbench" hidden><div class="group"><input type="number" min=".01" step=".01" id="metres" name="metres" placeholder="${P[3]}"><button id="cal">${P[4]}</button><button id="auto">${P[5]}</button><label>${P[24]} <input id="sensitivity" name="sensitivity" type="range" min="45" max="225" value="145"></label></div><label><input type="checkbox" name="bridge" id="bridge"> ${L.extras[0]}</label><p id="planMsg"></p><canvas id="trace"></canvas><div class="group"><button id="pen">${P[6]}</button><button id="back">${ui[15]}</button><button id="finish">${P[8]}</button><button id="scaleAgain" class="soft">${P[15]}</button></div><div id="found"></div><small>${P[19]} · ${L.extras[6]}</small><div class="group"><button class="primary" id="use">${P[12]}</button><button id="append">${P[22]}</button></div></div>`,true);
+ dialog(`<h2>${P[0]}</h2><p>${P[18]}</p><label class="chip">＋ ${P[1]}<input type="file" id="planFile" name="planFile" accept="image/png,image/jpeg,image/webp" hidden></label><div id="workbench" hidden><div class="group"><input type="number" min=".01" step=".01" id="metres" name="metres" placeholder="${P[3]}"><button id="cal">${P[4]}</button><button id="auto">${P[5]}</button><label>${P[24]} <input id="sensitivity" name="sensitivity" type="range" min="45" max="225" value="145"></label></div><label><input type="checkbox" name="bridge" id="bridge" checked> ${L.extras[0]}</label><p id="planMsg"></p><canvas id="trace"></canvas><div class="group"><button id="pen">${P[6]}</button><button id="back">${ui[15]}</button><button id="finish">${P[8]}</button><button id="scaleAgain" class="soft">${P[15]}</button></div><div id="found"></div><small>${P[19]} · ${L.extras[6]}</small><div class="group"><button class="primary" id="use">${P[12]}</button><button id="append">${P[22]}</button></div></div>`,true);
  const rotate=document.createElement('button');rotate.textContent='↻ 90°';$('cal').before(rotate);rotate.onclick=()=>{if(draft.rooms.length&&!confirm(P[21]+'?'))return;const im=draft.image,n=document.createElement('canvas');n.width=im.height;n.height=im.width;const g=n.getContext('2d');g.translate(n.width,0);g.rotate(Math.PI/2);g.drawImage(im,0,0);draft={image:n,scale:0,mode:'scale',rooms:[],points:[]};planPaint()};
  $('bridge').onchange=()=>{if(draft?.scale&&(!draft.rooms.length||confirm(P[21]+'?')))detect()};$('planFile').onchange=async e=>{
  if(draft&&!confirm(P[26]))return;
@@ -824,6 +824,7 @@ function planPaint(){
  const selected=rooms.filter(r=>r.on),quality=selected.length+' / '+rooms.length;
  const qText=scale?P[10]+' · '+digits(selected.reduce((a,r)=>a+area(r.p)*scale*scale,0))+' m² · '+T[11]+' × '+selected.filter(r=>r.type===11).length+' · '+P[19]:P[2];
  $('found').innerHTML=`<div class="planQuality"><b>${ui[25]} · ${quality}</b><small>${qText}</small></div>`+rooms.map((r,i)=>`<div class="group"><label class="chip"><input name="use${i}" id="use${i}" type="checkbox" ${r.on?'checked':''} onchange="draft.rooms[${i}].on=this.checked;planPaint()">${i+1} · ${digits((area(r.p)*scale*scale).toFixed(2))} m²</label><select aria-label="${ui[25]}" id="pt${i}" name="pt${i}" onchange="draft.rooms[${i}].type=+this.value;planPaint()">${options(T,r.type)}</select><button class="soft" onclick="editBoundary(${i})">${P[17]}</button></div>`).join('')
+ reviewGaps(g,w)
 }
 function editBoundary(i){if(!draft.scale)return;let r=draft.rooms.splice(i,1)[0];draft.points=r.p.slice();draft.editType=r.type;draft.mode='draw';planPaint()}
 function transfer(append){
@@ -832,15 +833,15 @@ function transfer(append){
  if(!append&&!confirm(P[11]))return;
  if(!append)data.rooms=[];
  for(const item of list){
- let r=room(item.type,data.next++);r.poly=item.p.map(pt=>pt.map(x=>+((x*draft.scale).toFixed(4))));r.area=area(r.poly).toFixed(2);data.rooms.push(r)
+ let r=room(item.type,data.next++);r.poly=item.p.map(pt=>pt.map(x=>+((x*draft.scale).toFixed(4))));r.area=area(r.poly).toFixed(2);attachGaps(r);data.rooms.push(r)
  }
  closeBox();save();activeRoom=0;go(4)
 }
 
 
 function bridge(m,W,H,scale){
- const max=Math.min(150,Math.round(1.08/scale));
- let copy=m.slice();
+ const max=Math.min(400,Math.round(1.18/scale));
+ let copy=m.slice(),runs=[],recent=new Map();
  for(let direction of [1,W]){
  let rows=direction===1?H:W,len=direction===1?W:H;
  for(let r=0;r<rows;r++){
@@ -849,11 +850,21 @@ function bridge(m,W,H,scale){
  let idx=direction===1?r*W+j:j*W+r;
  if(copy[idx]!==-1)continue;
  let k=j;while(k+1<len&&copy[idx+direction*(k+1-j)]===-1)k++;
- if(end>=0&&j-end<=max&&width>=6&&k-j>=6)for(let n=1;n<j-end;n++)m[idx-n*direction]=-1;
+ const gap=j-end-1
+ if(end>=0&&gap<=max&&width>=6&&k-j>=6){
+ for(let n=1;n<=gap;n++)m[idx-n*direction]=-1
+ if(gap*scale>=.56&&Math.min(width,k-j+1)*scale>.11){
+ const key=direction+':'+Math.round((j+end)/6)+':'+Math.round(gap/4)
+ let run=recent.get(key)
+ if(run&&run.row+run.count===r)run.count++
+ else{run={vertical:direction===W,row:r,count:1,mid:(j+end)/2,width:gap};runs.push(run);recent.set(key,run)}
+ }
+ }
  width=k-j+1;end=k;j=k
  }
  }
  }
+ draft.gaps=gapCandidates(runs,scale)
 }
 function enableDrag(){
  let c=$('trace'),idx=-1;
@@ -1019,6 +1030,73 @@ function exampleRoom(i){
 }
 
 
+const guideRules=[
+[/ارض|باركيه|بلاط|بورسل|floor|parquet|carrel|revêt|boden|fliese/,'materials','قارن عينة بورسلين مطفي بعينة فينيل مناسبة للاستخدام. جرّب التنظيف، صوت الخطوات وملمس السطح في ضوء الغرفة.|Compare matte porcelain with suitable vinyl. Test cleaning, footfall noise and texture in the room.|Comparez grès mat et vinyle adapté. Testez nettoyage, bruit de pas et toucher sur place.|Mattes Feinsteinzeug und geeignetes Vinyl vor Ort auf Pflege, Trittschall und Haptik prüfen.'],
+[/اطفال|طفل|اولاد|كلب|قطط|kid|child|dog|pet\b|enfant|chien|kind|hund/,'performance','مع الأطفال أو الحيوانات، اطلب عينة قابلة للغسل واختبر أثر الخدوش. خلّي مسار اللعب بعيد عن حواف الأثاث الحادة.|For kids or pets, test a washable sample for scratches. Keep sharp edges out of play routes.|Avec enfants ou animaux, testez une finition lavable et résistante aux rayures. Évitez les angles vifs dans le passage.|Bei Kindern oder Tieren eine abwaschbare Oberfläche auf Kratzer testen. Scharfe Kanten außerhalb der Spielzone halten.'],
+[/مطبخ|جزير|kitchen|island|cuisine|îlot|küche|insel/,'layout','ارسم فتحات التلاجة وغسالة الأطباق على البلان. لو الجزيرة بتقطع طريق الحوض، جرّب شبه جزيرة أو ترابيزة متحركة.|Mark fridge and dishwasher swings. If an island blocks access to the sink, try a peninsula or rolling table.|Tracez l’ouverture du frigo et du lave-vaisselle. Si l’îlot gêne l’évier, essayez une péninsule ou une desserte.|Öffnung von Kühlschrank und Spüler einzeichnen. Blockiert die Insel die Spüle, Halbinsel oder Rolltisch prüfen.'],
+[/نور|اضاء|انار|light|lamp|éclair|lumi|licht|leucht/,'lightingUse','افصل إنارة الحركة عن إنارة الشغل. جرّب مكان الضوء وأنت واقف قدام السطح عشان ظلك ما يغطيهوش.|Separate ambient and task lighting. Stand at the counter and check your shadow.|Séparez lumière générale et de travail. Vérifiez votre ombre devant le plan de travail.|Raum- und Arbeitslicht trennen. Schatten am Arbeitsplatz im Stehen prüfen.'],
+[/ميزان|تكلف|فلوس|سعر|budget|cost|prix|coût|kosten|preis/,'priority','قسّم البنود لضروري وممكن يتأجل. قارن عروض بنفس الكميات والتركيب والنقل، وحدد إيه هتحتفظ بيه.|Split essentials from later upgrades. Compare quotes with matching quantities, installation and delivery.|Distinguez priorités et achats différés. Comparez quantités, pose et livraison identiques.|Muss und später trennen. Angebote mit gleichen Mengen, Montage und Lieferung vergleichen.'],
+[/حمام|رطوب|bath|wet|douche|bain|bad\b|dusche/,'materials','حدّد مناطق البلل وفتح باب الدش. اطلب بيانات مقاومة الانزلاق للاستخدام المبلل وراجع الصرف والعزل مع المختص.|Mark wet zones and shower swing. Request wet-use slip data and review waterproofing and drainage with a specialist.|Repérez zones humides et ouverture de douche. Faites vérifier glissance, étanchéité et évacuation.|Nassbereiche und Duschtür markieren. Rutschhemmung, Abdichtung und Abfluss fachlich prüfen lassen.'],
+[/تخزين|دولاب|صغير|ضيق|storag|small|compact|rangem|petit|stauraum|klein/,'storage','قيس أكبر غرض محتاج تخزنه. استخدم العمق المناسب ليه فقط، وجرّب فتح الأدراج بالكامل مع وجود شخص في الممر.|Measure the largest item first. Limit cabinet depth and test fully opened drawers with someone in the aisle.|Mesurez le plus grand objet. Limitez la profondeur et testez le passage tiroirs ouverts.|Größten Gegenstand messen. Schranktiefe begrenzen und Durchgang bei offenen Schubladen prüfen.'],
+[/الوان|لون|دهان|color|colour|paint|couleur|peinture|farbe/,'palette','جرّب عينتين على حائطين مختلفين جنب الأرضية. قارنهم الصبح وبالليل تحت الإضاءة الفعلية قبل اختيار اللون.|Try two samples beside the flooring on different walls. Compare daylight and evening light.|Testez deux teintes près du sol sur deux murs, le matin et le soir.|Zwei Muster neben dem Boden auf verschiedenen Wänden morgens und abends vergleichen.'],
+[/ستايل|ذوق|طراز|style|stil/,'style','اختار صورتين بتحبهم وحدد العنصر المشترك، زي دفء الخشب أو بساطة الخطوط. ابدأ بيه في أكبر قطعة أثاث.|Choose two images and identify a shared feature, such as warm wood. Use it on the largest piece.|Repérez un élément commun entre deux photos et reprenez-le sur le meuble principal.|Ein gemeinsames Merkmal zweier Lieblingsbilder am größten Möbelstück aufgreifen.'],
+[/بلان|مخطط|مساح|plan|maß|grundriss/,'size','اختار أطول بُعد معروف للمعايرة بالمتر. راجع بُعد تاني مستقل وحدود كل غرفة قبل النقل للمعاينة.|Calibrate with the longest known dimension in metres. Check a second dimension and room boundaries before import.|Calibrez avec la plus longue cote connue en mètres. Vérifiez une autre cote et les contours avant import.|Mit der längsten bekannten Strecke in Metern kalibrieren. Zweites Maß und Konturen vor Import prüfen.']
+]
+function instantAdvice(q){
+ const normal=q.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065f]/g,'')
+ const hits=guideRules.filter(([pattern])=>pattern.test(normal)).slice(0,2)
+ if(!hits.length)return tr('مفيش إجابة محلية مطابقة. جرّب سؤال عن الأرضيات، المطبخ، الإضاءة، التخزين أو الميزانية.|No local match. Try floors, kitchens, lighting, storage or budget.|Aucune réponse locale. Essayez sol, cuisine, éclairage, rangement ou budget.|Kein lokaler Treffer. Boden, Küche, Licht, Stauraum oder Budget versuchen.')
+ return hits.map(([,k,s])=>(D[k]?.opts.length&&has(k)?D[k].label+' · '+caption(k)+'\n':'')+tr(s)).join('\n\n')
+}
+
+function wallMask(raw,m,cut){
+ const histogram=new Uint32Array(256),gray=new Uint8Array(m.length)
+ for(let j=0;j<m.length;j++){const i=j*4;gray[j]=(raw[i]*77+raw[i+1]*150+raw[i+2]*29)>>8;histogram[gray[j]]++}
+ function percentile(f){let a=0;for(let i=0;i<256;i++){a+=histogram[i];if(a>=gray.length*f)return i}return 255}
+ const flip=percentile(.5)<110,lo=percentile(.006),hi=percentile(.994)
+ const threshold=hi-lo>=25?(flip?hi-(hi-lo)*cut/255:lo+(hi-lo)*cut/255):flip?255-cut:cut
+ for(let i=0;i<m.length;i++)if(flip?gray[i]>threshold:gray[i]<threshold)m[i]=-1
+}
+function gapCandidates(runs,scale){
+ return runs.filter(o=>o.count>=Math.max(2,.032/scale)).sort((a,b)=>b.count-a.count).slice(0,30).map(o=>({
+ x:o.vertical?o.row+(o.count-1)/2:o.mid,y:o.vertical?o.mid:o.row+(o.count-1)/2,
+ width:o.width,vertical:o.vertical,kind:0
+ }))
+}
+function attachGaps(r){
+ r.openings=[]
+ for(const gap of draft.gaps||[]){
+ if(!gap.kind)continue
+ let best=null,dist=.32
+ const x=gap.x*draft.scale,y=gap.y*draft.scale,width=gap.width*draft.scale
+ r.poly.forEach(([a,b],i)=>{
+ const [u,v]=r.poly[(i+1)%r.poly.length],dx=u-a,dy=v-b,len=Math.hypot(dx,dy)
+ if(!len||Math.abs(gap.vertical?dx:dy)>.12*len)return
+ const off=((x-a)*dx+(y-b)*dy)/len,d=Math.abs((x-a)*dy-(y-b)*dx)/len
+ if(d<dist&&off>width/2-.03&&len-off>width/2-.03){dist=d;best={edge:i,off,width,kind:gap.kind}}
+ })
+ if(best)r.openings.push(best)
+ }
+}
+function reviewGaps(g,w){
+ const list=draft.gaps||[]
+ if(!list.length||draft.mode!=='select')return
+ const title=tr('فتحات محتملة · راجع قبل النقل للمعاينة|Possible openings · review before import|Ouvertures possibles à vérifier|Mögliche Öffnungen prüfen')
+ const choices=tr('تجاهل/باب/شباك/ممر مفتوح|Ignore/Door/Window/Passage|Ignorer/Porte/Fenêtre/Passage|Ignorieren/Tür/Fenster/Durchgang').split('/')
+ const panel=document.createElement('details');panel.open=!!draft.expanded
+ panel.ontoggle=()=>{if(panel.isConnected)draft.expanded=panel.open}
+ panel.innerHTML='<summary>'+title+' ('+list.length+')</summary>'
+ list.forEach((o,i)=>{
+ g.fillStyle=o.kind?'#235d43':'#a54218';g.beginPath();g.arc(o.x,o.y,6*w,0,7);g.fill()
+ g.fillStyle='white';g.textAlign='center';g.font='bold '+7*w+'px Arial';g.fillText('F'+(i+1),o.x,o.y+2*w)
+ const row=document.createElement('label');row.className='chip'
+ row.innerHTML='F'+(i+1)+' · '+(o.width*draft.scale).toFixed(2)+' m <select>'+options(choices,o.kind)+'</select>'
+ row.querySelector('select').onchange=e=>{o.kind=+e.target.value;draft.expanded=true;planPaint()}
+ panel.append(row)
+ })
+ $('found').prepend(panel)
+}
+
 /* Fast client design concierge: instant local guidance first, Gemini deep analysis second. */
 const aiHelperCopy={
  ar:{button:'مستشار التصميم ✨',title:'مستشار تصميمك',hint:'إجابة فورية من اختياراتك، وتحليل أعمق عند الطلب.',placeholder:'اكتب سؤالك: خامة، لون، توزيع، إضاءة أو ميزانية…',send:'تحليل أعمق بالـ AI',instant:'إجابة فورية',busy:'جاري التحليل…',offline:'المستشار يعمل داخل الموقع المنشور.',error:'تعذر التحليل الآن؛ استخدم الإرشاد الفوري.',quick:['اشرح السؤال الحالي','قارن الخامات','راجع اختياراتي','اعمل قائمة تجهيز للمصمم','اقترح إضاءة مناسبة','كيف أوفر بدون التضحية بالجودة؟']},
@@ -1036,40 +1114,42 @@ function openAiHelper(){
  const c=aiHelperCopy[lang],r=briefReview()
  const fields=Object.values(D).filter(f=>f.page===step&&relevant(f.name))
  const remote=location.origin==='https://hassanlasheen.net'
- dialog('<h2>'+c.title+'</h2><div class="aiReview"><b>'+ui[35]+' · '+r.score+'%</b>'+r.missing.map(f=>'<button class="soft" onclick="jumpField(\''+f.name+'\')">'+f.label+'</button>').join('')+'</div><div class="group aiQuick">'+c.quick.map(t=>'<button class="soft">'+t+'</button>').join('')+'</div><div id="advice" class="aiCard"></div>'+(remote?'<small>'+tr('يُرسل السؤال والاختيارات المحددة إلى Cloudflare أو Google. تجنّب أي بيانات شخصية.|Question and selected preferences go to Cloudflare or Google. Omit personal details.|Question et préférences envoyées à Cloudflare ou Google. Évitez les données privées.|Frage und Auswahl gehen an Cloudflare oder Google. Keine persönlichen Angaben.')+'</small><textarea maxlength="1000" rows="2" id="aiQuestion" placeholder="'+c.placeholder+'"></textarea><button class="primary" id="aiAsk">'+c.send+'</button><p role="status" id="aiAnswer"></p>':''),true)
+ dialog('<h2>'+c.title+'</h2><div class="aiReview"><b>'+ui[35]+' · '+r.score+'%</b>'+r.missing.map(f=>'<button class="soft" onclick="jumpField(\''+f.name+'\')">'+f.label+'</button>').join('')+'</div><div class="group aiQuick">'+c.quick.map(t=>'<button class="soft">'+t+'</button>').join('')+'</div><div id="advice" class="aiCard"></div><small>'+(remote?tr('يُرسل السؤال والاختيارات المحددة إلى Cloudflare أو Google. تجنّب أي بيانات شخصية.|Question and selected preferences go to Cloudflare or Google. Omit personal details.|Question et préférences envoyées à Cloudflare ou Google. Évitez les données privées.|Frage und Auswahl gehen an Cloudflare oder Google. Keine persönlichen Angaben.'):tr('إرشاد محلي دون اتصال|Offline guidance|Conseils hors ligne|Offline-Beratung'))+'</small><textarea maxlength="1000" rows="2" id="aiQuestion" placeholder="'+c.placeholder+'"></textarea><button class="primary" id="aiAsk">'+(remote?c.send:tr('اسأل|Ask|Demander|Fragen'))+'</button><p id="instant" style="white-space:pre-line"></p><p role="status" id="aiAnswer"></p>',true)
  let controller
- function cancel(){controller?.abort();if(remote){$('aiAnswer').textContent='';$('aiAsk').disabled=false}}
+ function cancel(){controller?.abort();controller=null;$('instant').textContent='';{$('aiAnswer').textContent='';$('aiAsk').disabled=false}}
  function show(i){
  cancel()
- if(remote)$('aiQuestion').value=c.quick[i]
+ $('aiQuestion').value=c.quick[i]
  const tips=[L.tips[step-1]||V[6],D.performance.label,r.issues.join(' · ')||ui[33],[P[0],D.devices.label,D.retained.label,D.priority.label,V[12]].join(' · '),tr('قسّم الإضاءة إلى عامة، ومباشرة للعمل، وإبراز للخامات. جرّب عينة مساءً.|Layer ambient, task and accent lights. Test at night.|Combinez éclairage général, fonctionnel et décoratif. Testez le soir.|Grundlicht, Arbeitslicht und Akzente abends testen.'),tr('اختار أهم بندين للصرف وقارن عرضين بنفس نطاق التنفيذ والخامات.|Pick two priorities and compare quotes with matching scope and finishes.|Fixez deux priorités et comparez des devis à prestations identiques.|Zwei Prioritäten setzen und Angebote mit gleichem Umfang vergleichen.')]
  $('advice').innerHTML='<b>'+heads[step]+'</b><p>'+safe(tips[i])+'</p>'
  if(i===0)for(const f of fields.filter(f=>!has(f.name)).slice(0,3)){const b=document.createElement('button');b.textContent=f.label+' ↗';b.onclick=()=>jumpField(f.name);$('advice').append(b)}
  if(i===1){
  const tips=tr('راجع حواف الألواح والتعامل مع البلل/افحص استواء القاعدة ومتطلبات التركيب/اطلب عينة للتشطيب وإمكانية التجديد/قارن ملمس السطح والفواصل/اسأل عن البقع والعناية/اختبر كثافة الحبيبات بعينة كبيرة/راجع طبقة الحماية وإصلاح الشروخ|Check edges and spills/Check substrate flatness and fitting/Test finish and refinishing options/Compare surface grip and grout/Ask about stains and care/Check chip density on a large sample/Check sealing and crack repair|Vérifiez les chants et les éclaboussures/Vérifiez planéité et pose/Testez la finition et la rénovation/Comparez texture et joints/Vérifiez entretien et taches/Voyez un grand échantillon/Vérifiez protection et réparation|Kanten und Nässe prüfen/Untergrund und Verlegung prüfen/Oberfläche und Renovierung prüfen/Struktur und Fugen vergleichen/Flecken und Pflege prüfen/Großes Muster ansehen/Versiegelung und Reparatur prüfen').split('/')
  $('advice').innerHTML+='<div class="duel">'+[0,1].map((n)=>'<div><select aria-label="'+D.materials.label+' '+(n+1)+'">'+options(D.materials.opts,answer('materials')[n]??(n?3:0))+'</select><div></div></div>').join('')+'</div>'
- const update=()=>{const names=[];for(const el of all('#advice select')){names.push(D.materials.opts[el.value]);el.nextElementSibling.innerHTML=photo('materials'+el.value,names.at(-1))+tips[el.value]}cancel();if(remote)$('aiQuestion').value=c.quick[1]+' · '+names.join(' / ')}
+ const update=()=>{const names=[];for(const el of all('#advice select')){names.push(D.materials.opts[el.value]);el.nextElementSibling.innerHTML=photo('materials'+el.value,names.at(-1))+tips[el.value]}cancel();$('aiQuestion').value=c.quick[1]+' · '+names.join(' / ')}
  all('#advice select').forEach(e=>e.onchange=update);update()
  }
  }
  all('.aiQuick button').forEach((b,i)=>b.onclick=()=>show(i));show(0)
- if(!remote)return
+
  const input=$('aiQuestion'),ask=$('aiAsk'),box=$('aiAnswer')
  input.oninput=cancel
  $('modal').addEventListener('close',()=>controller?.abort(),{once:true})
  ask.onclick=async()=>{
  const question=input.value.trim()
  if(!question||/@|(?:\d[\s-]*){8}/.test(question)){input.focus();box.textContent=tr('اكتب سؤالًا بدون بيانات تواصل|Ask without contact details|Question sans coordonnées|Frage ohne Kontaktdaten');return}
+ $('instant').textContent=tr('إرشاد فوري · محلي|Instant local guide|Conseil local immédiat|Sofortige lokale Hilfe')+'\n'+instantAdvice(question)
+ if(!remote||!navigator.onLine){box.textContent='';return}
  const body=JSON.stringify({lang,question,context:aiPreferenceContext(),current:heads[step]})
  if(consultCache.has(body)){box.textContent=consultCache.get(body);return}
- const ctrl=controller=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000)
+ const ctrl=controller=new AbortController(),timer=setTimeout(()=>ctrl.abort(),4900)
  ask.disabled=true;box.textContent=c.busy
  try{const res=await fetch(api+'/assist',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:ctrl.signal,credentials:'omit',redirect:'error'})
  if(!res.ok)throw Error()
  const result=await res.json()
  if(!result.text||result.text.startsWith('ابدأ بالاختيار الأكثر ملاءمة'))throw Error()
  if(controller!==ctrl)return
- box.textContent=result.text.replaceAll('**','')
+ box.textContent='AI · '+result.text.replaceAll('**','')
  if(consultCache.size>=20)consultCache.delete(consultCache.keys().next().value)
  consultCache.set(body,box.textContent)
  }catch{if(controller===ctrl)box.textContent=c.error}finally{clearTimeout(timer);if(controller===ctrl)ask.disabled=false}
@@ -1148,13 +1228,14 @@ async function mountScene(){
  $('roomView').onchange=e=>{activeRoom=+e.target.value;render()}
  reference()
  try{
- if(!window.startRoomView)await(viewLoad??=new Promise((ok,no)=>{let script=document.createElement('script');script.src='assets/room-v6.js';script.onload=ok;script.onerror=no;document.head.append(script)}))
+ if(!window.startRoomView)await(viewLoad??=new Promise((ok,no)=>{let script=document.createElement('script');script.src='assets/room-v7.js';script.onload=ok;script.onerror=no;document.head.append(script)}))
  if(!c.isConnected)return
  view3=window.startRoomView(...paint(true))
  bar.innerHTML='<button>'+V[3]+'</button><button>'+ui[29]+'</button><button>＋</button><button>−</button><button>☀ / ☾</button><button>'+ui[36]+'</button><select aria-label="'+C[6]+'"><option value="">'+C[6]+'</option>'+options(C.slice(18,26))+'</select>'
  const actions=[()=>view3.home(true),()=>view3.home(),()=>view3.zoom(.82),()=>view3.zoom(1.22),()=>{evening=!evening;render()},()=>c.toBlob(b=>download(b,'Design-Scape.png'))]
  all('button',bar).forEach((b,i)=>b.onclick=actions[i])
- bar.querySelector('select').onchange=e=>{if(e.target.value!=='')view3.finish(['#bf895b','#ddd8ca','#f4eee5','#b58c65','#bda98c','#d7c6a9','#aca6a0','#998976'][+e.target.value]);else render()}
+ const eye=document.createElement('button');eye.textContent=tr('من الداخل · أول غرفة|Inside first room|Dans la première pièce|Im ersten Raum');eye.onclick=()=>view3.inside();bar.prepend(eye)
+ bar.querySelector('select').onchange=e=>{if(e.target.value!=='')view3.finish(['#bf895b','#ddd8ca','#f4eee5','#b58c65','#bda98c','#d7c6a9','#aca6a0','#998976'][+e.target.value],+e.target.value);else render()}
  }catch{viewLoad=null;if(c.isConnected){c.replaceWith(c.cloneNode());mountFlat()}}
 }
 
